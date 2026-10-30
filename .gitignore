@@ -1,5 +1,6 @@
 build
 configs/spec2k6.old
+benches
 parser.out
 parsetab.py
 cscope.files

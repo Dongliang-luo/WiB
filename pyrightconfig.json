@@ -1,0 +1,11 @@
+{
+  "extraPaths": [
+    "./src/python",
+    "./build/ECE565-X86/python",
+    "./build/ECE565-ARM/python",
+  ],
+  "reportMissingImports": "warning",
+  "diagnosticSeverityOverrides": {
+    "reportGeneralTypeIssues": "none"
+  }
+}

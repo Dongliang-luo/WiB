@@ -46,6 +46,8 @@ import os
 import optparse
 import sys
 import shutil
+import subprocess
+from pathlib import Path
 
 import m5
 from m5.objects import Process, buildEnv
@@ -58,7 +60,122 @@ def check_spec2k17(options):
        return True
     return False
 
+BENCHES_LOCAL = './benches'
+BENCH2017_LOCAL = './benches'
+
+def modify_to_local(path: Path)->tuple[Path,tuple[str,str]|None]:
+   path_remap = [
+      (Path('/home/min/a/ece565/benchspec-2020/CPU2006/'),
+         Path(f'{BENCHES_LOCAL}/CPU2006')),
+      (Path('/home/yara/mithuna2/green456/benchmark_sources'
+            '/SPEC-OSG-2021/SPEC_2017/benchspec/CPU/'),
+         Path(f'{BENCHES_LOCAL}/SPEC_2017'))
+   ]
+
+   for pfx_remote, pfx_local in path_remap:
+      if path.is_relative_to(pfx_remote):
+         suffix = path.relative_to(pfx_remote)
+
+         new_path = pfx_local / suffix
+
+         dir_to_copy = suffix.parts[0]
+         remote_copied_from = str(pfx_remote / dir_to_copy)
+         local_copied_to = str(pfx_local / dir_to_copy)
+
+         if not os.path.exists(pfx_local):
+            os.makedirs(pfx_local, exist_ok=True)
+
+         return (new_path, (remote_copied_from, local_copied_to))
+
+   return (path,None)
+
 def get_process(options, target_isa="arm"):
+   proc = get_process_old(options, target_isa)
+   # List of fields to change:
+   # proc.executable
+   # proc.cmd - arr. change paths in there. might have abs paths
+   # proc.cwd
+   # proc.output
+   # proc.input
+
+   # Our policy:
+   # If path starts with one of the paths in path_remap, we copy the next dir
+   # after that path.
+   # So for /home/min/a/ece565/benchspec-2020/CPU2006/444.namd/...
+   # we will copy `444.namd` down
+
+   # List of directories to copy from remote path at [0] to local path at [1]
+   needed_copies: list[tuple[str, str]] = []
+
+   executable_path, needed_copy = modify_to_local(Path(proc.executable))
+   if needed_copy is not None:
+      needed_copies.append(needed_copy)
+   print(f"Exe: {proc.executable}->{executable_path}")
+
+   cwd_path, needed_copy = modify_to_local(Path(proc.cwd))
+   if needed_copy is not None:
+      needed_copies.append(needed_copy)
+   print(f"CWD: {proc.cwd}->{cwd_path}")
+
+   input_path, needed_copy = modify_to_local(Path(proc.input))
+   if needed_copy is not None:
+      needed_copies.append(needed_copy)
+   print(f"Input: {proc.input}->{input_path}")
+
+   output_path, needed_copy = modify_to_local(Path(proc.output))
+   if needed_copy is not None:
+      needed_copies.append(needed_copy)
+   print(f"Output: {proc.output}->{output_path}")
+
+   newcmd = []
+   for arg in proc.cmd:
+      try:
+         p = Path(arg)
+         p_new, needed_copy = modify_to_local(p)
+         if needed_copy is not None:
+            needed_copies.append(needed_copy)
+
+         newcmd.append(str(p_new))
+      except:
+         # if path invalid
+         newcmd.append(arg)
+   print(f"Cmd: {proc.cmd}->{newcmd}")
+
+   puid = None
+   for remote_dir, local_dir in needed_copies:
+      if os.path.exists(local_dir):
+         print(f"Skipping copy. Local dir: {local_dir} "
+               f"already exists for remote: {remote_dir}")
+         continue
+
+      print(f"Copying from remote: {remote_dir} to local: {local_dir}")
+
+      if puid is None:
+         puid = os.getenv("GEM5_PUID")
+         if puid is None:
+            print("Environment variable GEM5_PUID not set. "
+                  "Needed to copy a benchmark from eceprog. Enter it now:")
+            puid = input("Enter purdue username: ")
+
+      cpcmd = ["scp", "-r", f"{puid}@eceprog.ecn.purdue.edu:{remote_dir}",
+               local_dir]
+      print(f"Running: {cpcmd}...")
+      result = subprocess.run(cpcmd, capture_output=True, text=True)
+      print(f"Exit Code: {result.returncode}")
+      print("STDOUT:")
+      print(result.stdout)
+      print("STDERR:")
+      print(result.stderr)
+
+   proc.executable = str(executable_path)
+   proc.cwd = str(cwd_path)
+   proc.input = str(input_path)
+   proc.output = str(output_path)
+   proc.cmd = newcmd
+
+   return proc
+
+def get_process_old(options, target_isa)->Process:
 
     # default
     process = Process()
