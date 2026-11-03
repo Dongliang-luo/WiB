@@ -34,3 +34,6 @@ compile_commands.json
 configs/example/memcheck.cfg
 configs/dram/lowp_sweep.cfg
 .pyenv
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
