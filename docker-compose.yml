@@ -10,3 +10,6 @@ services:
       - SYS_PTRACE
     security_opt:
       - seccomp:unconfined
+    # Color for bash
+    environment:
+      - TERM=xterm-256color

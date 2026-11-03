@@ -5,24 +5,26 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update \
     && apt-get install --no-install-recommends -y \
     build-essential \
-    scons \
     gcc-11 \
     g++-11 \
     m4 \
     curl \
     wget \
+    vim \
     openssh-client \
     python3 \
     python3-dev \
+    python3-pip \
     protobuf-compiler \
     libprotobuf-dev \
     libpng-dev \
     libhdf5-dev \
     libgoogle-perftools-dev \
     ca-certificates \
-    git; git config --global url."https://github.com/".insteadOf git://github.com/ \
-    && rm -rf /var/lib/apt/lists/*
+    git; git config --global url."https://github.com/".insteadOf git://github.com/
 
+# Get newer scons (4.11) for compiledb
+RUN pip3 install scons
 
 # Set the working directory inside the container
 WORKDIR /work
