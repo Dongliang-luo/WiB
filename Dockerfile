@@ -11,6 +11,7 @@ RUN apt-get update \
     curl \
     wget \
     vim \
+    gdb \
     openssh-client \
     python3 \
     python3-dev \
@@ -22,6 +23,18 @@ RUN apt-get update \
     libgoogle-perftools-dev \
     ca-certificates \
     git; git config --global url."https://github.com/".insteadOf git://github.com/
+
+# Ubuntu 22.04 ships mold 1.0.3, which corrupts DWARF debug info on aarch64.
+# Install mold 2.x from upstream instead.
+ARG TARGETARCH
+RUN set -eux; \
+    case "${TARGETARCH}" in \
+        amd64) mold_arch=x86_64 ;; \
+        arm64) mold_arch=aarch64 ;; \
+        *) echo "Unsupported architecture: ${TARGETARCH}" >&2; exit 1 ;; \
+    esac; \
+    curl -fsSL "https://github.com/rui314/mold/releases/download/v2.42.1/mold-2.42.1-${mold_arch}-linux.tar.gz" \
+        | tar -xz -C /usr/local --strip-components=1
 
 # Get newer scons (4.11) for compiledb
 RUN pip3 install scons
