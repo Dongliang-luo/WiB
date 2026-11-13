@@ -33,6 +33,8 @@
 #   SKIP_DONE   1 = skip tests that already finished, default 1
 #   KEEP_GOING  1 = do not stop on failure, default 0
 #   DRY_RUN     1 = print the numbered plan and exit
+#   MEM_SIZE    per-run gem5 memory, e.g. 4GB; empty = auto from cgroup
+#   MOLD        1 = link with mold when it is on PATH, default 1
 #
 # Examples:
 #   DRY_RUN=1 ./run_wib_sweep.sh plan
@@ -62,12 +64,41 @@ CONTROLS=${CONTROLS:-1}
 SKIP_DONE=${SKIP_DONE:-1}
 KEEP_GOING=${KEEP_GOING:-0}
 DRY_RUN=${DRY_RUN:-0}
+MEM_SIZE=${MEM_SIZE:-}
+MOLD=${MOLD:-1}
 
 cd "$(dirname "$0")" || exit 1
 OUT=results/$LABEL
 CONFIG=configs/spec/spec_se_project_config.py
 LOG=$OUT/sweep.log
 NPROC=$( (command -v nproc >/dev/null && nproc) || echo 4 )
+
+#////
+GB=$((1024 * 1024 * 1024))
+MEMLIMIT=$( (cat /sys/fs/cgroup/memory.max ||
+             cat /sys/fs/cgroup/memory/memory.limit_in_bytes) 2>/dev/null )
+case ${MEMLIMIT:-max} in
+  *[!0-9]*) MEMLIMIT=0 ;;
+esac
+[ "$MEMLIMIT" -gt $((2000 * GB)) ] 2>/dev/null && MEMLIMIT=0
+
+MEMNOTE=unlimited
+JOBS_WANTED=$JOBS
+if [ "$MEMLIMIT" -gt 0 ]; then
+  MEM_GB=$((MEMLIMIT / GB))
+  if [ -z "$MEM_SIZE" ]; then
+    MEM_SIZE=4GB
+    [ "$MEM_GB" -lt 6 ] && MEM_SIZE=2GB
+  fi
+  PER=$((${MEM_SIZE%%[Gg]*} + 1))
+  FIT=$((MEM_GB / PER))
+  [ "$FIT" -lt 1 ] && FIT=1
+  [ "$JOBS" -gt "$FIT" ] && JOBS=$FIT
+  MEMNOTE="${MEM_GB}GB cgroup, ${MEM_SIZE}/run, fits $FIT"
+fi
+MEM_ARGS=()
+[ -n "$MEM_SIZE" ] && MEM_ARGS=(--mem-size "$MEM_SIZE")
+#////
 mkdir -p "$OUT" || exit 1
 
 say() { printf '%s\n' "$*" | tee -a "$LOG"; }
@@ -80,6 +111,7 @@ say "=============================================================="
 say "label      $LABEL"
 say "started    $(date '+%F %T')"
 say "host       $(hostname 2>/dev/null) / $NPROC cores"
+say "memory     $MEMNOTE"
 say "git        $(git rev-parse --short HEAD 2>/dev/null) $(git rev-parse --abbrev-ref HEAD 2>/dev/null)$DIRTY"
 say "extra      ${EXTRA[*]:-none}"
 
@@ -112,7 +144,7 @@ done
 
 say "arms       ${#PLAN[@]}"
 say "tests      $TOTAL  (running $START_AT..$END_AT)"
-say "jobs       $JOBS"
+say "jobs       $JOBS$( [ "$JOBS" != "$JOBS_WANTED" ] && printf ' (capped from %s to fit memory)' "$JOBS_WANTED" )"
 say "plan       $OUT/plan.txt"
 say "=============================================================="
 
@@ -120,8 +152,14 @@ if [ "$DRY_RUN" = "1" ]; then tee -a "$LOG" < "$OUT/plan.txt"; exit 0; fi
 
 if [ "$BUILD" = "1" ]; then
   command -v scons >/dev/null || die "scons not on PATH. Run this where gem5 builds, or use BUILD=0."
-  say "[build] scons build/ECE565-X86/gem5.opt -j$NPROC  -> $OUT/build.log"
-  if ! scons build/ECE565-X86/gem5.opt -j"$NPROC" > "$OUT/build.log" 2>&1; then
+  #////
+  SCONS_ARGS=(build/ECE565-X86/gem5.opt -j"$NPROC")
+  if [ "$MOLD" = "1" ] && command -v mold >/dev/null; then
+    SCONS_ARGS+=(--linker=mold USE_HDF5=0)
+  fi
+  say "[build] scons ${SCONS_ARGS[*]}  -> $OUT/build.log"
+  if ! scons "${SCONS_ARGS[@]}" > "$OUT/build.log" 2>&1; then
+  #////
     say ""
     say "---- build.log (last 60 lines) -------------------------------"
     tail -60 "$OUT/build.log" | tee -a "$LOG"
@@ -202,7 +240,8 @@ for i in $(seq 0 $((TOTAL - 1))); do
   if [ "$FAILED" = "1" ] && [ "$KEEP_GOING" != "1" ]; then break; fi
   mkdir -p "$d"; rm -f "$d/exit_code"
   set -- "$GEM5" -re --outdir="$d" "$CONFIG" --cpu-type=O3CPU -b "${TBENCH[$i]}" \
-    --caches --l2cache --enable-fast-forward ${TARGS[$i]} "${EXTRA[@]+${EXTRA[@]}}"
+    --caches --l2cache --enable-fast-forward ${TARGS[$i]} \
+    "${MEM_ARGS[@]+${MEM_ARGS[@]}}" "${EXTRA[@]+${EXTRA[@]}}"
   printf '%s\n' "$*" > "$d/cmd.txt"
   say "[run ] #$t/$TOTAL ${TARM[$i]}/${TBENCH[$i]}  $(date '+%T')"
   ( "$@" > "$d/run.log" 2>&1; echo $? > "$d/exit_code" ) &

@@ -65,9 +65,16 @@ if env['CONF']['USE_EFENCE']:
 # that clangd and other tools can find it automatically. Every linked product
 # depends on '$COMPILE_DB', so an explicit command-line target (e.g.
 # build/ECE565-X86/gem5.opt) still triggers it.
-env.Tool('compilation_db')
-env['COMPILE_DB'] = \
-        env.CompilationDatabase(Dir('#').File('compile_commands.json'))
+# The compilation_db tool needs SCons >= 4.0; eceprog may ship an older
+# one, so fall back to no database rather than failing the whole build.
+try:
+    env.Tool('compilation_db')
+    env['COMPILE_DB'] = \
+            env.CompilationDatabase(
+                    Dir('#').File('compile_commands.json'))
+except Exception as e:
+    warning('No compile_commands.json (needs SCons >= 4.0): %s' % e)
+    env['COMPILE_DB'] = []
 
 # Children need to see the environment
 Export('env')
