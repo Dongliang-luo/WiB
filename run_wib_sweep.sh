@@ -38,6 +38,7 @@
 #   FF          1 = pass --enable-fast-forward (forces 1B + 100M).
 #               0 = omit it so --ff-instructions / --sim-instructions
 #               in the extra args actually take effect.
+#   PIN         1 = pin each run to its own core via taskset, default 1
 #
 # Examples:
 #   DRY_RUN=1 ./run_wib_sweep.sh plan
@@ -71,6 +72,7 @@ DRY_RUN=${DRY_RUN:-0}
 MEM_SIZE=${MEM_SIZE:-}
 MOLD=${MOLD:-1}
 FF=${FF:-1}
+PIN=${PIN:-1}
 
 cd "$(dirname "$0")" || exit 1
 OUT=results/$LABEL
@@ -180,7 +182,7 @@ fi
 [ -x "$GEM5" ] || die "$GEM5 missing or not executable."
 say "[gem5]  $GEM5"
 
-PIDS=(); PSLOT=()
+PIDS=(); PSLOT=(); PCORE=()
 FAILED=0; FAIL_TEST=""; FAIL_DIR=""; FAIL_RC=""
 
 dump_failure() {
@@ -204,8 +206,29 @@ dump_failure() {
   say "Re-run just this test: ONLY=${TNUM[$i]} BUILD=0 $0 $LABEL"
 }
 
+rss_of() {
+  local kb
+  kb=$(cat "$1/rss_kb" 2>/dev/null)
+  case ${kb:-x} in
+    *[!0-9]*) printf '?' ;;
+    *) printf '%sMB' "$((kb / 1024))" ;;
+  esac
+}
+
 ipc_of() {
   awk '$1 ~ /\.ipc$/ { v = $2 } END { print (v == "" ? "?" : v) }' "$1" 2>/dev/null
+}
+
+pick_core() {
+  local c j used
+  for c in $(seq 0 $((NPROC - 1))); do
+    used=0
+    for j in "${!PIDS[@]}"; do
+      [ -n "${PIDS[$j]}" ] && [ "${PCORE[$j]:-}" = "$c" ] && used=1
+    done
+    [ "$used" = "0" ] && { printf '%s' "$c"; return; }
+  done
+  printf '0'
 }
 
 reap() {
@@ -220,7 +243,7 @@ reap() {
     rc=$(cat "$d/exit_code")
     PIDS[$j]=""
     if [ "$rc" = "0" ]; then
-      say "[ok  ] #${TNUM[$i]} ${TARM[$i]}/${TBENCH[$i]}  ipc=$(ipc_of "$d/stats.txt")"
+      say "[ok  ] #${TNUM[$i]} ${TARM[$i]}/${TBENCH[$i]}  ipc=$(ipc_of "$d/stats.txt")  peakRSS=$(rss_of "$d")"
     else
       FAILED=1; FAIL_TEST=${TNUM[$i]}; FAIL_RC=$rc; FAIL_DIR=$d
       dump_failure "$i" "$rc"
@@ -247,14 +270,35 @@ for i in $(seq 0 $((TOTAL - 1))); do
     sleep 2
   done
   if [ "$FAILED" = "1" ] && [ "$KEEP_GOING" != "1" ]; then break; fi
-  mkdir -p "$d"; rm -f "$d/exit_code"
-  set -- "$GEM5" -re --outdir="$d" "$CONFIG" --cpu-type=O3CPU -b "${TBENCH[$i]}" \
+  mkdir -p "$d"; rm -f "$d/exit_code" "$d/rss_kb"
+  CORE=$(pick_core)
+  PRE=()
+  if [ "$PIN" = "1" ] && command -v taskset >/dev/null; then
+    PRE=(taskset -c "$CORE")
+  fi
+  set -- "${PRE[@]+${PRE[@]}}" "$GEM5" -re --outdir="$d" "$CONFIG" \
+    --cpu-type=O3CPU -b "${TBENCH[$i]}" \
     --caches --l2cache "${FF_ARGS[@]+${FF_ARGS[@]}}" ${TARGS[$i]} \
     "${MEM_ARGS[@]+${MEM_ARGS[@]}}" "${EXTRA[@]+${EXTRA[@]}}"
   printf '%s\n' "$*" > "$d/cmd.txt"
-  say "[run ] #$t/$TOTAL ${TARM[$i]}/${TBENCH[$i]}  $(date '+%T')"
-  ( "$@" > "$d/run.log" 2>&1; echo $? > "$d/exit_code" ) &
-  PIDS+=("$!"); PSLOT+=("$i")
+  say "[run ] #$t/$TOTAL ${TARM[$i]}/${TBENCH[$i]}  core=$( [ -n "${PRE[*]}" ] && echo "$CORE" || echo any )  $(date '+%T')"
+  (
+    "$@" > "$d/run.log" 2>&1 &
+    gp=$!
+    m=0
+    while :; do
+      st=$(awk '/^State:/ { print $2 }' /proc/$gp/status 2>/dev/null)
+      [ -z "$st" ] && break
+      [ "$st" = "Z" ] && break
+      v=$(awk '/^VmHWM:/ { print $2 }' /proc/$gp/status 2>/dev/null)
+      [ -n "$v" ] && [ "$v" -gt "$m" ] && m=$v
+      sleep 2
+    done
+    wait $gp; rc=$?
+    echo "$m" > "$d/rss_kb"
+    echo $rc > "$d/exit_code"
+  ) &
+  PIDS+=("$!"); PSLOT+=("$i"); PCORE+=("$CORE")
   launched=$((launched + 1))
 done
 
@@ -270,7 +314,7 @@ for i in $(seq 0 $((TOTAL - 1))); do
 done
 
 CSV=$OUT/summary.csv
-printf 'test,arm,rob,wib,bench,exit,ipc,cpi,cycles,committed_insts,sim_seconds,host_inst_rate,load_misses,insts_moved,insts_reinserted\n' > "$CSV"
+printf 'test,arm,rob,wib,bench,exit,ipc,cpi,cycles,committed_insts,sim_seconds,host_inst_rate,peak_rss_mb,load_misses,insts_moved,insts_reinserted\n' > "$CSV"
 for i in $(seq 0 $((TOTAL - 1))); do
   arm=${TARM[$i]}; d=$OUT/$arm/${TBENCH[$i]}; s=$d/stats.txt
   [ -s "$s" ] || continue
@@ -282,12 +326,13 @@ for i in $(seq 0 $((TOTAL - 1))); do
       $1 == "system.cpu." leaf && v == "" { c = $2 }
       END { print (v != "" ? v : (c != "" ? c : "")) }' "$s"
   }
-  printf '%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s\n' \
+  printf '%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s\n' \
     "${TNUM[$i]}" "$arm" "$rob" "$wib" "${TBENCH[$i]}" \
     "$(cat "$d/exit_code" 2>/dev/null)" \
     "$(pick ipc)" "$(pick cpi)" "$(pick numCycles)" "$(pick committedInsts)" \
     "$(awk '$1 == "simSeconds" { print $2; exit }' "$s")" \
     "$(awk '$1 == "hostInstRate" { print $2; exit }' "$s")" \
+    "$(cat "$d/rss_kb" 2>/dev/null | awk '{ print int($1 / 1024) }')" \
     "$(pick wib.loadMisses)" "$(pick wib.instsMoved)" "$(pick wib.instsReinserted)" >> "$CSV"
 done
 

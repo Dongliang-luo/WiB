@@ -42,3 +42,5 @@ configs/dram/lowp_sweep.cfg
 .vscode/*
 !.vscode/settings.json
 !.vscode/extensions.json
+/benches
+/validate

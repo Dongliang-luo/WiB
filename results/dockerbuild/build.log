@@ -1,0 +1,32 @@
+scons: Reading SConscript files ...
+Mkdir("/work/build/ECE565-X86/gem5.build")
+Checking for linker -Wl,--as-needed support... yes
+Checking for linker -fuse-ld=mold support... yes
+Checking for compiler -Wno-free-nonheap-object support... yes
+Checking for compiler -gz support... yes
+Checking for linker -gz support... yes
+Info: Using Python config: python3-config
+Checking for C header file Python.h... yes
+Checking Python version... 3.10.12
+Checking for accept(0,0,0) in C++ library None... yes
+Checking for zlibVersion() in C++ library z... yes
+Checking for C library tcmalloc... yes
+Building in /work/build/ECE565-X86
+Variables file(s) /work/build/ECE565-X86/gem5.build/variables or /work/build/variables/ECE565-X86 not found,
+  using defaults in /work/build_opts/ECE565-X86
+Checking for C header file fenv.h... yes
+Checking for C header file png.h... yes
+Checking for clock_nanosleep(0,0,NULL,NULL) in C library None... yes
+Checking for C header file valgrind/valgrind.h... no
+Warning: Couldn't find HDF5 C++ libraries. Disabling HDF5 support.
+Checking for C header file linux/kvm.h... yes
+Checking for timer_create(CLOCK_MONOTONIC, NULL, NULL) in C library None... yes
+Checking size of struct kvm_xsave ... yes
+Checking for member exclude_host in struct perf_event_attr...yes
+Checking for C header file linux/if_tun.h... yes
+Checking for shm_open("/test", 0, 0) in C library None... yes
+Warning: Did not find protocol buffer library and/or headers.
+         Please install libprotobuf-dev for tracing support.
+Checking for C library None... yes
+Checking whether __i386__ is declared... no
+Checking whether __x86_64__ is declared... yes
