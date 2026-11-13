@@ -153,6 +153,10 @@ class BaseO3CPU(BaseCPU):
     numIQEntries = Param.Unsigned(64, "Number of instruction queue entries")
     numROBEntries = Param.Unsigned(192, "Number of reorder buffer entries")
 
+    # adding WIB params
+    wibEnable = Param.Bool(False, "Enable the WIB")
+    wibSize = Param.Unsigned(0, "WIB capacity (0 = ROB size)")
+
     smtNumFetchingThreads = Param.Unsigned(1, "SMT Number of Fetching Threads")
     smtFetchPolicy = Param.SMTFetchPolicy('RoundRobin', "SMT Fetch policy")
     smtLSQPolicy    = Param.SMTQueuePolicy('Partitioned',
