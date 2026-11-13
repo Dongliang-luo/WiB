@@ -115,17 +115,15 @@ class DependencyGraph
     /** Checks if there are any dependents on a specific register. */
     bool empty(RegIndex idx) const { return !dependGraph[idx].next; }
 
-    // returns instructions waiting on register idx without popping them (WiB)
-    std::vector<DynInstPtr>
-    dependentsOf(RegIndex idx) const
+    // leaves the list alone
+    template <class F>
+    void
+    forEachDependent(RegIndex idx, F f) const
     {
-        std::vector<DynInstPtr> waiting;
-        DepEntry *entry = dependGraph[idx].next;
-        while (entry != nullptr) {
-            waiting.push_back(entry->inst);
-            entry = entry->next;
+        for (DepEntry *entry = dependGraph[idx].next; entry != nullptr;
+             entry = entry->next) {
+            f(entry->inst);
         }
-        return waiting;
     }
 
     /** Debugging function to dump out the dependency graph.
