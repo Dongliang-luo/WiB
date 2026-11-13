@@ -51,7 +51,10 @@ printf '%-18s %12s %10s  %s\n' BENCHMARK SIZE FILES STATUS
 
 TOTAL=0
 MISSING=0
-FOUND=()
+# Plain strings, not arrays: eceprog runs bash 4.2, where "set -u" errors
+# on an empty array expansion. Benchmark names never contain spaces.
+FOUND=""
+NFOUND=0
 for b in $BENCHES; do
   d=$SRC/$b/$RUNDIR
   if [ ! -d "$d" ]; then
@@ -62,19 +65,20 @@ for b in $BENCHES; do
   sz=$(du -sb "$d" 2>/dev/null | awk '{print $1}')
   nf=$(find "$d" -type f 2>/dev/null | wc -l)
   TOTAL=$((TOTAL + ${sz:-0}))
-  FOUND+=("$b")
+  FOUND="$FOUND $b"
+  NFOUND=$((NFOUND + 1))
   printf '%-18s %12s %10s  %s\n' "$b" "$(hum "${sz:-0}")" "$nf" ok
 done
 
 say ""
-say "total   $(hum "$TOTAL") across ${#FOUND[@]} benchmark(s)"
+say "total   $(hum "$TOTAL") across $NFOUND benchmark(s)"
 [ "$MISSING" -gt 0 ] && say "WARNING $MISSING benchmark(s) missing; the sweep needs all five"
-[ "${#FOUND[@]}" -gt 0 ] || die "nothing to copy"
+[ "$NFOUND" -gt 0 ] || die "nothing to copy"
 
 # Largest files, so an oversized blob is visible before it is committed.
 say ""
 say "largest files:"
-for b in "${FOUND[@]}"; do
+for b in $FOUND; do
   find "$SRC/$b/$RUNDIR" -type f -printf '%s\t%p\n' 2>/dev/null
 done | sort -rn | head -8 | while IFS=$'\t' read -r s p; do
   printf '  %10s  %s\n' "$(hum "$s")" "${p#"$SRC"/}"
@@ -82,7 +86,7 @@ done
 
 OVER=0
 if [ "$MAXFILE" -gt 0 ]; then
-  for b in "${FOUND[@]}"; do
+  for b in $FOUND; do
     OVER=$((OVER + $(find "$SRC/$b/$RUNDIR" -type f -size +"$MAXFILE"c 2>/dev/null | wc -l)))
   done
 fi
@@ -100,9 +104,9 @@ if [ "$MODE" = tar ]; then
   OUT=${OUT:-benches.tar.gz}
   say ""
   say "[tar ] $OUT"
-  PATHS=()
-  for b in "${FOUND[@]}"; do PATHS+=("$b/$RUNDIR"); done
-  tar czf "$OUT" -C "$SRC" "${PATHS[@]}" || die "tar failed"
+  PATHS=""
+  for b in $FOUND; do PATHS="$PATHS $b/$RUNDIR"; done
+  tar czf "$OUT" -C "$SRC" $PATHS || die "tar failed"
   say "[tar ] wrote $OUT ($(hum "$(stat -c %s "$OUT")"))"
   say ""
   say "Then, on the machine that will run the sweep:"
@@ -123,7 +127,7 @@ FORCE=1 to copy anyway (a push will then be rejected)."
 fi
 
 say ""
-for b in "${FOUND[@]}"; do
+for b in $FOUND; do
   s=$SRC/$b/$RUNDIR
   d=$DEST/$b/$RUNDIR
   say "[copy] $b -> $d"
