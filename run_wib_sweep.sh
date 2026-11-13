@@ -27,7 +27,18 @@
 #   BUILD       1 = scons first, default 1
 #   START_AT    first test number to run, default 1
 #   END_AT      last test number to run, default = last
-#   ONLY        run just this one test number
+#   ONLY        run only these tests; a list of numbers and inclusive
+#               ranges, so a selection can be discontinuous:
+#                 ONLY=17              just one
+#                 ONLY=3,7,20          three separate tests
+#                 ONLY=10-14           a range
+#                 ONLY=3,7,10-14,41-   mixed; a trailing dash means "to
+#                                      the last test", a leading dash
+#                                      means "from the first"
+#   SKIP        same syntax, for tests to leave out. Applied after ONLY,
+#               so ONLY=1-30 SKIP=7,12-14 runs 1-30 except 7 and 12-14.
+#   BENCH_DIR   where the benchmarks live, default ./benches
+#   BENCH_CHECK 1 = refuse to start when a benchmark is missing, default 1
 #   WIB_GE_ROB  1 = skip arms where WIB < ROB, default 0
 #   CONTROLS    1 = run the WIB-off arms, default 1
 #   SKIP_DONE   1 = skip tests that already finished, default 1
@@ -45,6 +56,7 @@
 #   ./run_wib_sweep.sh full
 #   START_AT=63 ./run_wib_sweep.sh full
 #   ONLY=17 BUILD=0 ./run_wib_sweep.sh full
+#   ONLY=3,7,10-14,41- SKIP=12 BUILD=0 ./run_wib_sweep.sh full
 #   FF=0 ./run_wib_sweep.sh quick -- --ff-instructions 1000000000 \
 #                                    --sim-instructions 10000000
 
@@ -64,6 +76,9 @@ BUILD=${BUILD:-1}
 START_AT=${START_AT:-1}
 END_AT=${END_AT:-0}
 ONLY=${ONLY:-0}
+SKIP=${SKIP:-}
+BENCH_DIR=${BENCH_DIR:-benches}
+BENCH_CHECK=${BENCH_CHECK:-1}
 WIB_GE_ROB=${WIB_GE_ROB:-0}
 CONTROLS=${CONTROLS:-1}
 SKIP_DONE=${SKIP_DONE:-1}
@@ -75,6 +90,15 @@ FF=${FF:-1}
 PIN=${PIN:-1}
 
 cd "$(dirname "$0")" || exit 1
+
+#////
+# The spec config rewrites the eceprog benchmark paths to this directory.
+# Export it as an absolute path so a run does not depend on the directory
+# gem5 happened to start in.
+BENCH_ABS=$( (cd "$BENCH_DIR" 2>/dev/null && pwd) || true )
+export GEM5_BENCHES=${BENCH_ABS:-$BENCH_DIR}
+#////
+
 OUT=results/$LABEL
 CONFIG=configs/spec/spec_se_project_config.py
 LOG=$OUT/sweep.log
@@ -114,6 +138,50 @@ mkdir -p "$OUT" || exit 1
 say() { printf '%s\n' "$*" | tee -a "$LOG"; }
 die() { printf '\n!! %s\n' "$*" | tee -a "$LOG" >&2; exit 1; }
 
+#////
+# ONLY and SKIP take a list of test numbers and inclusive ranges, which
+# is what lets a selection be discontinuous: "3,7,10-14,41-". An absent
+# bound means the plan's edge, so "-5" is 1..5 and "41-" is 41..last.
+# Commas or spaces separate entries.
+spec_check() {
+  local part lo hi
+  local IFS=', '
+  for part in $2; do
+    case $part in
+      -)          die "$1: a lone '-' is not a range" ;;
+      *-*-*)      die "$1: '$part' has too many dashes" ;;
+      *[!0-9-]*)  die "$1: '$part' is not a number or a range" ;;
+    esac
+    case $part in
+      *-*)
+        lo=${part%%-*}; hi=${part#*-}
+        if [ -n "$lo" ] && [ -n "$hi" ] && [ "$lo" -gt "$hi" ]; then
+          die "$1: range '$part' runs backwards"
+        fi
+        ;;
+    esac
+  done
+}
+
+in_spec() {
+  local n=$1 part lo hi
+  local IFS=', '
+  for part in $2; do
+    case $part in
+      *-*)
+        lo=${part%%-*}; hi=${part#*-}
+        [ -z "$lo" ] && lo=1
+        [ -z "$hi" ] && hi=${TOTAL:-999999}
+        [ "$n" -ge "$lo" ] && [ "$n" -le "$hi" ] && return 0
+        ;;
+      *)
+        [ "$n" = "$part" ] && return 0 ;;
+    esac
+  done
+  return 1
+}
+#////
+
 DIRTY=""
 [ -n "$(git status --porcelain 2>/dev/null)" ] && DIRTY=" (dirty)"
 
@@ -126,7 +194,11 @@ say "git        $(git rev-parse --short HEAD 2>/dev/null) $(git rev-parse --abbr
 say "extra      ${EXTRA[*]:-none}"
 say "fastfwd    $( [ "$FF" = "1" ] && echo "--enable-fast-forward (1B + 100M, overrides any -ff/-sim in extra)" || echo "off (extra args control it)" )"
 
-if [ "$ONLY" != "0" ]; then START_AT=$ONLY; END_AT=$ONLY; fi
+#////
+[ "$ONLY" = "0" ] && ONLY=""
+spec_check ONLY "$ONLY"
+spec_check SKIP "$SKIP"
+#////
 
 PLAN=()
 for r in $ROB_SIZES; do
@@ -149,15 +221,52 @@ TOTAL=$n
 [ "$END_AT" = "0" ] && END_AT=$TOTAL
 
 : > "$OUT/plan.txt"
+#////
+SELECTED=0
 for i in $(seq 0 $((TOTAL - 1))); do
-  printf '%3d  %-18s %-12s %s\n' "${TNUM[$i]}" "${TARM[$i]}" "${TBENCH[$i]}" "${TARGS[$i]}" >> "$OUT/plan.txt"
+  t=${TNUM[$i]}
+  tag=run
+  { [ "$t" -lt "$START_AT" ] || [ "$t" -gt "$END_AT" ]; } && tag=skip
+  [ -n "$ONLY" ] && ! in_spec "$t" "$ONLY" && tag=skip
+  [ -n "$SKIP" ] && in_spec "$t" "$SKIP" && tag=skip
+  [ "$tag" = run ] && SELECTED=$((SELECTED + 1))
+  printf '%3d  %-4s %-18s %-12s %s\n' "$t" "$tag" "${TARM[$i]}" "${TBENCH[$i]}" "${TARGS[$i]}" >> "$OUT/plan.txt"
 done
+#////
 
 say "arms       ${#PLAN[@]}"
 say "tests      $TOTAL  (running $START_AT..$END_AT)"
+#////
+say "selected   $SELECTED$( [ -n "$ONLY" ] && printf '  only=%s' "$ONLY" )$( [ -n "$SKIP" ] && printf '  skip=%s' "$SKIP" )"
+#////
 say "jobs       $JOBS$( [ "$JOBS" != "$JOBS_WANTED" ] && printf ' (capped from %s to fit memory)' "$JOBS_WANTED" )"
 say "plan       $OUT/plan.txt"
 say "=============================================================="
+
+#////
+# A benchmark that is not here makes the spec config fall back to an
+# scp from eceprog, which prompts for a password and hangs the sweep.
+# Find that out now instead.
+if [ "$BENCH_CHECK" = "1" ]; then
+  MISSING=""
+  for b in $BENCHES; do
+    found=0
+    for cand in "$BENCH_DIR"/SPEC_2017/*."$b"/run/*/; do
+      [ -d "$cand" ] || continue
+      set -- "$cand"*_base.*
+      [ -f "$1" ] && found=1 && break
+    done
+    [ "$found" = "1" ] || MISSING="$MISSING $b"
+  done
+  if [ -n "$MISSING" ]; then
+    die "no benchmark binary under $BENCH_DIR for:$MISSING
+Run ./bench_copy.sh on eceprog, commit what it writes, and pull it here.
+BENCH_CHECK=0 starts anyway, but a missing benchmark will stall the run
+on a password prompt."
+  fi
+  say "benches    $GEM5_BENCHES  (all $(printf '%s' "$BENCHES" | wc -w) present)"
+fi
+#////
 
 if [ "$DRY_RUN" = "1" ]; then tee -a "$LOG" < "$OUT/plan.txt"; exit 0; fi
 
@@ -260,6 +369,13 @@ for i in $(seq 0 $((TOTAL - 1))); do
   t=${TNUM[$i]}
   [ "$t" -lt "$START_AT" ] && continue
   [ "$t" -gt "$END_AT" ] && continue
+  #////
+  if [ -n "$ONLY" ] && ! in_spec "$t" "$ONLY"; then continue; fi
+  if [ -n "$SKIP" ] && in_spec "$t" "$SKIP"; then
+    say "[skip] #$t ${TARM[$i]}/${TBENCH[$i]} excluded by SKIP=$SKIP"
+    skipped=$((skipped + 1)); continue
+  fi
+  #////
   d=$OUT/${TARM[$i]}/${TBENCH[$i]}
   if [ "$SKIP_DONE" = "1" ] && [ -s "$d/stats.txt" ] && [ "$(cat "$d/exit_code" 2>/dev/null)" = "0" ]; then
     say "[skip] #$t ${TARM[$i]}/${TBENCH[$i]} already done"

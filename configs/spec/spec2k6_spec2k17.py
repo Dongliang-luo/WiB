@@ -60,8 +60,11 @@ def check_spec2k17(options):
        return True
     return False
 
-BENCHES_LOCAL = './benches'
-BENCH2017_LOCAL = './benches'
+#////
+# benches stored locally
+BENCHES_LOCAL = os.environ.get('GEM5_BENCHES', './benches')
+BENCH2017_LOCAL = BENCHES_LOCAL
+#////
 
 def modify_to_local(path: Path)->tuple[Path,tuple[str,str]|None]:
    path_remap = [
