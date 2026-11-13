@@ -1,8 +1,10 @@
 # The docker-compose bind mount runs this working copy inside a Linux
-# container, so anything the container executes must keep LF endings even
-# when checked out on Windows (core.autocrlf=true).
-*.sh            text eol=lf
-Dockerfile      text eol=lf
-*.yml           text eol=lf
-*.yaml          text eol=lf
-.clangd         text eol=lf
+# container, so every file the container executes must keep LF endings
+# even when checked out on Windows (Git for Windows sets
+# core.autocrlf=true in its system config). Scoping this to *.sh is not
+# enough: gem5's build runs util/*.py directly through its shebang, so a
+# stray carriage return there makes env look for an interpreter whose
+# name ends in one, and the build dies with exit 127. text=auto still
+# leaves binaries alone, and files whose committed blob already holds
+# CRLF are unaffected.
+*               text=auto eol=lf
