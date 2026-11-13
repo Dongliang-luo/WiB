@@ -1,6 +1,5 @@
 build
 configs/spec2k6.old
-benches
 parser.out
 parsetab.py
 cscope.files
@@ -43,7 +42,8 @@ configs/dram/lowp_sweep.cfg
 !.vscode/settings.json
 !.vscode/extensions.json
 #////
-/benches
+# benchmark inputs under /benches are committed on purpose, so that a
+# machine with no eceprog access can run the sweep; bench_copy.sh fills it.
 /validate
 
 # sweep/validate output; the committed baseline stays tracked

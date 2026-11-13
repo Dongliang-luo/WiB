@@ -106,7 +106,10 @@ if [ "$MODE" = tar ]; then
   say "[tar ] $OUT"
   PATHS=""
   for b in $FOUND; do PATHS="$PATHS $b/$RUNDIR"; done
-  tar czf "$OUT" -C "$SRC" $PATHS || die "tar failed"
+  # tar exits 2 when it cannot read a file but still archives the rest, so
+  # only a missing archive counts as a real failure here.
+  tar czf "$OUT" -C "$SRC" $PATHS || say "[tar ] some files were unreadable and were left out"
+  [ -s "$OUT" ] || die "tar produced nothing"
   say "[tar ] wrote $OUT ($(hum "$(stat -c %s "$OUT")"))"
   say ""
   say "Then, on the machine that will run the sweep:"
@@ -127,32 +130,72 @@ FORCE=1 to copy anyway (a push will then be rejected)."
 fi
 
 say ""
+LIST=$(mktemp) || die "cannot create a temporary file"
+trap 'rm -f "$LIST"' EXIT
+
+COPIED=0
+FAILED=""
 for b in $FOUND; do
+  # Every benchmark keeps its own directory, carrying whatever files ship
+  # with it, because the configs look for each one under its own name.
   s=$SRC/$b/$RUNDIR
   d=$DEST/$b/$RUNDIR
   say "[copy] $b -> $d"
-  mkdir -p "$d" || die "cannot create $d"
-  if command -v rsync >/dev/null; then
-    rsync -a "$s/" "$d/" || die "rsync failed for $b"
-  else
-    cp -a "$s/." "$d/" || die "cp failed for $b"
+
+  if ! mkdir -p "$d"; then
+    say "[fail] $b: cannot create $d"
+    FAILED="$FAILED $b"
+    continue
   fi
+
+  # Some files in the shared course directories are not readable by us
+  # (pin.log, for one), and a plain recursive copy aborts on the first
+  # one, losing the whole benchmark. Copy what is readable and say what
+  # was left behind.
+  ( cd "$s" && find . -type f -readable -print ) > "$LIST" 2>/dev/null
+  nf=$(wc -l < "$LIST")
+  nskip=$(find "$s" -type f ! -readable 2>/dev/null | wc -l)
+
+  rc=0
+  if command -v rsync >/dev/null; then
+    rsync -rlptD --files-from="$LIST" "$s/" "$d/" || rc=$?
+  else
+    ( cd "$s" && xargs -a "$LIST" -d '
+' -r cp -p --parents -t "$d" ) || rc=$?
+  fi
+
+  if [ "$rc" != 0 ]; then
+    say "[fail] $b: copy exited $rc"
+    FAILED="$FAILED $b"
+    continue
+  fi
+
+  say "       $nf file(s) copied$( [ "$nskip" -gt 0 ] && printf ', %s unreadable skipped' "$nskip" )"
+  COPIED=$((COPIED + 1))
 done
 
 say ""
-say "[done] copied into $DEST"
+say "[done] $COPIED of $NFOUND benchmark(s) copied into $DEST"
 du -sh "$DEST" 2>/dev/null
 
 # The executables must stay executable through git; git only records one
 # bit, so set it explicitly rather than trusting the source permissions.
 find "$DEST" -type f -name '*_base.spectre_safebet-m64' -exec chmod +x {} + 2>/dev/null
 
+if [ -n "$FAILED" ]; then
+  say ""
+  say "FAILED:$FAILED"
+  say "Re-run with BENCHES='"'"'<names>'"'"' to retry just those."
+fi
+
 say ""
 say "Next, to carry these over through git:"
-say "  git add -f benches"
+say "  git add benches"
 say "  git commit -m 'Add SPEC inputs for the WIB sweep'"
 say "  git push"
 say ""
 say "and on the machine that runs the sweep, 'git pull'. The configs"
 say "rewrite the eceprog paths to ./benches automatically, so no further"
 say "change is needed."
+
+[ -z "$FAILED" ] || exit 1
