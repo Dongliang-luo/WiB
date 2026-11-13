@@ -1220,6 +1220,12 @@ LSQUnit::trySendPacket(bool isLoad, PacketPtr data_pkt)
         }
         lsq->cachePortBusy(isLoad);
         request->packetSent();
+
+        // checks if req missed L1 and only checks loads (WiB)
+        if (isLoad && !data_pkt->isResponse()) {
+            iewStage->instQueue.loadMissed(request->instruction());
+        }
+
     } else {
         if (cache_got_blocked) {
             lsq->cacheBlocked(true);

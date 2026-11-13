@@ -57,6 +57,9 @@ if env['CONF']['TARGET_ISA'] != 'null':
     Source('thread_context.cc')
     Source('thread_state.cc')
 
+    # Linking WIB
+    Source('wib.cc')
+
     DebugFlag('CommitRate')
     DebugFlag('IEW')
     DebugFlag('IQ')
@@ -69,6 +72,9 @@ if env['CONF']['TARGET_ISA'] != 'null':
     DebugFlag('Scoreboard')
     DebugFlag('StoreSet')
     DebugFlag('Writeback')
+
+    # WIB debug
+    DebugFlag('WIB')
 
     CompoundFlag('O3CPUAll', [ 'Fetch', 'Decode', 'Rename', 'IEW', 'Commit',
         'IQ', 'ROB', 'FreeList', 'LSQ', 'LSQUnit', 'StoreSet', 'MemDepUnit',

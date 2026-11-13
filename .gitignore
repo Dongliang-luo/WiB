@@ -33,3 +33,6 @@ configs/example/memcheck.cfg
 configs/dram/lowp_sweep.cfg
 .pyenv
 /test_files
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/

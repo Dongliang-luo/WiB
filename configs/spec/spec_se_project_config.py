@@ -210,6 +210,13 @@ parser.add_argument("--disable-prefetch", action='store_true', default=True,
 parser.add_argument("--store-wait-table-size", type=int, default=2048,
                     help="Store-Wait Table size (default: 2048)")
 
+# WIB: addd CLI flags
+parser.add_argument("--wib", action='store_true',
+                    help="Enable the Waiting Instruction Buffer")
+parser.add_argument("--wib-size", type=int, default=0,
+                    help="WIB capacity in instructions (default: 0 = ROB "
+                         "size)")
+
 # Branch Predictor Parameters
 parser.add_argument("--enable-bimodal-bp", action='store_true',
                     help="Enable bimodal branch predictor")
@@ -396,6 +403,11 @@ def configure_table1_cpu(cpu, cpu_index):
     if hasattr(cpu, 'LFSTSize'):
         cpu.LFSTSize = args.store_wait_table_size
 
+    # WIB: fast forward enable and size
+    if hasattr(cpu, 'wibEnable'):
+        cpu.wibEnable = args.wib
+        cpu.wibSize = args.wib_size
+
     # Functional Unit Configuration
     if hasattr(cpu, 'fuPool'):
         cpu.fuPool = Table1FUPool(args.int_alus, args.int_mult_div,
@@ -404,6 +416,9 @@ def configure_table1_cpu(cpu, cpu_index):
     print(f"  Configured switch CPU {cpu_index}: "
           f"issue={cpu.issueWidth}, ROB={cpu.numROBEntries}, "
           f"IQ={cpu.numIQEntries}")
+
+    ##
+    print(f"  WIB: {args.wib}, WIB size: {args.wib_size or 'ROB size'}")
 
 # Set the callback for switch CPU configuration when fast-forward is enabled
 if args.ff_instructions > 0:
@@ -511,6 +526,11 @@ for i in range(np):
         system.cpu[i].numPhysFloatRegs = args.fp_regs
         system.cpu[i].SSITSize = args.store_wait_table_size
         system.cpu[i].LFSTSize = args.store_wait_table_size
+
+        # WIB: enable and size
+        system.cpu[i].wibEnable = args.wib
+        system.cpu[i].wibSize = args.wib_size
+        
         system.cpu[i].fuPool = Table1FUPool(args.int_alus,
                                             args.int_mult_div,
                                             args.fp_alus,

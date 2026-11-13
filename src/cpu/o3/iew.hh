@@ -388,6 +388,9 @@ class IEW
 
     /** Width of dispatch, in instructions. */
     unsigned dispatchWidth;
+ 
+    // WIB: reinserted tracker
+    unsigned wibReinserted = 0;
 
     /** Width of issue, in instructions. */
     unsigned issueWidth;

@@ -329,6 +329,11 @@ class DynInst : public ExecContext, public RefCounted
     /** How many source registers are ready. */
     uint8_t readyRegs = 0;
 
+    // flags for WiB
+    bool wibMissed = false; // load missed L1
+    bool inWIB = false; // waiting in WiB
+    bool onPretendList = false; // on the IQ pretend ready list
+
   public:
     /////////////////////// Load Store Data //////////////////////
     /** The effective virtual address (lds & stores only). */

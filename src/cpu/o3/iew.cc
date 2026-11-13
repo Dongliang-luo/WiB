@@ -892,7 +892,8 @@ IEW::dispatchInsts(ThreadID tid)
     // Loop through the instructions, putting them in the instruction
     // queue.
     for ( ; dis_num_inst < insts_to_add &&
-              dis_num_inst < dispatchWidth;
+              // change WIB width when reinserted
+              dis_num_inst < (int)(dispatchWidth - wibReinserted);
           ++dis_num_inst)
     {
         inst = insts_to_dispatch.front();
@@ -1454,6 +1455,12 @@ IEW::tick()
         DPRINTF(IEW,"Issue: Processing [tid:%i]\n",tid);
 
         checkSignalsAndUpdate(tid);
+
+        // WIB: reinsert take pri before dipatching new
+        wibReinserted = instQueue.reinsertFromWIB(dispatchWidth);
+        if (wibReinserted)
+            updatedQueues = true;
+
         dispatch(tid);
     }
 
@@ -1466,6 +1473,10 @@ IEW::tick()
         // (In actuality, this scheduling is for instructions that will
         // be executed next cycle.)
         instQueue.scheduleReadyInsts();
+
+        // WIB: moving out of issue Q, let rename 
+        if (instQueue.wibMoves)
+            updatedQueues = true;
 
         // Also should advance its own time buffers if the stage ran.
         // Not the best place for it, but this works (hopefully).
