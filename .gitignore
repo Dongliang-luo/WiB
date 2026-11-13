@@ -44,3 +44,7 @@ configs/dram/lowp_sweep.cfg
 !.vscode/extensions.json
 /benches
 /validate
+
+# sweep/validate output; the committed baseline stays tracked
+/results/*
+!/results/baseline/
