@@ -1,0 +1,8 @@
+# The docker-compose bind mount runs this working copy inside a Linux
+# container, so anything the container executes must keep LF endings even
+# when checked out on Windows (core.autocrlf=true).
+*.sh            text eol=lf
+Dockerfile      text eol=lf
+*.yml           text eol=lf
+*.yaml          text eol=lf
+.clangd         text eol=lf
