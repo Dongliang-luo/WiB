@@ -165,13 +165,15 @@ parser.add_argument("--lsq-size", type=int, default=64,
 parser.add_argument("--fetch-queue-size", type=int, default=8,
                     help="Instruction Fetch Queue size (default: 8)")
 
-# Register File Parameters
-parser.add_argument("--int-regs", type=int, default=128,
+# WIB: Register File Parameters
+parser.add_argument("--int-regs", type=int, default=None,
                     help="Number of integer physical registers "
-                         "(default: 128)")
-parser.add_argument("--fp-regs", type=int, default=128,
+                         "(default: 128, or ROB size + 128 when the ROB "
+                         "is larger than 128)")
+parser.add_argument("--fp-regs", type=int, default=None,
                     help="Number of floating point physical registers "
-                         "(default: 128)")
+                         "(default: 128, or ROB size + 128 when the ROB "
+                         "is larger than 128)")
 
 # Functional Unit Parameters
 parser.add_argument("--int-alus", type=int, default=8,
@@ -238,6 +240,21 @@ parser.add_argument("--measure-ff-time", action='store_true',
                     help="Measure and report fast-forward execution time")
 
 args = parser.parse_args()
+
+# WIB: save sizes in a var instead of rederive
+
+# if wib == rob size then loadq half of rob 
+args.wib_size = args.wib_size or args.rob_size
+
+if args.wib:
+    args.lsq_size = max(1, args.wib_size // 2)
+
+# inc number of physical registers using param
+_reg_default = 128 if args.rob_size <= 128 else args.rob_size + 128
+if args.int_regs is None:
+    args.int_regs = _reg_default
+if args.fp_regs is None:
+    args.fp_regs = _reg_default
 
 # Handle fast-forward configuration
 if args.enable_fast_forward:
@@ -418,8 +435,12 @@ def configure_table1_cpu(cpu, cpu_index):
           f"IQ={cpu.numIQEntries}")
 
     ##
-    print(f"  WIB: {args.wib}, WIB size: {args.wib_size or 'ROB size'}")
-
+    
+    # make loadQ half of WIB
+    print(f"  WIB: {args.wib}, WIB size: {args.wib_size}, "
+          f"LQ/SQ={args.lsq_size}, "
+          f"intRegs={args.int_regs}, fpRegs={args.fp_regs}")
+    
 # Set the callback for switch CPU configuration when fast-forward is enabled
 if args.ff_instructions > 0:
     args.custom_cpu_config_callback = configure_table1_cpu
