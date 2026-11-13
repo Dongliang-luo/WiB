@@ -305,6 +305,59 @@ if begin "IQ stays small regardless of ROB/WIB"; then
   [ "$v" = "32" ] && ok "IQ stays small regardless of ROB/WIB (32)" \
     || bad "IQ stays small regardless of ROB/WIB" "numIQEntries=$v, expected 32" "$RUNS/cfg_lsq"
 fi
+#////
+
+if begin "--iq-size reaches numIQEntries"; then
+  run_one cfg_iq -b "$BENCH" --caches --l2cache --sim-instructions 50000 \
+      --iq-size 192 --rob-size 1024
+  v=$(cfg_of "$RUNS/cfg_iq" numIQEntries)
+  [ "$v" = "192" ] && ok "--iq-size reaches numIQEntries (192)" \
+    || bad "--iq-size reaches numIQEntries" "numIQEntries=$v, expected 192" "$RUNS/cfg_iq"
+fi
+
+if begin "--fp-iq-size is inert (gem5 O3 has one unified IQ)"; then
+  run_one cfg_fpiq -b "$BENCH" --caches --l2cache --sim-instructions 50000 \
+      --iq-size 48 --fp-iq-size 200
+  v=$(cfg_of "$RUNS/cfg_fpiq" numIQEntries)
+  # Documents a trap rather than a bug: the config accepts --fp-iq-size but
+  # gem5 O3 has no separate FP queue, so only --iq-size moves anything.
+  [ "$v" = "48" ] && ok "--fp-iq-size is inert, --iq-size wins (48)" \
+    || bad "--fp-iq-size is inert" "numIQEntries=$v, expected 48" "$RUNS/cfg_fpiq"
+fi
+#////
+
+# The IEW writeback buffer holds writeback-width * forward-com-size
+# instructions for one cycle. A large IQ overflows it and gem5 aborts in
+# TimeBuffer::valid. That is stock gem5, not the WIB, so pin the limit
+# down in both directions rather than just avoiding it.
+if begin "a large IQ without headroom aborts (known gem5 IEW limit)"; then
+  run_one iq_no_headroom -b "$BENCH" --caches --l2cache \
+      --sim-instructions 200000 --rob-size 1024 --lsq-size 512 --iq-size 256
+  rc=$(cat "$RUNS/iq_no_headroom/exit_code" 2>/dev/null)
+  hit=$(grep -c "idx >= -past" "$RUNS/iq_no_headroom/simerr" 2>/dev/null)
+  if [ "$rc" != "0" ] && [ "${hit:-0}" -gt 0 ]; then
+    ok "a large IQ without headroom aborts as expected (rc=$rc, TimeBuffer assert)"
+  elif [ "$rc" = "0" ]; then
+    skipped "a large IQ without headroom aborts" "it did not abort; the limit moved"
+  else
+    bad "a large IQ without headroom aborts" "rc=$rc but no TimeBuffer assert" "$RUNS/iq_no_headroom"
+  fi
+fi
+
+if begin "--forward-com-size lets the same large IQ run"; then
+  run_one iq_headroom -b "$BENCH" --caches --l2cache \
+      --sim-instructions 200000 --rob-size 1024 --lsq-size 512 --iq-size 256 \
+      --forward-com-size 32
+  rc=$(cat "$RUNS/iq_headroom/exit_code" 2>/dev/null)
+  v=$(cfg_of "$RUNS/iq_headroom" forwardComSize)
+  if [ "$rc" = "0" ] && [ "$v" = "32" ]; then
+    ok "--forward-com-size 32 lets IQ 256 run (forwardComSize=$v)"
+  else
+    bad "--forward-com-size lets the same large IQ run" "rc=$rc forwardComSize=$v" "$RUNS/iq_headroom"
+  fi
+fi
+#////
+#////
 fi
 
 ##############################################################################
@@ -321,6 +374,13 @@ PERMS=(
   "wib_tiny|--wib --rob-size 1024 --wib-size 8"
   "wib_one|--wib --rob-size 256 --wib-size 1"
   "wib_eq_iq|--wib --rob-size 1024 --wib-size 32"
+  #////
+  # The IQ is what the WIB exists to relieve, so a big IQ with the WIB off
+  # is the control that says how much of the gain is really the WIB.
+  "off_iq_large|--rob-size 1024 --lsq-size 512 --iq-size 256 --forward-com-size 32"
+  "wib_iq_large|--wib --rob-size 1024 --wib-size 1024 --iq-size 256 --forward-com-size 32"
+  "wib_iq_tiny|--wib --rob-size 1024 --wib-size 1024 --iq-size 4"
+  #////
   "eq_small_b2|--wib --rob-size 256 --wib-size 256"
 )
 

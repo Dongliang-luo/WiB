@@ -21,6 +21,18 @@
 # Knobs:
 #   ROB_SIZES   default "256 512 1024 2048 4096"
 #   WIB_SIZES   default = ROB_SIZES
+#   IQ_SIZES    issue-queue sizes, default "32 64 128": the config
+#               default up to 128, swept inside every WIB size so each
+#               WIB arm has a same-IQ control to be read against. This
+#               triples the arm count against a single IQ size. Set
+#               IQ_SIZES=32 for the old one-IQ plan. 128 is the top on
+#               purpose: at 256 the stock gem5 IEW writeback buffer
+#               overflows unless FCS grows too (see FCS).
+#   FCS         --forward-com-size per arm, 0 = auto (max(5, iq/8)).
+#               IEW aborts when more than writeback-width *
+#               forward-com-size instructions write back in one cycle,
+#               which a large IQ provokes; auto keeps that headroom.
+#               It is a buffer depth only: IPC and cycles are unchanged.
 #   BENCHES     default "lbm_s mcf_s bwaves_s exchange2_s nab_s"
 #   JOBS        concurrent gem5 processes, default 8
 #   GEM5        default ./build/ECE565-X86/gem5.opt
@@ -57,6 +69,7 @@
 #   START_AT=63 ./run_wib_sweep.sh full
 #   ONLY=17 BUILD=0 ./run_wib_sweep.sh full
 #   ONLY=3,7,10-14,41- SKIP=12 BUILD=0 ./run_wib_sweep.sh full
+#   IQ_SIZES=32 ./run_wib_sweep.sh full        the old single-IQ plan
 #   FF=0 ./run_wib_sweep.sh quick -- --ff-instructions 1000000000 \
 #                                    --sim-instructions 10000000
 
@@ -69,6 +82,10 @@ EXTRA=("$@")
 
 ROB_SIZES=${ROB_SIZES:-"256 512 1024 2048 4096"}
 WIB_SIZES=${WIB_SIZES:-$ROB_SIZES}
+#////
+IQ_SIZES=${IQ_SIZES:-"32 64 128"}
+FCS=${FCS:-0}
+#////
 BENCHES=${BENCHES:-"lbm_s mcf_s bwaves_s exchange2_s nab_s"}
 JOBS=${JOBS:-8}
 GEM5=${GEM5:-./build/ECE565-X86/gem5.opt}
@@ -200,23 +217,59 @@ spec_check ONLY "$ONLY"
 spec_check SKIP "$SKIP"
 #////
 
+#////
+# The issue queue is the window the WIB is meant to relieve, so it is a
+# sweep dimension in its own right, swept by default from the config
+# default up to 128. Several IQ sizes give each arm an _iq<N> suffix;
+# IQ_SIZES=32 collapses that back to the old single-IQ arm names.
+NIQ=$(printf %s "$IQ_SIZES" | wc -w)
+
+# Headroom for the IEW writeback buffer, which a large IQ overflows.
+fcs_for() {
+  if [ "$FCS" != "0" ]; then printf %s "$FCS"; return; fi
+  local v=$(( $1 / 8 ))
+  [ "$v" -lt 5 ] && v=5
+  printf %s "$v"
+}
+
+# One arm name per (ROB, WIB, IQ). The IQ sweeps innermost so that every
+# WIB size is measured across the whole IQ range, and the controls come
+# first at each IQ so a WIB arm always has a same-IQ baseline.
+arm_add() { # <rob> <name> <wib-args> <wib-col>
+  local rob=$1 name=$2 args=$3 wibcol=$4
+  local q sfx
+  for q in $IQ_SIZES; do
+    sfx=""
+    [ "$NIQ" -gt 1 ] && sfx="_iq$q"
+    PLAN+=("$name$sfx|$args --iq-size $q --forward-com-size $(fcs_for "$q")|$rob|$wibcol|$q")
+  done
+}
+
 PLAN=()
 for r in $ROB_SIZES; do
-  [ "$CONTROLS" = "1" ] && PLAN+=("rob${r}_nowib|--rob-size $r --lsq-size $((r / 2))")
+  [ "$CONTROLS" = "1" ] && arm_add "$r" "rob${r}_nowib" "--rob-size $r --lsq-size $((r / 2))" off
   for w in $WIB_SIZES; do
     [ "$WIB_GE_ROB" = "1" ] && [ "$w" -lt "$r" ] && continue
-    PLAN+=("rob${r}_wib${w}|--rob-size $r --wib --wib-size $w")
+    arm_add "$r" "rob${r}_wib${w}" "--rob-size $r --wib --wib-size $w" "$w"
   done
 done
 
-TNUM=(); TARM=(); TBENCH=(); TARGS=()
+# Carry rob/wib/iq alongside each test instead of parsing them back out
+# of the arm name later, which an added dimension would have broken.
+TNUM=(); TARM=(); TBENCH=(); TARGS=(); TROB=(); TWIB=(); TIQ=()
 n=0
 for p in "${PLAN[@]}"; do
+  p_arm=${p%%|*};    rest=${p#*|}
+  p_args=${rest%%|*}; rest=${rest#*|}
+  p_rob=${rest%%|*};  rest=${rest#*|}
+  p_wib=${rest%%|*};  p_iq=${rest#*|}
   for b in $BENCHES; do
     n=$((n + 1))
-    TNUM+=("$n"); TARM+=("${p%%|*}"); TBENCH+=("$b"); TARGS+=("${p#*|}")
+    TNUM+=("$n"); TARM+=("$p_arm"); TBENCH+=("$b"); TARGS+=("$p_args")
+    TROB+=("$p_rob"); TWIB+=("$p_wib"); TIQ+=("$p_iq")
   done
 done
+#////
 TOTAL=$n
 [ "$END_AT" = "0" ] && END_AT=$TOTAL
 
@@ -235,6 +288,10 @@ done
 #////
 
 say "arms       ${#PLAN[@]}"
+#////
+say "iq sizes   $IQ_SIZES"
+say "fcs        $( [ "$FCS" = "0" ] && printf auto || printf %s "$FCS" )"
+#////
 say "tests      $TOTAL  (running $START_AT..$END_AT)"
 #////
 say "selected   $SELECTED$( [ -n "$ONLY" ] && printf '  only=%s' "$ONLY" )$( [ -n "$SKIP" ] && printf '  skip=%s' "$SKIP" )"
@@ -430,20 +487,24 @@ for i in $(seq 0 $((TOTAL - 1))); do
 done
 
 CSV=$OUT/summary.csv
-printf 'test,arm,rob,wib,bench,exit,ipc,cpi,cycles,committed_insts,sim_seconds,host_inst_rate,peak_rss_mb,load_misses,insts_moved,insts_reinserted\n' > "$CSV"
+#////
+printf 'test,arm,rob,wib,iq,bench,exit,ipc,cpi,cycles,committed_insts,sim_seconds,host_inst_rate,peak_rss_mb,load_misses,insts_moved,insts_reinserted\n' > "$CSV"
+#////
 for i in $(seq 0 $((TOTAL - 1))); do
   arm=${TARM[$i]}; d=$OUT/$arm/${TBENCH[$i]}; s=$d/stats.txt
   [ -s "$s" ] || continue
-  rob=${arm#rob}; rob=${rob%%_*}
-  case $arm in *_nowib) wib=off ;; *) wib=${arm##*_wib} ;; esac
+#////
+  # rob/wib/iq come from the plan arrays, not from the arm name.
+  rob=${TROB[$i]}; wib=${TWIB[$i]}; iq=${TIQ[$i]}
+#////
   pick() {
     awk -v leaf="$1" '
       $1 == "system.switch_cpus." leaf { v = $2 }
       $1 == "system.cpu." leaf && v == "" { c = $2 }
       END { print (v != "" ? v : (c != "" ? c : "")) }' "$s"
   }
-  printf '%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s\n' \
-    "${TNUM[$i]}" "$arm" "$rob" "$wib" "${TBENCH[$i]}" \
+  printf '%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s\n' \
+    "${TNUM[$i]}" "$arm" "$rob" "$wib" "$iq" "${TBENCH[$i]}" \
     "$(cat "$d/exit_code" 2>/dev/null)" \
     "$(pick ipc)" "$(pick cpi)" "$(pick numCycles)" "$(pick committedInsts)" \
     "$(awk '$1 == "simSeconds" { print $2; exit }' "$s")" \

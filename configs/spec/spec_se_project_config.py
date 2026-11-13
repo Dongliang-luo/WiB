@@ -162,6 +162,13 @@ parser.add_argument("--fp-iq-size", type=int, default=32,
                     help="Floating Point Issue Queue size (default: 32)")
 parser.add_argument("--lsq-size", type=int, default=64,
                     help="Load/Store Queue size (default: 64)")
+#////
+parser.add_argument("--forward-com-size", type=int, default=5,
+                    help="Depth of the inter-stage time buffers. A large "
+                         "--iq-size needs this raised: IEW aborts when more "
+                         "than writeback-width * forward-com-size "
+                         "instructions write back in one cycle (default: 5)")
+#////
 parser.add_argument("--fetch-queue-size", type=int, default=8,
                     help="Instruction Fetch Queue size (default: 8)")
 
@@ -240,6 +247,15 @@ parser.add_argument("--measure-ff-time", action='store_true',
                     help="Measure and report fast-forward execution time")
 
 args = parser.parse_args()
+
+#////
+# gem5 O3 has one unified instruction queue, so there is nothing for
+# --fp-iq-size to set. Say so rather than letting a swept value look
+# like it took effect.
+if args.fp_iq_size != parser.get_default("fp_iq_size"):
+    print("  WARNING: --fp-iq-size is ignored; gem5 O3 has a single "
+          "unified IQ sized by --iq-size")
+#////
 
 # WIB: save sizes in a var instead of rederive
 
@@ -407,6 +423,10 @@ def configure_table1_cpu(cpu, cpu_index):
         cpu.SQEntries = args.lsq_size
     if hasattr(cpu, 'fetchQueueSize'):
         cpu.fetchQueueSize = args.fetch_queue_size
+    #////
+    if hasattr(cpu, "forwardComSize"):
+        cpu.forwardComSize = args.forward_com_size
+    #////
 
     # Register File Parameters
     if hasattr(cpu, 'numPhysIntRegs'):
@@ -543,6 +563,9 @@ for i in range(np):
         system.cpu[i].LQEntries = args.lsq_size
         system.cpu[i].SQEntries = args.lsq_size
         system.cpu[i].fetchQueueSize = args.fetch_queue_size
+        #////
+        system.cpu[i].forwardComSize = args.forward_com_size
+        #////
         system.cpu[i].numPhysIntRegs = args.int_regs
         system.cpu[i].numPhysFloatRegs = args.fp_regs
         system.cpu[i].SSITSize = args.store_wait_table_size
