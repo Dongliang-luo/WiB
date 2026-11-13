@@ -61,6 +61,14 @@ Import('*')
 if env['CONF']['USE_EFENCE']:
     env.Append(LIBS=['efence'])
 
+# Generate a compilation database at the repository root on every build so
+# that clangd and other tools can find it automatically. Every linked product
+# depends on '$COMPILE_DB', so an explicit command-line target (e.g.
+# build/ECE565-X86/gem5.opt) still triggers it.
+env.Tool('compilation_db')
+env['COMPILE_DB'] = \
+        env.CompilationDatabase(Dir('#').File('compile_commands.json'))
+
 # Children need to see the environment
 Export('env')
 
@@ -398,6 +406,7 @@ class Executable(TopLevelBase):
             env.Append(LIBS=list(lib.source for lib in libs))
 
         executable = env.Program(self.path(env).abspath, objs)[0]
+        env.Depends(executable, env['COMPILE_DB'])
 
         if sys.platform == 'sunos5':
             cmd = 'cp $SOURCE $TARGET; strip $TARGET'

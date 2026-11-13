@@ -1,0 +1,14 @@
+# clangd runs on the host, but compile_commands.json is generated inside the
+# Docker container where the repo root is /work. The CDB's "directory" is
+# therefore /work, so its relative -I paths don't resolve on the host.
+# Re-adding the include roots here makes clangd resolve them relative to this
+# file's directory (the repo root), which works on both host and container.
+CompileFlags:
+  Add:
+    - -Isrc
+    - -Iinclude
+    - -Iext
+    - -Iext/pybind11/include
+    - -Iext/googletest/googletest/include
+    - -Iext/googletest/googlemock/include
+    - -Ibuild/ECE565-X86

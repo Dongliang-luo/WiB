@@ -1,0 +1,15 @@
+services:
+  gem5-dev:
+    build: .
+    container_name: gem5_dev_container
+    # Mount current directory to /workspace inside the container
+    volumes:
+      - .:/work
+    # Required if you want to use GDB/Valgrind for debugging
+    cap_add:
+      - SYS_PTRACE
+    security_opt:
+      - seccomp:unconfined
+    # Color for bash
+    environment:
+      - TERM=xterm-256color
