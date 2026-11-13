@@ -35,13 +35,17 @@
 #   DRY_RUN     1 = print the numbered plan and exit
 #   MEM_SIZE    per-run gem5 memory, e.g. 4GB; empty = auto from cgroup
 #   MOLD        1 = link with mold when it is on PATH, default 1
+#   FF          1 = pass --enable-fast-forward (forces 1B + 100M).
+#               0 = omit it so --ff-instructions / --sim-instructions
+#               in the extra args actually take effect.
 #
 # Examples:
 #   DRY_RUN=1 ./run_wib_sweep.sh plan
 #   ./run_wib_sweep.sh full
 #   START_AT=63 ./run_wib_sweep.sh full
 #   ONLY=17 BUILD=0 ./run_wib_sweep.sh full
-#   JOBS=4 ./run_wib_sweep.sh full -- --sim-instructions 10000000
+#   FF=0 ./run_wib_sweep.sh quick -- --ff-instructions 1000000000 \
+#                                    --sim-instructions 10000000
 
 set -u -o pipefail
 
@@ -66,6 +70,7 @@ KEEP_GOING=${KEEP_GOING:-0}
 DRY_RUN=${DRY_RUN:-0}
 MEM_SIZE=${MEM_SIZE:-}
 MOLD=${MOLD:-1}
+FF=${FF:-1}
 
 cd "$(dirname "$0")" || exit 1
 OUT=results/$LABEL
@@ -98,6 +103,9 @@ if [ "$MEMLIMIT" -gt 0 ]; then
 fi
 MEM_ARGS=()
 [ -n "$MEM_SIZE" ] && MEM_ARGS=(--mem-size "$MEM_SIZE")
+
+FF_ARGS=()
+[ "$FF" = "1" ] && FF_ARGS=(--enable-fast-forward)
 #////
 mkdir -p "$OUT" || exit 1
 
@@ -114,6 +122,7 @@ say "host       $(hostname 2>/dev/null) / $NPROC cores"
 say "memory     $MEMNOTE"
 say "git        $(git rev-parse --short HEAD 2>/dev/null) $(git rev-parse --abbrev-ref HEAD 2>/dev/null)$DIRTY"
 say "extra      ${EXTRA[*]:-none}"
+say "fastfwd    $( [ "$FF" = "1" ] && echo "--enable-fast-forward (1B + 100M, overrides any -ff/-sim in extra)" || echo "off (extra args control it)" )"
 
 if [ "$ONLY" != "0" ]; then START_AT=$ONLY; END_AT=$ONLY; fi
 
@@ -240,7 +249,7 @@ for i in $(seq 0 $((TOTAL - 1))); do
   if [ "$FAILED" = "1" ] && [ "$KEEP_GOING" != "1" ]; then break; fi
   mkdir -p "$d"; rm -f "$d/exit_code"
   set -- "$GEM5" -re --outdir="$d" "$CONFIG" --cpu-type=O3CPU -b "${TBENCH[$i]}" \
-    --caches --l2cache --enable-fast-forward ${TARGS[$i]} \
+    --caches --l2cache "${FF_ARGS[@]+${FF_ARGS[@]}}" ${TARGS[$i]} \
     "${MEM_ARGS[@]+${MEM_ARGS[@]}}" "${EXTRA[@]+${EXTRA[@]}}"
   printf '%s\n' "$*" > "$d/cmd.txt"
   say "[run ] #$t/$TOTAL ${TARM[$i]}/${TBENCH[$i]}  $(date '+%T')"
