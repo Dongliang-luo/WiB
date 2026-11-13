@@ -31,6 +31,8 @@
 #   ONLY        run just this check number
 #   KEEP_GOING  1 = do not stop on failure, default 0
 #   DRY_RUN     1 = list the checks and exit
+#   BENCH_DIR   where the benchmarks live, default ./benches
+#   BENCH_CHECK 1 = refuse to start when a benchmark is missing, default 1
 
 set -u -o pipefail
 
@@ -45,8 +47,19 @@ START_AT=${START_AT:-1}
 ONLY=${ONLY:-0}
 KEEP_GOING=${KEEP_GOING:-0}
 DRY_RUN=${DRY_RUN:-0}
+#////
+BENCH_DIR=${BENCH_DIR:-benches}
+BENCH_CHECK=${BENCH_CHECK:-1}
+#////
 
 cd "$(dirname "$0")" || exit 1
+#////
+# The spec config rewrites the eceprog benchmark paths to this directory.
+# Export it as an absolute path so a run does not depend on the directory
+# gem5 happened to start in.
+BENCH_ABS=$( (cd "$BENCH_DIR" 2>/dev/null && pwd) || true )
+export GEM5_BENCHES=${BENCH_ABS:-$BENCH_DIR}
+#////
 OUT=validate/$LABEL
 RUNS=$OUT/runs
 LOG=$OUT/validate.log
@@ -108,9 +121,15 @@ begin() {
 run_one() {
   local name=$1; shift
   local d=$RUNS/$name
+  #////
+  # gem5 own options (--debug-flags and friends) have to sit before the
+  # config script; anything after it goes to the config argparse, which
+  # rejects what it does not know. GEM5_PRE carries them.
+  local pre=${GEM5_PRE:-}
+  #////
   mkdir -p "$d"
-  printf '%s\n' "$GEM5 -re --outdir=$d $CONFIG --cpu-type=O3CPU -b $* " > "$d/cmd.txt"
-  "$GEM5" -re --outdir="$d" "$CONFIG" --cpu-type=O3CPU "$@" \
+  printf '%s\n' "$GEM5 -re --outdir=$d $pre $CONFIG --cpu-type=O3CPU -b $* " > "$d/cmd.txt"
+  "$GEM5" -re --outdir="$d" $pre "$CONFIG" --cpu-type=O3CPU "$@" \
       > "$d/run.log" 2>&1
   echo $? > "$d/exit_code"
   return 0
@@ -139,6 +158,29 @@ say "stages     $STAGES"
 say "bench      $BENCH (primary), $BENCH2 (secondary)"
 say "insts      $INSTS per stage-C run"
 say "=============================================================="
+#////
+# A benchmark that is not here makes the spec config fall back to an scp
+# from eceprog, which prompts for a password and hangs the run. Find that
+# out now instead.
+if [ "$BENCH_CHECK" = "1" ]; then
+  MISSING=""
+  for b in $BENCH $BENCH2; do
+    found=0
+    for cand in "$BENCH_DIR"/SPEC_2017/*."$b"/run/*/; do
+      [ -d "$cand" ] || continue
+      set -- "$cand"*_base.*
+      [ -f "$1" ] && found=1 && break
+    done
+    [ "$found" = "1" ] || MISSING="$MISSING $b"
+  done
+  [ -z "$MISSING" ] || die "no benchmark binary under $BENCH_DIR for:$MISSING
+Run ./bench_copy.sh on eceprog, commit what it writes, and pull it here.
+BENCH_CHECK=0 starts anyway, but a missing benchmark will stall the run
+on a password prompt."
+  say "benches    $GEM5_BENCHES"
+  say "=============================================================="
+fi
+#////
 
 ##############################################################################
 # STAGE A - build integrity
@@ -287,7 +329,13 @@ say ""; say "===== STAGE C - run permutations ($INSTS insts each) ====="
 
 PIDS=(); PNAME=()
 launch_perm() {
-  local name=$1 args=$2 b=$3 d=$RUNS/$name
+  #////
+  # Split, not one "local": a local builtin expands every word before it
+  # assigns any of them, so $RUNS/$name would read name while it is still
+  # unset and set -u would abort.
+  local name=$1 args=$2 b=$3
+  local d=$RUNS/$name
+  #////
   mkdir -p "$d"; rm -f "$d/exit_code"
   ( "$GEM5" -re --outdir="$d" "$CONFIG" --cpu-type=O3CPU -b "$b" \
       --caches --l2cache --sim-instructions "$INSTS" $args \
@@ -467,9 +515,12 @@ say ""; say "===== STAGE G - WIB debug trace ====="
 if begin "WIB debug flag shows the move/reinsert cycle"; then
   d=$RUNS/debugtrace
   mkdir -p "$d"
+  #////
+  GEM5_PRE="--debug-flags=WIB --debug-file=wib.trace"
   run_one debugtrace -b "$BENCH" --caches --l2cache \
-      --sim-instructions 300000 --wib --rob-size 256 --wib-size 256 \
-      --debug-flags=WIB --debug-file=wib.trace
+      --sim-instructions 300000 --wib --rob-size 256 --wib-size 256
+  unset GEM5_PRE
+  #////
   tr=$d/wib.trace
   if [ ! -s "$tr" ] && [ -s "$d/run.log" ]; then tr=$d/run.log; fi
   if [ ! -s "$tr" ]; then
