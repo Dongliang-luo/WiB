@@ -1,0 +1,43 @@
+==============================================================
+label      iq_run
+started    2026-11-13 22:49:56
+host       4f0e034b6b64 / 20 cores
+memory     unlimited
+git        a44e7c8 docker (dirty)
+extra      --sim-instructions 1000000
+fastfwd    off (extra args control it)
+arms       9
+iq sizes   32 64 128
+fcs        auto
+tests      9  (running 1..9)
+selected   9
+jobs       9
+plan       results/iq_run/plan.txt
+==============================================================
+benches    /work/benches  (all 1 present)
+[gem5]  ./build/ECE565-X86/gem5.opt
+[run ] #1/9 rob1024_nowib_iq32/mcf_s  core=0  22:49:57
+[run ] #2/9 rob1024_nowib_iq64/mcf_s  core=1  22:49:57
+[run ] #3/9 rob1024_nowib_iq128/mcf_s  core=2  22:49:57
+[run ] #4/9 rob1024_wib256_iq32/mcf_s  core=3  22:49:57
+[run ] #5/9 rob1024_wib256_iq64/mcf_s  core=4  22:49:57
+[run ] #6/9 rob1024_wib256_iq128/mcf_s  core=5  22:49:57
+[run ] #7/9 rob1024_wib1024_iq32/mcf_s  core=6  22:49:57
+[run ] #8/9 rob1024_wib1024_iq64/mcf_s  core=7  22:49:57
+[run ] #9/9 rob1024_wib1024_iq128/mcf_s  core=8  22:49:57
+[ok  ] #1 rob1024_nowib_iq32/mcf_s  ipc=0.303897  peakRSS=118MB
+[ok  ] #2 rob1024_nowib_iq64/mcf_s  ipc=0.328932  peakRSS=116MB
+[ok  ] #3 rob1024_nowib_iq128/mcf_s  ipc=0.335999  peakRSS=118MB
+[ok  ] #4 rob1024_wib256_iq32/mcf_s  ipc=0.334126  peakRSS=115MB
+[ok  ] #5 rob1024_wib256_iq64/mcf_s  ipc=0.335381  peakRSS=116MB
+[ok  ] #6 rob1024_wib256_iq128/mcf_s  ipc=0.336845  peakRSS=116MB
+[ok  ] #7 rob1024_wib1024_iq32/mcf_s  ipc=0.334065  peakRSS=119MB
+[ok  ] #8 rob1024_wib1024_iq64/mcf_s  ipc=0.334896  peakRSS=120MB
+[ok  ] #9 rob1024_wib1024_iq128/mcf_s  ipc=0.336707  peakRSS=120MB
+
+==============================================================
+finished   2026-11-13 22:50:06
+launched   9   skipped 0   complete 9/9
+summary    results/iq_run/summary.csv
+log        results/iq_run/sweep.log
+==============================================================

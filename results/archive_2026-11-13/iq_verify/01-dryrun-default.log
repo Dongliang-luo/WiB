@@ -1,0 +1,30 @@
+########## 1. default plan (IQ_SIZES unset) ##########
+arms       90
+iq sizes   32 64 128
+fcs        auto
+tests      450  (running 1..450)
+selected   450
+benches    /work/benches  (all 5 present)
+
+expected: arms 90 = (5 ROB x 3 IQ controls) + (5 ROB x 5 WIB x 3 IQ) = 15 + 75
+expected: tests 450 = 90 arms x 5 benches
+
+########## 2. arm names and fcs per IQ ##########
+rob1024_nowib_iq128 16
+rob1024_nowib_iq32 5
+rob1024_nowib_iq64 8
+rob1024_wib1024_iq128 16
+rob1024_wib1024_iq32 5
+rob1024_wib1024_iq64 8
+rob1024_wib2048_iq128 16
+rob1024_wib2048_iq32 5
+rob1024_wib2048_iq64 8
+rob1024_wib256_iq128 16
+rob1024_wib256_iq32 5
+rob1024_wib256_iq64 8
+distinct arms: 90
+
+########## 3. fcs derivation by IQ size ##########
+iq32   -> fcs 5
+iq64   -> fcs 8
+iq128  -> fcs 16

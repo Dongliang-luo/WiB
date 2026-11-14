@@ -1,0 +1,1815 @@
+==============================================================
+label      seltest
+started    2026-11-13 19:52:02
+host       4f0e034b6b64 / 20 cores
+memory     unlimited
+git        b41e446 docker (dirty)
+extra      none
+fastfwd    --enable-fast-forward (1B + 100M, overrides any -ff/-sim in extra)
+arms       30
+tests      150  (running 1..150)
+selected   150
+jobs       8
+plan       results/seltest/plan.txt
+==============================================================
+benches    /work/benches  (all 5 present)
+  1  run  rob256_nowib       lbm_s        --rob-size 256 --lsq-size 128
+  2  run  rob256_nowib       mcf_s        --rob-size 256 --lsq-size 128
+  3  run  rob256_nowib       bwaves_s     --rob-size 256 --lsq-size 128
+  4  run  rob256_nowib       exchange2_s  --rob-size 256 --lsq-size 128
+  5  run  rob256_nowib       nab_s        --rob-size 256 --lsq-size 128
+  6  run  rob256_wib256      lbm_s        --rob-size 256 --wib --wib-size 256
+  7  run  rob256_wib256      mcf_s        --rob-size 256 --wib --wib-size 256
+  8  run  rob256_wib256      bwaves_s     --rob-size 256 --wib --wib-size 256
+  9  run  rob256_wib256      exchange2_s  --rob-size 256 --wib --wib-size 256
+ 10  run  rob256_wib256      nab_s        --rob-size 256 --wib --wib-size 256
+ 11  run  rob256_wib512      lbm_s        --rob-size 256 --wib --wib-size 512
+ 12  run  rob256_wib512      mcf_s        --rob-size 256 --wib --wib-size 512
+ 13  run  rob256_wib512      bwaves_s     --rob-size 256 --wib --wib-size 512
+ 14  run  rob256_wib512      exchange2_s  --rob-size 256 --wib --wib-size 512
+ 15  run  rob256_wib512      nab_s        --rob-size 256 --wib --wib-size 512
+ 16  run  rob256_wib1024     lbm_s        --rob-size 256 --wib --wib-size 1024
+ 17  run  rob256_wib1024     mcf_s        --rob-size 256 --wib --wib-size 1024
+ 18  run  rob256_wib1024     bwaves_s     --rob-size 256 --wib --wib-size 1024
+ 19  run  rob256_wib1024     exchange2_s  --rob-size 256 --wib --wib-size 1024
+ 20  run  rob256_wib1024     nab_s        --rob-size 256 --wib --wib-size 1024
+ 21  run  rob256_wib2048     lbm_s        --rob-size 256 --wib --wib-size 2048
+ 22  run  rob256_wib2048     mcf_s        --rob-size 256 --wib --wib-size 2048
+ 23  run  rob256_wib2048     bwaves_s     --rob-size 256 --wib --wib-size 2048
+ 24  run  rob256_wib2048     exchange2_s  --rob-size 256 --wib --wib-size 2048
+ 25  run  rob256_wib2048     nab_s        --rob-size 256 --wib --wib-size 2048
+ 26  run  rob256_wib4096     lbm_s        --rob-size 256 --wib --wib-size 4096
+ 27  run  rob256_wib4096     mcf_s        --rob-size 256 --wib --wib-size 4096
+ 28  run  rob256_wib4096     bwaves_s     --rob-size 256 --wib --wib-size 4096
+ 29  run  rob256_wib4096     exchange2_s  --rob-size 256 --wib --wib-size 4096
+ 30  run  rob256_wib4096     nab_s        --rob-size 256 --wib --wib-size 4096
+ 31  run  rob512_nowib       lbm_s        --rob-size 512 --lsq-size 256
+ 32  run  rob512_nowib       mcf_s        --rob-size 512 --lsq-size 256
+ 33  run  rob512_nowib       bwaves_s     --rob-size 512 --lsq-size 256
+ 34  run  rob512_nowib       exchange2_s  --rob-size 512 --lsq-size 256
+ 35  run  rob512_nowib       nab_s        --rob-size 512 --lsq-size 256
+ 36  run  rob512_wib256      lbm_s        --rob-size 512 --wib --wib-size 256
+ 37  run  rob512_wib256      mcf_s        --rob-size 512 --wib --wib-size 256
+ 38  run  rob512_wib256      bwaves_s     --rob-size 512 --wib --wib-size 256
+ 39  run  rob512_wib256      exchange2_s  --rob-size 512 --wib --wib-size 256
+ 40  run  rob512_wib256      nab_s        --rob-size 512 --wib --wib-size 256
+ 41  run  rob512_wib512      lbm_s        --rob-size 512 --wib --wib-size 512
+ 42  run  rob512_wib512      mcf_s        --rob-size 512 --wib --wib-size 512
+ 43  run  rob512_wib512      bwaves_s     --rob-size 512 --wib --wib-size 512
+ 44  run  rob512_wib512      exchange2_s  --rob-size 512 --wib --wib-size 512
+ 45  run  rob512_wib512      nab_s        --rob-size 512 --wib --wib-size 512
+ 46  run  rob512_wib1024     lbm_s        --rob-size 512 --wib --wib-size 1024
+ 47  run  rob512_wib1024     mcf_s        --rob-size 512 --wib --wib-size 1024
+ 48  run  rob512_wib1024     bwaves_s     --rob-size 512 --wib --wib-size 1024
+ 49  run  rob512_wib1024     exchange2_s  --rob-size 512 --wib --wib-size 1024
+ 50  run  rob512_wib1024     nab_s        --rob-size 512 --wib --wib-size 1024
+ 51  run  rob512_wib2048     lbm_s        --rob-size 512 --wib --wib-size 2048
+ 52  run  rob512_wib2048     mcf_s        --rob-size 512 --wib --wib-size 2048
+ 53  run  rob512_wib2048     bwaves_s     --rob-size 512 --wib --wib-size 2048
+ 54  run  rob512_wib2048     exchange2_s  --rob-size 512 --wib --wib-size 2048
+ 55  run  rob512_wib2048     nab_s        --rob-size 512 --wib --wib-size 2048
+ 56  run  rob512_wib4096     lbm_s        --rob-size 512 --wib --wib-size 4096
+ 57  run  rob512_wib4096     mcf_s        --rob-size 512 --wib --wib-size 4096
+ 58  run  rob512_wib4096     bwaves_s     --rob-size 512 --wib --wib-size 4096
+ 59  run  rob512_wib4096     exchange2_s  --rob-size 512 --wib --wib-size 4096
+ 60  run  rob512_wib4096     nab_s        --rob-size 512 --wib --wib-size 4096
+ 61  run  rob1024_nowib      lbm_s        --rob-size 1024 --lsq-size 512
+ 62  run  rob1024_nowib      mcf_s        --rob-size 1024 --lsq-size 512
+ 63  run  rob1024_nowib      bwaves_s     --rob-size 1024 --lsq-size 512
+ 64  run  rob1024_nowib      exchange2_s  --rob-size 1024 --lsq-size 512
+ 65  run  rob1024_nowib      nab_s        --rob-size 1024 --lsq-size 512
+ 66  run  rob1024_wib256     lbm_s        --rob-size 1024 --wib --wib-size 256
+ 67  run  rob1024_wib256     mcf_s        --rob-size 1024 --wib --wib-size 256
+ 68  run  rob1024_wib256     bwaves_s     --rob-size 1024 --wib --wib-size 256
+ 69  run  rob1024_wib256     exchange2_s  --rob-size 1024 --wib --wib-size 256
+ 70  run  rob1024_wib256     nab_s        --rob-size 1024 --wib --wib-size 256
+ 71  run  rob1024_wib512     lbm_s        --rob-size 1024 --wib --wib-size 512
+ 72  run  rob1024_wib512     mcf_s        --rob-size 1024 --wib --wib-size 512
+ 73  run  rob1024_wib512     bwaves_s     --rob-size 1024 --wib --wib-size 512
+ 74  run  rob1024_wib512     exchange2_s  --rob-size 1024 --wib --wib-size 512
+ 75  run  rob1024_wib512     nab_s        --rob-size 1024 --wib --wib-size 512
+ 76  run  rob1024_wib1024    lbm_s        --rob-size 1024 --wib --wib-size 1024
+ 77  run  rob1024_wib1024    mcf_s        --rob-size 1024 --wib --wib-size 1024
+ 78  run  rob1024_wib1024    bwaves_s     --rob-size 1024 --wib --wib-size 1024
+ 79  run  rob1024_wib1024    exchange2_s  --rob-size 1024 --wib --wib-size 1024
+ 80  run  rob1024_wib1024    nab_s        --rob-size 1024 --wib --wib-size 1024
+ 81  run  rob1024_wib2048    lbm_s        --rob-size 1024 --wib --wib-size 2048
+ 82  run  rob1024_wib2048    mcf_s        --rob-size 1024 --wib --wib-size 2048
+ 83  run  rob1024_wib2048    bwaves_s     --rob-size 1024 --wib --wib-size 2048
+ 84  run  rob1024_wib2048    exchange2_s  --rob-size 1024 --wib --wib-size 2048
+ 85  run  rob1024_wib2048    nab_s        --rob-size 1024 --wib --wib-size 2048
+ 86  run  rob1024_wib4096    lbm_s        --rob-size 1024 --wib --wib-size 4096
+ 87  run  rob1024_wib4096    mcf_s        --rob-size 1024 --wib --wib-size 4096
+ 88  run  rob1024_wib4096    bwaves_s     --rob-size 1024 --wib --wib-size 4096
+ 89  run  rob1024_wib4096    exchange2_s  --rob-size 1024 --wib --wib-size 4096
+ 90  run  rob1024_wib4096    nab_s        --rob-size 1024 --wib --wib-size 4096
+ 91  run  rob2048_nowib      lbm_s        --rob-size 2048 --lsq-size 1024
+ 92  run  rob2048_nowib      mcf_s        --rob-size 2048 --lsq-size 1024
+ 93  run  rob2048_nowib      bwaves_s     --rob-size 2048 --lsq-size 1024
+ 94  run  rob2048_nowib      exchange2_s  --rob-size 2048 --lsq-size 1024
+ 95  run  rob2048_nowib      nab_s        --rob-size 2048 --lsq-size 1024
+ 96  run  rob2048_wib256     lbm_s        --rob-size 2048 --wib --wib-size 256
+ 97  run  rob2048_wib256     mcf_s        --rob-size 2048 --wib --wib-size 256
+ 98  run  rob2048_wib256     bwaves_s     --rob-size 2048 --wib --wib-size 256
+ 99  run  rob2048_wib256     exchange2_s  --rob-size 2048 --wib --wib-size 256
+100  run  rob2048_wib256     nab_s        --rob-size 2048 --wib --wib-size 256
+101  run  rob2048_wib512     lbm_s        --rob-size 2048 --wib --wib-size 512
+102  run  rob2048_wib512     mcf_s        --rob-size 2048 --wib --wib-size 512
+103  run  rob2048_wib512     bwaves_s     --rob-size 2048 --wib --wib-size 512
+104  run  rob2048_wib512     exchange2_s  --rob-size 2048 --wib --wib-size 512
+105  run  rob2048_wib512     nab_s        --rob-size 2048 --wib --wib-size 512
+106  run  rob2048_wib1024    lbm_s        --rob-size 2048 --wib --wib-size 1024
+107  run  rob2048_wib1024    mcf_s        --rob-size 2048 --wib --wib-size 1024
+108  run  rob2048_wib1024    bwaves_s     --rob-size 2048 --wib --wib-size 1024
+109  run  rob2048_wib1024    exchange2_s  --rob-size 2048 --wib --wib-size 1024
+110  run  rob2048_wib1024    nab_s        --rob-size 2048 --wib --wib-size 1024
+111  run  rob2048_wib2048    lbm_s        --rob-size 2048 --wib --wib-size 2048
+112  run  rob2048_wib2048    mcf_s        --rob-size 2048 --wib --wib-size 2048
+113  run  rob2048_wib2048    bwaves_s     --rob-size 2048 --wib --wib-size 2048
+114  run  rob2048_wib2048    exchange2_s  --rob-size 2048 --wib --wib-size 2048
+115  run  rob2048_wib2048    nab_s        --rob-size 2048 --wib --wib-size 2048
+116  run  rob2048_wib4096    lbm_s        --rob-size 2048 --wib --wib-size 4096
+117  run  rob2048_wib4096    mcf_s        --rob-size 2048 --wib --wib-size 4096
+118  run  rob2048_wib4096    bwaves_s     --rob-size 2048 --wib --wib-size 4096
+119  run  rob2048_wib4096    exchange2_s  --rob-size 2048 --wib --wib-size 4096
+120  run  rob2048_wib4096    nab_s        --rob-size 2048 --wib --wib-size 4096
+121  run  rob4096_nowib      lbm_s        --rob-size 4096 --lsq-size 2048
+122  run  rob4096_nowib      mcf_s        --rob-size 4096 --lsq-size 2048
+123  run  rob4096_nowib      bwaves_s     --rob-size 4096 --lsq-size 2048
+124  run  rob4096_nowib      exchange2_s  --rob-size 4096 --lsq-size 2048
+125  run  rob4096_nowib      nab_s        --rob-size 4096 --lsq-size 2048
+126  run  rob4096_wib256     lbm_s        --rob-size 4096 --wib --wib-size 256
+127  run  rob4096_wib256     mcf_s        --rob-size 4096 --wib --wib-size 256
+128  run  rob4096_wib256     bwaves_s     --rob-size 4096 --wib --wib-size 256
+129  run  rob4096_wib256     exchange2_s  --rob-size 4096 --wib --wib-size 256
+130  run  rob4096_wib256     nab_s        --rob-size 4096 --wib --wib-size 256
+131  run  rob4096_wib512     lbm_s        --rob-size 4096 --wib --wib-size 512
+132  run  rob4096_wib512     mcf_s        --rob-size 4096 --wib --wib-size 512
+133  run  rob4096_wib512     bwaves_s     --rob-size 4096 --wib --wib-size 512
+134  run  rob4096_wib512     exchange2_s  --rob-size 4096 --wib --wib-size 512
+135  run  rob4096_wib512     nab_s        --rob-size 4096 --wib --wib-size 512
+136  run  rob4096_wib1024    lbm_s        --rob-size 4096 --wib --wib-size 1024
+137  run  rob4096_wib1024    mcf_s        --rob-size 4096 --wib --wib-size 1024
+138  run  rob4096_wib1024    bwaves_s     --rob-size 4096 --wib --wib-size 1024
+139  run  rob4096_wib1024    exchange2_s  --rob-size 4096 --wib --wib-size 1024
+140  run  rob4096_wib1024    nab_s        --rob-size 4096 --wib --wib-size 1024
+141  run  rob4096_wib2048    lbm_s        --rob-size 4096 --wib --wib-size 2048
+142  run  rob4096_wib2048    mcf_s        --rob-size 4096 --wib --wib-size 2048
+143  run  rob4096_wib2048    bwaves_s     --rob-size 4096 --wib --wib-size 2048
+144  run  rob4096_wib2048    exchange2_s  --rob-size 4096 --wib --wib-size 2048
+145  run  rob4096_wib2048    nab_s        --rob-size 4096 --wib --wib-size 2048
+146  run  rob4096_wib4096    lbm_s        --rob-size 4096 --wib --wib-size 4096
+147  run  rob4096_wib4096    mcf_s        --rob-size 4096 --wib --wib-size 4096
+148  run  rob4096_wib4096    bwaves_s     --rob-size 4096 --wib --wib-size 4096
+149  run  rob4096_wib4096    exchange2_s  --rob-size 4096 --wib --wib-size 4096
+150  run  rob4096_wib4096    nab_s        --rob-size 4096 --wib --wib-size 4096
+==============================================================
+label      seltest
+started    2026-11-13 19:52:13
+host       4f0e034b6b64 / 20 cores
+memory     unlimited
+git        b41e446 docker (dirty)
+extra      none
+fastfwd    --enable-fast-forward (1B + 100M, overrides any -ff/-sim in extra)
+arms       30
+tests      150  (running 1..150)
+selected   1  only=17
+jobs       8
+plan       results/seltest/plan.txt
+==============================================================
+benches    /work/benches  (all 5 present)
+  1  skip rob256_nowib       lbm_s        --rob-size 256 --lsq-size 128
+  2  skip rob256_nowib       mcf_s        --rob-size 256 --lsq-size 128
+  3  skip rob256_nowib       bwaves_s     --rob-size 256 --lsq-size 128
+  4  skip rob256_nowib       exchange2_s  --rob-size 256 --lsq-size 128
+  5  skip rob256_nowib       nab_s        --rob-size 256 --lsq-size 128
+  6  skip rob256_wib256      lbm_s        --rob-size 256 --wib --wib-size 256
+  7  skip rob256_wib256      mcf_s        --rob-size 256 --wib --wib-size 256
+  8  skip rob256_wib256      bwaves_s     --rob-size 256 --wib --wib-size 256
+  9  skip rob256_wib256      exchange2_s  --rob-size 256 --wib --wib-size 256
+ 10  skip rob256_wib256      nab_s        --rob-size 256 --wib --wib-size 256
+ 11  skip rob256_wib512      lbm_s        --rob-size 256 --wib --wib-size 512
+ 12  skip rob256_wib512      mcf_s        --rob-size 256 --wib --wib-size 512
+ 13  skip rob256_wib512      bwaves_s     --rob-size 256 --wib --wib-size 512
+ 14  skip rob256_wib512      exchange2_s  --rob-size 256 --wib --wib-size 512
+ 15  skip rob256_wib512      nab_s        --rob-size 256 --wib --wib-size 512
+ 16  skip rob256_wib1024     lbm_s        --rob-size 256 --wib --wib-size 1024
+ 17  run  rob256_wib1024     mcf_s        --rob-size 256 --wib --wib-size 1024
+ 18  skip rob256_wib1024     bwaves_s     --rob-size 256 --wib --wib-size 1024
+ 19  skip rob256_wib1024     exchange2_s  --rob-size 256 --wib --wib-size 1024
+ 20  skip rob256_wib1024     nab_s        --rob-size 256 --wib --wib-size 1024
+ 21  skip rob256_wib2048     lbm_s        --rob-size 256 --wib --wib-size 2048
+ 22  skip rob256_wib2048     mcf_s        --rob-size 256 --wib --wib-size 2048
+ 23  skip rob256_wib2048     bwaves_s     --rob-size 256 --wib --wib-size 2048
+ 24  skip rob256_wib2048     exchange2_s  --rob-size 256 --wib --wib-size 2048
+ 25  skip rob256_wib2048     nab_s        --rob-size 256 --wib --wib-size 2048
+ 26  skip rob256_wib4096     lbm_s        --rob-size 256 --wib --wib-size 4096
+ 27  skip rob256_wib4096     mcf_s        --rob-size 256 --wib --wib-size 4096
+ 28  skip rob256_wib4096     bwaves_s     --rob-size 256 --wib --wib-size 4096
+ 29  skip rob256_wib4096     exchange2_s  --rob-size 256 --wib --wib-size 4096
+ 30  skip rob256_wib4096     nab_s        --rob-size 256 --wib --wib-size 4096
+ 31  skip rob512_nowib       lbm_s        --rob-size 512 --lsq-size 256
+ 32  skip rob512_nowib       mcf_s        --rob-size 512 --lsq-size 256
+ 33  skip rob512_nowib       bwaves_s     --rob-size 512 --lsq-size 256
+ 34  skip rob512_nowib       exchange2_s  --rob-size 512 --lsq-size 256
+ 35  skip rob512_nowib       nab_s        --rob-size 512 --lsq-size 256
+ 36  skip rob512_wib256      lbm_s        --rob-size 512 --wib --wib-size 256
+ 37  skip rob512_wib256      mcf_s        --rob-size 512 --wib --wib-size 256
+ 38  skip rob512_wib256      bwaves_s     --rob-size 512 --wib --wib-size 256
+ 39  skip rob512_wib256      exchange2_s  --rob-size 512 --wib --wib-size 256
+ 40  skip rob512_wib256      nab_s        --rob-size 512 --wib --wib-size 256
+ 41  skip rob512_wib512      lbm_s        --rob-size 512 --wib --wib-size 512
+ 42  skip rob512_wib512      mcf_s        --rob-size 512 --wib --wib-size 512
+ 43  skip rob512_wib512      bwaves_s     --rob-size 512 --wib --wib-size 512
+ 44  skip rob512_wib512      exchange2_s  --rob-size 512 --wib --wib-size 512
+ 45  skip rob512_wib512      nab_s        --rob-size 512 --wib --wib-size 512
+ 46  skip rob512_wib1024     lbm_s        --rob-size 512 --wib --wib-size 1024
+ 47  skip rob512_wib1024     mcf_s        --rob-size 512 --wib --wib-size 1024
+ 48  skip rob512_wib1024     bwaves_s     --rob-size 512 --wib --wib-size 1024
+ 49  skip rob512_wib1024     exchange2_s  --rob-size 512 --wib --wib-size 1024
+ 50  skip rob512_wib1024     nab_s        --rob-size 512 --wib --wib-size 1024
+ 51  skip rob512_wib2048     lbm_s        --rob-size 512 --wib --wib-size 2048
+ 52  skip rob512_wib2048     mcf_s        --rob-size 512 --wib --wib-size 2048
+ 53  skip rob512_wib2048     bwaves_s     --rob-size 512 --wib --wib-size 2048
+ 54  skip rob512_wib2048     exchange2_s  --rob-size 512 --wib --wib-size 2048
+ 55  skip rob512_wib2048     nab_s        --rob-size 512 --wib --wib-size 2048
+ 56  skip rob512_wib4096     lbm_s        --rob-size 512 --wib --wib-size 4096
+ 57  skip rob512_wib4096     mcf_s        --rob-size 512 --wib --wib-size 4096
+ 58  skip rob512_wib4096     bwaves_s     --rob-size 512 --wib --wib-size 4096
+ 59  skip rob512_wib4096     exchange2_s  --rob-size 512 --wib --wib-size 4096
+ 60  skip rob512_wib4096     nab_s        --rob-size 512 --wib --wib-size 4096
+ 61  skip rob1024_nowib      lbm_s        --rob-size 1024 --lsq-size 512
+ 62  skip rob1024_nowib      mcf_s        --rob-size 1024 --lsq-size 512
+ 63  skip rob1024_nowib      bwaves_s     --rob-size 1024 --lsq-size 512
+ 64  skip rob1024_nowib      exchange2_s  --rob-size 1024 --lsq-size 512
+ 65  skip rob1024_nowib      nab_s        --rob-size 1024 --lsq-size 512
+ 66  skip rob1024_wib256     lbm_s        --rob-size 1024 --wib --wib-size 256
+ 67  skip rob1024_wib256     mcf_s        --rob-size 1024 --wib --wib-size 256
+ 68  skip rob1024_wib256     bwaves_s     --rob-size 1024 --wib --wib-size 256
+ 69  skip rob1024_wib256     exchange2_s  --rob-size 1024 --wib --wib-size 256
+ 70  skip rob1024_wib256     nab_s        --rob-size 1024 --wib --wib-size 256
+ 71  skip rob1024_wib512     lbm_s        --rob-size 1024 --wib --wib-size 512
+ 72  skip rob1024_wib512     mcf_s        --rob-size 1024 --wib --wib-size 512
+ 73  skip rob1024_wib512     bwaves_s     --rob-size 1024 --wib --wib-size 512
+ 74  skip rob1024_wib512     exchange2_s  --rob-size 1024 --wib --wib-size 512
+ 75  skip rob1024_wib512     nab_s        --rob-size 1024 --wib --wib-size 512
+ 76  skip rob1024_wib1024    lbm_s        --rob-size 1024 --wib --wib-size 1024
+ 77  skip rob1024_wib1024    mcf_s        --rob-size 1024 --wib --wib-size 1024
+ 78  skip rob1024_wib1024    bwaves_s     --rob-size 1024 --wib --wib-size 1024
+ 79  skip rob1024_wib1024    exchange2_s  --rob-size 1024 --wib --wib-size 1024
+ 80  skip rob1024_wib1024    nab_s        --rob-size 1024 --wib --wib-size 1024
+ 81  skip rob1024_wib2048    lbm_s        --rob-size 1024 --wib --wib-size 2048
+ 82  skip rob1024_wib2048    mcf_s        --rob-size 1024 --wib --wib-size 2048
+ 83  skip rob1024_wib2048    bwaves_s     --rob-size 1024 --wib --wib-size 2048
+ 84  skip rob1024_wib2048    exchange2_s  --rob-size 1024 --wib --wib-size 2048
+ 85  skip rob1024_wib2048    nab_s        --rob-size 1024 --wib --wib-size 2048
+ 86  skip rob1024_wib4096    lbm_s        --rob-size 1024 --wib --wib-size 4096
+ 87  skip rob1024_wib4096    mcf_s        --rob-size 1024 --wib --wib-size 4096
+ 88  skip rob1024_wib4096    bwaves_s     --rob-size 1024 --wib --wib-size 4096
+ 89  skip rob1024_wib4096    exchange2_s  --rob-size 1024 --wib --wib-size 4096
+ 90  skip rob1024_wib4096    nab_s        --rob-size 1024 --wib --wib-size 4096
+ 91  skip rob2048_nowib      lbm_s        --rob-size 2048 --lsq-size 1024
+ 92  skip rob2048_nowib      mcf_s        --rob-size 2048 --lsq-size 1024
+ 93  skip rob2048_nowib      bwaves_s     --rob-size 2048 --lsq-size 1024
+ 94  skip rob2048_nowib      exchange2_s  --rob-size 2048 --lsq-size 1024
+ 95  skip rob2048_nowib      nab_s        --rob-size 2048 --lsq-size 1024
+ 96  skip rob2048_wib256     lbm_s        --rob-size 2048 --wib --wib-size 256
+ 97  skip rob2048_wib256     mcf_s        --rob-size 2048 --wib --wib-size 256
+ 98  skip rob2048_wib256     bwaves_s     --rob-size 2048 --wib --wib-size 256
+ 99  skip rob2048_wib256     exchange2_s  --rob-size 2048 --wib --wib-size 256
+100  skip rob2048_wib256     nab_s        --rob-size 2048 --wib --wib-size 256
+101  skip rob2048_wib512     lbm_s        --rob-size 2048 --wib --wib-size 512
+102  skip rob2048_wib512     mcf_s        --rob-size 2048 --wib --wib-size 512
+103  skip rob2048_wib512     bwaves_s     --rob-size 2048 --wib --wib-size 512
+104  skip rob2048_wib512     exchange2_s  --rob-size 2048 --wib --wib-size 512
+105  skip rob2048_wib512     nab_s        --rob-size 2048 --wib --wib-size 512
+106  skip rob2048_wib1024    lbm_s        --rob-size 2048 --wib --wib-size 1024
+107  skip rob2048_wib1024    mcf_s        --rob-size 2048 --wib --wib-size 1024
+108  skip rob2048_wib1024    bwaves_s     --rob-size 2048 --wib --wib-size 1024
+109  skip rob2048_wib1024    exchange2_s  --rob-size 2048 --wib --wib-size 1024
+110  skip rob2048_wib1024    nab_s        --rob-size 2048 --wib --wib-size 1024
+111  skip rob2048_wib2048    lbm_s        --rob-size 2048 --wib --wib-size 2048
+112  skip rob2048_wib2048    mcf_s        --rob-size 2048 --wib --wib-size 2048
+113  skip rob2048_wib2048    bwaves_s     --rob-size 2048 --wib --wib-size 2048
+114  skip rob2048_wib2048    exchange2_s  --rob-size 2048 --wib --wib-size 2048
+115  skip rob2048_wib2048    nab_s        --rob-size 2048 --wib --wib-size 2048
+116  skip rob2048_wib4096    lbm_s        --rob-size 2048 --wib --wib-size 4096
+117  skip rob2048_wib4096    mcf_s        --rob-size 2048 --wib --wib-size 4096
+118  skip rob2048_wib4096    bwaves_s     --rob-size 2048 --wib --wib-size 4096
+119  skip rob2048_wib4096    exchange2_s  --rob-size 2048 --wib --wib-size 4096
+120  skip rob2048_wib4096    nab_s        --rob-size 2048 --wib --wib-size 4096
+121  skip rob4096_nowib      lbm_s        --rob-size 4096 --lsq-size 2048
+122  skip rob4096_nowib      mcf_s        --rob-size 4096 --lsq-size 2048
+123  skip rob4096_nowib      bwaves_s     --rob-size 4096 --lsq-size 2048
+124  skip rob4096_nowib      exchange2_s  --rob-size 4096 --lsq-size 2048
+125  skip rob4096_nowib      nab_s        --rob-size 4096 --lsq-size 2048
+126  skip rob4096_wib256     lbm_s        --rob-size 4096 --wib --wib-size 256
+127  skip rob4096_wib256     mcf_s        --rob-size 4096 --wib --wib-size 256
+128  skip rob4096_wib256     bwaves_s     --rob-size 4096 --wib --wib-size 256
+129  skip rob4096_wib256     exchange2_s  --rob-size 4096 --wib --wib-size 256
+130  skip rob4096_wib256     nab_s        --rob-size 4096 --wib --wib-size 256
+131  skip rob4096_wib512     lbm_s        --rob-size 4096 --wib --wib-size 512
+132  skip rob4096_wib512     mcf_s        --rob-size 4096 --wib --wib-size 512
+133  skip rob4096_wib512     bwaves_s     --rob-size 4096 --wib --wib-size 512
+134  skip rob4096_wib512     exchange2_s  --rob-size 4096 --wib --wib-size 512
+135  skip rob4096_wib512     nab_s        --rob-size 4096 --wib --wib-size 512
+136  skip rob4096_wib1024    lbm_s        --rob-size 4096 --wib --wib-size 1024
+137  skip rob4096_wib1024    mcf_s        --rob-size 4096 --wib --wib-size 1024
+138  skip rob4096_wib1024    bwaves_s     --rob-size 4096 --wib --wib-size 1024
+139  skip rob4096_wib1024    exchange2_s  --rob-size 4096 --wib --wib-size 1024
+140  skip rob4096_wib1024    nab_s        --rob-size 4096 --wib --wib-size 1024
+141  skip rob4096_wib2048    lbm_s        --rob-size 4096 --wib --wib-size 2048
+142  skip rob4096_wib2048    mcf_s        --rob-size 4096 --wib --wib-size 2048
+143  skip rob4096_wib2048    bwaves_s     --rob-size 4096 --wib --wib-size 2048
+144  skip rob4096_wib2048    exchange2_s  --rob-size 4096 --wib --wib-size 2048
+145  skip rob4096_wib2048    nab_s        --rob-size 4096 --wib --wib-size 2048
+146  skip rob4096_wib4096    lbm_s        --rob-size 4096 --wib --wib-size 4096
+147  skip rob4096_wib4096    mcf_s        --rob-size 4096 --wib --wib-size 4096
+148  skip rob4096_wib4096    bwaves_s     --rob-size 4096 --wib --wib-size 4096
+149  skip rob4096_wib4096    exchange2_s  --rob-size 4096 --wib --wib-size 4096
+150  skip rob4096_wib4096    nab_s        --rob-size 4096 --wib --wib-size 4096
+==============================================================
+label      seltest
+started    2026-11-13 19:52:24
+host       4f0e034b6b64 / 20 cores
+memory     unlimited
+git        b41e446 docker (dirty)
+extra      none
+fastfwd    --enable-fast-forward (1B + 100M, overrides any -ff/-sim in extra)
+arms       30
+tests      150  (running 1..150)
+selected   3  only=3,7,20
+jobs       8
+plan       results/seltest/plan.txt
+==============================================================
+benches    /work/benches  (all 5 present)
+  1  skip rob256_nowib       lbm_s        --rob-size 256 --lsq-size 128
+  2  skip rob256_nowib       mcf_s        --rob-size 256 --lsq-size 128
+  3  run  rob256_nowib       bwaves_s     --rob-size 256 --lsq-size 128
+  4  skip rob256_nowib       exchange2_s  --rob-size 256 --lsq-size 128
+  5  skip rob256_nowib       nab_s        --rob-size 256 --lsq-size 128
+  6  skip rob256_wib256      lbm_s        --rob-size 256 --wib --wib-size 256
+  7  run  rob256_wib256      mcf_s        --rob-size 256 --wib --wib-size 256
+  8  skip rob256_wib256      bwaves_s     --rob-size 256 --wib --wib-size 256
+  9  skip rob256_wib256      exchange2_s  --rob-size 256 --wib --wib-size 256
+ 10  skip rob256_wib256      nab_s        --rob-size 256 --wib --wib-size 256
+ 11  skip rob256_wib512      lbm_s        --rob-size 256 --wib --wib-size 512
+ 12  skip rob256_wib512      mcf_s        --rob-size 256 --wib --wib-size 512
+ 13  skip rob256_wib512      bwaves_s     --rob-size 256 --wib --wib-size 512
+ 14  skip rob256_wib512      exchange2_s  --rob-size 256 --wib --wib-size 512
+ 15  skip rob256_wib512      nab_s        --rob-size 256 --wib --wib-size 512
+ 16  skip rob256_wib1024     lbm_s        --rob-size 256 --wib --wib-size 1024
+ 17  skip rob256_wib1024     mcf_s        --rob-size 256 --wib --wib-size 1024
+ 18  skip rob256_wib1024     bwaves_s     --rob-size 256 --wib --wib-size 1024
+ 19  skip rob256_wib1024     exchange2_s  --rob-size 256 --wib --wib-size 1024
+ 20  run  rob256_wib1024     nab_s        --rob-size 256 --wib --wib-size 1024
+ 21  skip rob256_wib2048     lbm_s        --rob-size 256 --wib --wib-size 2048
+ 22  skip rob256_wib2048     mcf_s        --rob-size 256 --wib --wib-size 2048
+ 23  skip rob256_wib2048     bwaves_s     --rob-size 256 --wib --wib-size 2048
+ 24  skip rob256_wib2048     exchange2_s  --rob-size 256 --wib --wib-size 2048
+ 25  skip rob256_wib2048     nab_s        --rob-size 256 --wib --wib-size 2048
+ 26  skip rob256_wib4096     lbm_s        --rob-size 256 --wib --wib-size 4096
+ 27  skip rob256_wib4096     mcf_s        --rob-size 256 --wib --wib-size 4096
+ 28  skip rob256_wib4096     bwaves_s     --rob-size 256 --wib --wib-size 4096
+ 29  skip rob256_wib4096     exchange2_s  --rob-size 256 --wib --wib-size 4096
+ 30  skip rob256_wib4096     nab_s        --rob-size 256 --wib --wib-size 4096
+ 31  skip rob512_nowib       lbm_s        --rob-size 512 --lsq-size 256
+ 32  skip rob512_nowib       mcf_s        --rob-size 512 --lsq-size 256
+ 33  skip rob512_nowib       bwaves_s     --rob-size 512 --lsq-size 256
+ 34  skip rob512_nowib       exchange2_s  --rob-size 512 --lsq-size 256
+ 35  skip rob512_nowib       nab_s        --rob-size 512 --lsq-size 256
+ 36  skip rob512_wib256      lbm_s        --rob-size 512 --wib --wib-size 256
+ 37  skip rob512_wib256      mcf_s        --rob-size 512 --wib --wib-size 256
+ 38  skip rob512_wib256      bwaves_s     --rob-size 512 --wib --wib-size 256
+ 39  skip rob512_wib256      exchange2_s  --rob-size 512 --wib --wib-size 256
+ 40  skip rob512_wib256      nab_s        --rob-size 512 --wib --wib-size 256
+ 41  skip rob512_wib512      lbm_s        --rob-size 512 --wib --wib-size 512
+ 42  skip rob512_wib512      mcf_s        --rob-size 512 --wib --wib-size 512
+ 43  skip rob512_wib512      bwaves_s     --rob-size 512 --wib --wib-size 512
+ 44  skip rob512_wib512      exchange2_s  --rob-size 512 --wib --wib-size 512
+ 45  skip rob512_wib512      nab_s        --rob-size 512 --wib --wib-size 512
+ 46  skip rob512_wib1024     lbm_s        --rob-size 512 --wib --wib-size 1024
+ 47  skip rob512_wib1024     mcf_s        --rob-size 512 --wib --wib-size 1024
+ 48  skip rob512_wib1024     bwaves_s     --rob-size 512 --wib --wib-size 1024
+ 49  skip rob512_wib1024     exchange2_s  --rob-size 512 --wib --wib-size 1024
+ 50  skip rob512_wib1024     nab_s        --rob-size 512 --wib --wib-size 1024
+ 51  skip rob512_wib2048     lbm_s        --rob-size 512 --wib --wib-size 2048
+ 52  skip rob512_wib2048     mcf_s        --rob-size 512 --wib --wib-size 2048
+ 53  skip rob512_wib2048     bwaves_s     --rob-size 512 --wib --wib-size 2048
+ 54  skip rob512_wib2048     exchange2_s  --rob-size 512 --wib --wib-size 2048
+ 55  skip rob512_wib2048     nab_s        --rob-size 512 --wib --wib-size 2048
+ 56  skip rob512_wib4096     lbm_s        --rob-size 512 --wib --wib-size 4096
+ 57  skip rob512_wib4096     mcf_s        --rob-size 512 --wib --wib-size 4096
+ 58  skip rob512_wib4096     bwaves_s     --rob-size 512 --wib --wib-size 4096
+ 59  skip rob512_wib4096     exchange2_s  --rob-size 512 --wib --wib-size 4096
+ 60  skip rob512_wib4096     nab_s        --rob-size 512 --wib --wib-size 4096
+ 61  skip rob1024_nowib      lbm_s        --rob-size 1024 --lsq-size 512
+ 62  skip rob1024_nowib      mcf_s        --rob-size 1024 --lsq-size 512
+ 63  skip rob1024_nowib      bwaves_s     --rob-size 1024 --lsq-size 512
+ 64  skip rob1024_nowib      exchange2_s  --rob-size 1024 --lsq-size 512
+ 65  skip rob1024_nowib      nab_s        --rob-size 1024 --lsq-size 512
+ 66  skip rob1024_wib256     lbm_s        --rob-size 1024 --wib --wib-size 256
+ 67  skip rob1024_wib256     mcf_s        --rob-size 1024 --wib --wib-size 256
+ 68  skip rob1024_wib256     bwaves_s     --rob-size 1024 --wib --wib-size 256
+ 69  skip rob1024_wib256     exchange2_s  --rob-size 1024 --wib --wib-size 256
+ 70  skip rob1024_wib256     nab_s        --rob-size 1024 --wib --wib-size 256
+ 71  skip rob1024_wib512     lbm_s        --rob-size 1024 --wib --wib-size 512
+ 72  skip rob1024_wib512     mcf_s        --rob-size 1024 --wib --wib-size 512
+ 73  skip rob1024_wib512     bwaves_s     --rob-size 1024 --wib --wib-size 512
+ 74  skip rob1024_wib512     exchange2_s  --rob-size 1024 --wib --wib-size 512
+ 75  skip rob1024_wib512     nab_s        --rob-size 1024 --wib --wib-size 512
+ 76  skip rob1024_wib1024    lbm_s        --rob-size 1024 --wib --wib-size 1024
+ 77  skip rob1024_wib1024    mcf_s        --rob-size 1024 --wib --wib-size 1024
+ 78  skip rob1024_wib1024    bwaves_s     --rob-size 1024 --wib --wib-size 1024
+ 79  skip rob1024_wib1024    exchange2_s  --rob-size 1024 --wib --wib-size 1024
+ 80  skip rob1024_wib1024    nab_s        --rob-size 1024 --wib --wib-size 1024
+ 81  skip rob1024_wib2048    lbm_s        --rob-size 1024 --wib --wib-size 2048
+ 82  skip rob1024_wib2048    mcf_s        --rob-size 1024 --wib --wib-size 2048
+ 83  skip rob1024_wib2048    bwaves_s     --rob-size 1024 --wib --wib-size 2048
+ 84  skip rob1024_wib2048    exchange2_s  --rob-size 1024 --wib --wib-size 2048
+ 85  skip rob1024_wib2048    nab_s        --rob-size 1024 --wib --wib-size 2048
+ 86  skip rob1024_wib4096    lbm_s        --rob-size 1024 --wib --wib-size 4096
+ 87  skip rob1024_wib4096    mcf_s        --rob-size 1024 --wib --wib-size 4096
+ 88  skip rob1024_wib4096    bwaves_s     --rob-size 1024 --wib --wib-size 4096
+ 89  skip rob1024_wib4096    exchange2_s  --rob-size 1024 --wib --wib-size 4096
+ 90  skip rob1024_wib4096    nab_s        --rob-size 1024 --wib --wib-size 4096
+ 91  skip rob2048_nowib      lbm_s        --rob-size 2048 --lsq-size 1024
+ 92  skip rob2048_nowib      mcf_s        --rob-size 2048 --lsq-size 1024
+ 93  skip rob2048_nowib      bwaves_s     --rob-size 2048 --lsq-size 1024
+ 94  skip rob2048_nowib      exchange2_s  --rob-size 2048 --lsq-size 1024
+ 95  skip rob2048_nowib      nab_s        --rob-size 2048 --lsq-size 1024
+ 96  skip rob2048_wib256     lbm_s        --rob-size 2048 --wib --wib-size 256
+ 97  skip rob2048_wib256     mcf_s        --rob-size 2048 --wib --wib-size 256
+ 98  skip rob2048_wib256     bwaves_s     --rob-size 2048 --wib --wib-size 256
+ 99  skip rob2048_wib256     exchange2_s  --rob-size 2048 --wib --wib-size 256
+100  skip rob2048_wib256     nab_s        --rob-size 2048 --wib --wib-size 256
+101  skip rob2048_wib512     lbm_s        --rob-size 2048 --wib --wib-size 512
+102  skip rob2048_wib512     mcf_s        --rob-size 2048 --wib --wib-size 512
+103  skip rob2048_wib512     bwaves_s     --rob-size 2048 --wib --wib-size 512
+104  skip rob2048_wib512     exchange2_s  --rob-size 2048 --wib --wib-size 512
+105  skip rob2048_wib512     nab_s        --rob-size 2048 --wib --wib-size 512
+106  skip rob2048_wib1024    lbm_s        --rob-size 2048 --wib --wib-size 1024
+107  skip rob2048_wib1024    mcf_s        --rob-size 2048 --wib --wib-size 1024
+108  skip rob2048_wib1024    bwaves_s     --rob-size 2048 --wib --wib-size 1024
+109  skip rob2048_wib1024    exchange2_s  --rob-size 2048 --wib --wib-size 1024
+110  skip rob2048_wib1024    nab_s        --rob-size 2048 --wib --wib-size 1024
+111  skip rob2048_wib2048    lbm_s        --rob-size 2048 --wib --wib-size 2048
+112  skip rob2048_wib2048    mcf_s        --rob-size 2048 --wib --wib-size 2048
+113  skip rob2048_wib2048    bwaves_s     --rob-size 2048 --wib --wib-size 2048
+114  skip rob2048_wib2048    exchange2_s  --rob-size 2048 --wib --wib-size 2048
+115  skip rob2048_wib2048    nab_s        --rob-size 2048 --wib --wib-size 2048
+116  skip rob2048_wib4096    lbm_s        --rob-size 2048 --wib --wib-size 4096
+117  skip rob2048_wib4096    mcf_s        --rob-size 2048 --wib --wib-size 4096
+118  skip rob2048_wib4096    bwaves_s     --rob-size 2048 --wib --wib-size 4096
+119  skip rob2048_wib4096    exchange2_s  --rob-size 2048 --wib --wib-size 4096
+120  skip rob2048_wib4096    nab_s        --rob-size 2048 --wib --wib-size 4096
+121  skip rob4096_nowib      lbm_s        --rob-size 4096 --lsq-size 2048
+122  skip rob4096_nowib      mcf_s        --rob-size 4096 --lsq-size 2048
+123  skip rob4096_nowib      bwaves_s     --rob-size 4096 --lsq-size 2048
+124  skip rob4096_nowib      exchange2_s  --rob-size 4096 --lsq-size 2048
+125  skip rob4096_nowib      nab_s        --rob-size 4096 --lsq-size 2048
+126  skip rob4096_wib256     lbm_s        --rob-size 4096 --wib --wib-size 256
+127  skip rob4096_wib256     mcf_s        --rob-size 4096 --wib --wib-size 256
+128  skip rob4096_wib256     bwaves_s     --rob-size 4096 --wib --wib-size 256
+129  skip rob4096_wib256     exchange2_s  --rob-size 4096 --wib --wib-size 256
+130  skip rob4096_wib256     nab_s        --rob-size 4096 --wib --wib-size 256
+131  skip rob4096_wib512     lbm_s        --rob-size 4096 --wib --wib-size 512
+132  skip rob4096_wib512     mcf_s        --rob-size 4096 --wib --wib-size 512
+133  skip rob4096_wib512     bwaves_s     --rob-size 4096 --wib --wib-size 512
+134  skip rob4096_wib512     exchange2_s  --rob-size 4096 --wib --wib-size 512
+135  skip rob4096_wib512     nab_s        --rob-size 4096 --wib --wib-size 512
+136  skip rob4096_wib1024    lbm_s        --rob-size 4096 --wib --wib-size 1024
+137  skip rob4096_wib1024    mcf_s        --rob-size 4096 --wib --wib-size 1024
+138  skip rob4096_wib1024    bwaves_s     --rob-size 4096 --wib --wib-size 1024
+139  skip rob4096_wib1024    exchange2_s  --rob-size 4096 --wib --wib-size 1024
+140  skip rob4096_wib1024    nab_s        --rob-size 4096 --wib --wib-size 1024
+141  skip rob4096_wib2048    lbm_s        --rob-size 4096 --wib --wib-size 2048
+142  skip rob4096_wib2048    mcf_s        --rob-size 4096 --wib --wib-size 2048
+143  skip rob4096_wib2048    bwaves_s     --rob-size 4096 --wib --wib-size 2048
+144  skip rob4096_wib2048    exchange2_s  --rob-size 4096 --wib --wib-size 2048
+145  skip rob4096_wib2048    nab_s        --rob-size 4096 --wib --wib-size 2048
+146  skip rob4096_wib4096    lbm_s        --rob-size 4096 --wib --wib-size 4096
+147  skip rob4096_wib4096    mcf_s        --rob-size 4096 --wib --wib-size 4096
+148  skip rob4096_wib4096    bwaves_s     --rob-size 4096 --wib --wib-size 4096
+149  skip rob4096_wib4096    exchange2_s  --rob-size 4096 --wib --wib-size 4096
+150  skip rob4096_wib4096    nab_s        --rob-size 4096 --wib --wib-size 4096
+==============================================================
+label      seltest
+started    2026-11-13 19:52:35
+host       4f0e034b6b64 / 20 cores
+memory     unlimited
+git        b41e446 docker (dirty)
+extra      none
+fastfwd    --enable-fast-forward (1B + 100M, overrides any -ff/-sim in extra)
+arms       30
+tests      150  (running 1..150)
+selected   5  only=10-14
+jobs       8
+plan       results/seltest/plan.txt
+==============================================================
+benches    /work/benches  (all 5 present)
+  1  skip rob256_nowib       lbm_s        --rob-size 256 --lsq-size 128
+  2  skip rob256_nowib       mcf_s        --rob-size 256 --lsq-size 128
+  3  skip rob256_nowib       bwaves_s     --rob-size 256 --lsq-size 128
+  4  skip rob256_nowib       exchange2_s  --rob-size 256 --lsq-size 128
+  5  skip rob256_nowib       nab_s        --rob-size 256 --lsq-size 128
+  6  skip rob256_wib256      lbm_s        --rob-size 256 --wib --wib-size 256
+  7  skip rob256_wib256      mcf_s        --rob-size 256 --wib --wib-size 256
+  8  skip rob256_wib256      bwaves_s     --rob-size 256 --wib --wib-size 256
+  9  skip rob256_wib256      exchange2_s  --rob-size 256 --wib --wib-size 256
+ 10  run  rob256_wib256      nab_s        --rob-size 256 --wib --wib-size 256
+ 11  run  rob256_wib512      lbm_s        --rob-size 256 --wib --wib-size 512
+ 12  run  rob256_wib512      mcf_s        --rob-size 256 --wib --wib-size 512
+ 13  run  rob256_wib512      bwaves_s     --rob-size 256 --wib --wib-size 512
+ 14  run  rob256_wib512      exchange2_s  --rob-size 256 --wib --wib-size 512
+ 15  skip rob256_wib512      nab_s        --rob-size 256 --wib --wib-size 512
+ 16  skip rob256_wib1024     lbm_s        --rob-size 256 --wib --wib-size 1024
+ 17  skip rob256_wib1024     mcf_s        --rob-size 256 --wib --wib-size 1024
+ 18  skip rob256_wib1024     bwaves_s     --rob-size 256 --wib --wib-size 1024
+ 19  skip rob256_wib1024     exchange2_s  --rob-size 256 --wib --wib-size 1024
+ 20  skip rob256_wib1024     nab_s        --rob-size 256 --wib --wib-size 1024
+ 21  skip rob256_wib2048     lbm_s        --rob-size 256 --wib --wib-size 2048
+ 22  skip rob256_wib2048     mcf_s        --rob-size 256 --wib --wib-size 2048
+ 23  skip rob256_wib2048     bwaves_s     --rob-size 256 --wib --wib-size 2048
+ 24  skip rob256_wib2048     exchange2_s  --rob-size 256 --wib --wib-size 2048
+ 25  skip rob256_wib2048     nab_s        --rob-size 256 --wib --wib-size 2048
+ 26  skip rob256_wib4096     lbm_s        --rob-size 256 --wib --wib-size 4096
+ 27  skip rob256_wib4096     mcf_s        --rob-size 256 --wib --wib-size 4096
+ 28  skip rob256_wib4096     bwaves_s     --rob-size 256 --wib --wib-size 4096
+ 29  skip rob256_wib4096     exchange2_s  --rob-size 256 --wib --wib-size 4096
+ 30  skip rob256_wib4096     nab_s        --rob-size 256 --wib --wib-size 4096
+ 31  skip rob512_nowib       lbm_s        --rob-size 512 --lsq-size 256
+ 32  skip rob512_nowib       mcf_s        --rob-size 512 --lsq-size 256
+ 33  skip rob512_nowib       bwaves_s     --rob-size 512 --lsq-size 256
+ 34  skip rob512_nowib       exchange2_s  --rob-size 512 --lsq-size 256
+ 35  skip rob512_nowib       nab_s        --rob-size 512 --lsq-size 256
+ 36  skip rob512_wib256      lbm_s        --rob-size 512 --wib --wib-size 256
+ 37  skip rob512_wib256      mcf_s        --rob-size 512 --wib --wib-size 256
+ 38  skip rob512_wib256      bwaves_s     --rob-size 512 --wib --wib-size 256
+ 39  skip rob512_wib256      exchange2_s  --rob-size 512 --wib --wib-size 256
+ 40  skip rob512_wib256      nab_s        --rob-size 512 --wib --wib-size 256
+ 41  skip rob512_wib512      lbm_s        --rob-size 512 --wib --wib-size 512
+ 42  skip rob512_wib512      mcf_s        --rob-size 512 --wib --wib-size 512
+ 43  skip rob512_wib512      bwaves_s     --rob-size 512 --wib --wib-size 512
+ 44  skip rob512_wib512      exchange2_s  --rob-size 512 --wib --wib-size 512
+ 45  skip rob512_wib512      nab_s        --rob-size 512 --wib --wib-size 512
+ 46  skip rob512_wib1024     lbm_s        --rob-size 512 --wib --wib-size 1024
+ 47  skip rob512_wib1024     mcf_s        --rob-size 512 --wib --wib-size 1024
+ 48  skip rob512_wib1024     bwaves_s     --rob-size 512 --wib --wib-size 1024
+ 49  skip rob512_wib1024     exchange2_s  --rob-size 512 --wib --wib-size 1024
+ 50  skip rob512_wib1024     nab_s        --rob-size 512 --wib --wib-size 1024
+ 51  skip rob512_wib2048     lbm_s        --rob-size 512 --wib --wib-size 2048
+ 52  skip rob512_wib2048     mcf_s        --rob-size 512 --wib --wib-size 2048
+ 53  skip rob512_wib2048     bwaves_s     --rob-size 512 --wib --wib-size 2048
+ 54  skip rob512_wib2048     exchange2_s  --rob-size 512 --wib --wib-size 2048
+ 55  skip rob512_wib2048     nab_s        --rob-size 512 --wib --wib-size 2048
+ 56  skip rob512_wib4096     lbm_s        --rob-size 512 --wib --wib-size 4096
+ 57  skip rob512_wib4096     mcf_s        --rob-size 512 --wib --wib-size 4096
+ 58  skip rob512_wib4096     bwaves_s     --rob-size 512 --wib --wib-size 4096
+ 59  skip rob512_wib4096     exchange2_s  --rob-size 512 --wib --wib-size 4096
+ 60  skip rob512_wib4096     nab_s        --rob-size 512 --wib --wib-size 4096
+ 61  skip rob1024_nowib      lbm_s        --rob-size 1024 --lsq-size 512
+ 62  skip rob1024_nowib      mcf_s        --rob-size 1024 --lsq-size 512
+ 63  skip rob1024_nowib      bwaves_s     --rob-size 1024 --lsq-size 512
+ 64  skip rob1024_nowib      exchange2_s  --rob-size 1024 --lsq-size 512
+ 65  skip rob1024_nowib      nab_s        --rob-size 1024 --lsq-size 512
+ 66  skip rob1024_wib256     lbm_s        --rob-size 1024 --wib --wib-size 256
+ 67  skip rob1024_wib256     mcf_s        --rob-size 1024 --wib --wib-size 256
+ 68  skip rob1024_wib256     bwaves_s     --rob-size 1024 --wib --wib-size 256
+ 69  skip rob1024_wib256     exchange2_s  --rob-size 1024 --wib --wib-size 256
+ 70  skip rob1024_wib256     nab_s        --rob-size 1024 --wib --wib-size 256
+ 71  skip rob1024_wib512     lbm_s        --rob-size 1024 --wib --wib-size 512
+ 72  skip rob1024_wib512     mcf_s        --rob-size 1024 --wib --wib-size 512
+ 73  skip rob1024_wib512     bwaves_s     --rob-size 1024 --wib --wib-size 512
+ 74  skip rob1024_wib512     exchange2_s  --rob-size 1024 --wib --wib-size 512
+ 75  skip rob1024_wib512     nab_s        --rob-size 1024 --wib --wib-size 512
+ 76  skip rob1024_wib1024    lbm_s        --rob-size 1024 --wib --wib-size 1024
+ 77  skip rob1024_wib1024    mcf_s        --rob-size 1024 --wib --wib-size 1024
+ 78  skip rob1024_wib1024    bwaves_s     --rob-size 1024 --wib --wib-size 1024
+ 79  skip rob1024_wib1024    exchange2_s  --rob-size 1024 --wib --wib-size 1024
+ 80  skip rob1024_wib1024    nab_s        --rob-size 1024 --wib --wib-size 1024
+ 81  skip rob1024_wib2048    lbm_s        --rob-size 1024 --wib --wib-size 2048
+ 82  skip rob1024_wib2048    mcf_s        --rob-size 1024 --wib --wib-size 2048
+ 83  skip rob1024_wib2048    bwaves_s     --rob-size 1024 --wib --wib-size 2048
+ 84  skip rob1024_wib2048    exchange2_s  --rob-size 1024 --wib --wib-size 2048
+ 85  skip rob1024_wib2048    nab_s        --rob-size 1024 --wib --wib-size 2048
+ 86  skip rob1024_wib4096    lbm_s        --rob-size 1024 --wib --wib-size 4096
+ 87  skip rob1024_wib4096    mcf_s        --rob-size 1024 --wib --wib-size 4096
+ 88  skip rob1024_wib4096    bwaves_s     --rob-size 1024 --wib --wib-size 4096
+ 89  skip rob1024_wib4096    exchange2_s  --rob-size 1024 --wib --wib-size 4096
+ 90  skip rob1024_wib4096    nab_s        --rob-size 1024 --wib --wib-size 4096
+ 91  skip rob2048_nowib      lbm_s        --rob-size 2048 --lsq-size 1024
+ 92  skip rob2048_nowib      mcf_s        --rob-size 2048 --lsq-size 1024
+ 93  skip rob2048_nowib      bwaves_s     --rob-size 2048 --lsq-size 1024
+ 94  skip rob2048_nowib      exchange2_s  --rob-size 2048 --lsq-size 1024
+ 95  skip rob2048_nowib      nab_s        --rob-size 2048 --lsq-size 1024
+ 96  skip rob2048_wib256     lbm_s        --rob-size 2048 --wib --wib-size 256
+ 97  skip rob2048_wib256     mcf_s        --rob-size 2048 --wib --wib-size 256
+ 98  skip rob2048_wib256     bwaves_s     --rob-size 2048 --wib --wib-size 256
+ 99  skip rob2048_wib256     exchange2_s  --rob-size 2048 --wib --wib-size 256
+100  skip rob2048_wib256     nab_s        --rob-size 2048 --wib --wib-size 256
+101  skip rob2048_wib512     lbm_s        --rob-size 2048 --wib --wib-size 512
+102  skip rob2048_wib512     mcf_s        --rob-size 2048 --wib --wib-size 512
+103  skip rob2048_wib512     bwaves_s     --rob-size 2048 --wib --wib-size 512
+104  skip rob2048_wib512     exchange2_s  --rob-size 2048 --wib --wib-size 512
+105  skip rob2048_wib512     nab_s        --rob-size 2048 --wib --wib-size 512
+106  skip rob2048_wib1024    lbm_s        --rob-size 2048 --wib --wib-size 1024
+107  skip rob2048_wib1024    mcf_s        --rob-size 2048 --wib --wib-size 1024
+108  skip rob2048_wib1024    bwaves_s     --rob-size 2048 --wib --wib-size 1024
+109  skip rob2048_wib1024    exchange2_s  --rob-size 2048 --wib --wib-size 1024
+110  skip rob2048_wib1024    nab_s        --rob-size 2048 --wib --wib-size 1024
+111  skip rob2048_wib2048    lbm_s        --rob-size 2048 --wib --wib-size 2048
+112  skip rob2048_wib2048    mcf_s        --rob-size 2048 --wib --wib-size 2048
+113  skip rob2048_wib2048    bwaves_s     --rob-size 2048 --wib --wib-size 2048
+114  skip rob2048_wib2048    exchange2_s  --rob-size 2048 --wib --wib-size 2048
+115  skip rob2048_wib2048    nab_s        --rob-size 2048 --wib --wib-size 2048
+116  skip rob2048_wib4096    lbm_s        --rob-size 2048 --wib --wib-size 4096
+117  skip rob2048_wib4096    mcf_s        --rob-size 2048 --wib --wib-size 4096
+118  skip rob2048_wib4096    bwaves_s     --rob-size 2048 --wib --wib-size 4096
+119  skip rob2048_wib4096    exchange2_s  --rob-size 2048 --wib --wib-size 4096
+120  skip rob2048_wib4096    nab_s        --rob-size 2048 --wib --wib-size 4096
+121  skip rob4096_nowib      lbm_s        --rob-size 4096 --lsq-size 2048
+122  skip rob4096_nowib      mcf_s        --rob-size 4096 --lsq-size 2048
+123  skip rob4096_nowib      bwaves_s     --rob-size 4096 --lsq-size 2048
+124  skip rob4096_nowib      exchange2_s  --rob-size 4096 --lsq-size 2048
+125  skip rob4096_nowib      nab_s        --rob-size 4096 --lsq-size 2048
+126  skip rob4096_wib256     lbm_s        --rob-size 4096 --wib --wib-size 256
+127  skip rob4096_wib256     mcf_s        --rob-size 4096 --wib --wib-size 256
+128  skip rob4096_wib256     bwaves_s     --rob-size 4096 --wib --wib-size 256
+129  skip rob4096_wib256     exchange2_s  --rob-size 4096 --wib --wib-size 256
+130  skip rob4096_wib256     nab_s        --rob-size 4096 --wib --wib-size 256
+131  skip rob4096_wib512     lbm_s        --rob-size 4096 --wib --wib-size 512
+132  skip rob4096_wib512     mcf_s        --rob-size 4096 --wib --wib-size 512
+133  skip rob4096_wib512     bwaves_s     --rob-size 4096 --wib --wib-size 512
+134  skip rob4096_wib512     exchange2_s  --rob-size 4096 --wib --wib-size 512
+135  skip rob4096_wib512     nab_s        --rob-size 4096 --wib --wib-size 512
+136  skip rob4096_wib1024    lbm_s        --rob-size 4096 --wib --wib-size 1024
+137  skip rob4096_wib1024    mcf_s        --rob-size 4096 --wib --wib-size 1024
+138  skip rob4096_wib1024    bwaves_s     --rob-size 4096 --wib --wib-size 1024
+139  skip rob4096_wib1024    exchange2_s  --rob-size 4096 --wib --wib-size 1024
+140  skip rob4096_wib1024    nab_s        --rob-size 4096 --wib --wib-size 1024
+141  skip rob4096_wib2048    lbm_s        --rob-size 4096 --wib --wib-size 2048
+142  skip rob4096_wib2048    mcf_s        --rob-size 4096 --wib --wib-size 2048
+143  skip rob4096_wib2048    bwaves_s     --rob-size 4096 --wib --wib-size 2048
+144  skip rob4096_wib2048    exchange2_s  --rob-size 4096 --wib --wib-size 2048
+145  skip rob4096_wib2048    nab_s        --rob-size 4096 --wib --wib-size 2048
+146  skip rob4096_wib4096    lbm_s        --rob-size 4096 --wib --wib-size 4096
+147  skip rob4096_wib4096    mcf_s        --rob-size 4096 --wib --wib-size 4096
+148  skip rob4096_wib4096    bwaves_s     --rob-size 4096 --wib --wib-size 4096
+149  skip rob4096_wib4096    exchange2_s  --rob-size 4096 --wib --wib-size 4096
+150  skip rob4096_wib4096    nab_s        --rob-size 4096 --wib --wib-size 4096
+==============================================================
+label      seltest
+started    2026-11-13 19:52:45
+host       4f0e034b6b64 / 20 cores
+memory     unlimited
+git        b41e446 docker (dirty)
+extra      none
+fastfwd    --enable-fast-forward (1B + 100M, overrides any -ff/-sim in extra)
+arms       30
+tests      150  (running 1..150)
+selected   117  only=3,7,10-14,41-
+jobs       8
+plan       results/seltest/plan.txt
+==============================================================
+benches    /work/benches  (all 5 present)
+  1  skip rob256_nowib       lbm_s        --rob-size 256 --lsq-size 128
+  2  skip rob256_nowib       mcf_s        --rob-size 256 --lsq-size 128
+  3  run  rob256_nowib       bwaves_s     --rob-size 256 --lsq-size 128
+  4  skip rob256_nowib       exchange2_s  --rob-size 256 --lsq-size 128
+  5  skip rob256_nowib       nab_s        --rob-size 256 --lsq-size 128
+  6  skip rob256_wib256      lbm_s        --rob-size 256 --wib --wib-size 256
+  7  run  rob256_wib256      mcf_s        --rob-size 256 --wib --wib-size 256
+  8  skip rob256_wib256      bwaves_s     --rob-size 256 --wib --wib-size 256
+  9  skip rob256_wib256      exchange2_s  --rob-size 256 --wib --wib-size 256
+ 10  run  rob256_wib256      nab_s        --rob-size 256 --wib --wib-size 256
+ 11  run  rob256_wib512      lbm_s        --rob-size 256 --wib --wib-size 512
+ 12  run  rob256_wib512      mcf_s        --rob-size 256 --wib --wib-size 512
+ 13  run  rob256_wib512      bwaves_s     --rob-size 256 --wib --wib-size 512
+ 14  run  rob256_wib512      exchange2_s  --rob-size 256 --wib --wib-size 512
+ 15  skip rob256_wib512      nab_s        --rob-size 256 --wib --wib-size 512
+ 16  skip rob256_wib1024     lbm_s        --rob-size 256 --wib --wib-size 1024
+ 17  skip rob256_wib1024     mcf_s        --rob-size 256 --wib --wib-size 1024
+ 18  skip rob256_wib1024     bwaves_s     --rob-size 256 --wib --wib-size 1024
+ 19  skip rob256_wib1024     exchange2_s  --rob-size 256 --wib --wib-size 1024
+ 20  skip rob256_wib1024     nab_s        --rob-size 256 --wib --wib-size 1024
+ 21  skip rob256_wib2048     lbm_s        --rob-size 256 --wib --wib-size 2048
+ 22  skip rob256_wib2048     mcf_s        --rob-size 256 --wib --wib-size 2048
+ 23  skip rob256_wib2048     bwaves_s     --rob-size 256 --wib --wib-size 2048
+ 24  skip rob256_wib2048     exchange2_s  --rob-size 256 --wib --wib-size 2048
+ 25  skip rob256_wib2048     nab_s        --rob-size 256 --wib --wib-size 2048
+ 26  skip rob256_wib4096     lbm_s        --rob-size 256 --wib --wib-size 4096
+ 27  skip rob256_wib4096     mcf_s        --rob-size 256 --wib --wib-size 4096
+ 28  skip rob256_wib4096     bwaves_s     --rob-size 256 --wib --wib-size 4096
+ 29  skip rob256_wib4096     exchange2_s  --rob-size 256 --wib --wib-size 4096
+ 30  skip rob256_wib4096     nab_s        --rob-size 256 --wib --wib-size 4096
+ 31  skip rob512_nowib       lbm_s        --rob-size 512 --lsq-size 256
+ 32  skip rob512_nowib       mcf_s        --rob-size 512 --lsq-size 256
+ 33  skip rob512_nowib       bwaves_s     --rob-size 512 --lsq-size 256
+ 34  skip rob512_nowib       exchange2_s  --rob-size 512 --lsq-size 256
+ 35  skip rob512_nowib       nab_s        --rob-size 512 --lsq-size 256
+ 36  skip rob512_wib256      lbm_s        --rob-size 512 --wib --wib-size 256
+ 37  skip rob512_wib256      mcf_s        --rob-size 512 --wib --wib-size 256
+ 38  skip rob512_wib256      bwaves_s     --rob-size 512 --wib --wib-size 256
+ 39  skip rob512_wib256      exchange2_s  --rob-size 512 --wib --wib-size 256
+ 40  skip rob512_wib256      nab_s        --rob-size 512 --wib --wib-size 256
+ 41  run  rob512_wib512      lbm_s        --rob-size 512 --wib --wib-size 512
+ 42  run  rob512_wib512      mcf_s        --rob-size 512 --wib --wib-size 512
+ 43  run  rob512_wib512      bwaves_s     --rob-size 512 --wib --wib-size 512
+ 44  run  rob512_wib512      exchange2_s  --rob-size 512 --wib --wib-size 512
+ 45  run  rob512_wib512      nab_s        --rob-size 512 --wib --wib-size 512
+ 46  run  rob512_wib1024     lbm_s        --rob-size 512 --wib --wib-size 1024
+ 47  run  rob512_wib1024     mcf_s        --rob-size 512 --wib --wib-size 1024
+ 48  run  rob512_wib1024     bwaves_s     --rob-size 512 --wib --wib-size 1024
+ 49  run  rob512_wib1024     exchange2_s  --rob-size 512 --wib --wib-size 1024
+ 50  run  rob512_wib1024     nab_s        --rob-size 512 --wib --wib-size 1024
+ 51  run  rob512_wib2048     lbm_s        --rob-size 512 --wib --wib-size 2048
+ 52  run  rob512_wib2048     mcf_s        --rob-size 512 --wib --wib-size 2048
+ 53  run  rob512_wib2048     bwaves_s     --rob-size 512 --wib --wib-size 2048
+ 54  run  rob512_wib2048     exchange2_s  --rob-size 512 --wib --wib-size 2048
+ 55  run  rob512_wib2048     nab_s        --rob-size 512 --wib --wib-size 2048
+ 56  run  rob512_wib4096     lbm_s        --rob-size 512 --wib --wib-size 4096
+ 57  run  rob512_wib4096     mcf_s        --rob-size 512 --wib --wib-size 4096
+ 58  run  rob512_wib4096     bwaves_s     --rob-size 512 --wib --wib-size 4096
+ 59  run  rob512_wib4096     exchange2_s  --rob-size 512 --wib --wib-size 4096
+ 60  run  rob512_wib4096     nab_s        --rob-size 512 --wib --wib-size 4096
+ 61  run  rob1024_nowib      lbm_s        --rob-size 1024 --lsq-size 512
+ 62  run  rob1024_nowib      mcf_s        --rob-size 1024 --lsq-size 512
+ 63  run  rob1024_nowib      bwaves_s     --rob-size 1024 --lsq-size 512
+ 64  run  rob1024_nowib      exchange2_s  --rob-size 1024 --lsq-size 512
+ 65  run  rob1024_nowib      nab_s        --rob-size 1024 --lsq-size 512
+ 66  run  rob1024_wib256     lbm_s        --rob-size 1024 --wib --wib-size 256
+ 67  run  rob1024_wib256     mcf_s        --rob-size 1024 --wib --wib-size 256
+ 68  run  rob1024_wib256     bwaves_s     --rob-size 1024 --wib --wib-size 256
+ 69  run  rob1024_wib256     exchange2_s  --rob-size 1024 --wib --wib-size 256
+ 70  run  rob1024_wib256     nab_s        --rob-size 1024 --wib --wib-size 256
+ 71  run  rob1024_wib512     lbm_s        --rob-size 1024 --wib --wib-size 512
+ 72  run  rob1024_wib512     mcf_s        --rob-size 1024 --wib --wib-size 512
+ 73  run  rob1024_wib512     bwaves_s     --rob-size 1024 --wib --wib-size 512
+ 74  run  rob1024_wib512     exchange2_s  --rob-size 1024 --wib --wib-size 512
+ 75  run  rob1024_wib512     nab_s        --rob-size 1024 --wib --wib-size 512
+ 76  run  rob1024_wib1024    lbm_s        --rob-size 1024 --wib --wib-size 1024
+ 77  run  rob1024_wib1024    mcf_s        --rob-size 1024 --wib --wib-size 1024
+ 78  run  rob1024_wib1024    bwaves_s     --rob-size 1024 --wib --wib-size 1024
+ 79  run  rob1024_wib1024    exchange2_s  --rob-size 1024 --wib --wib-size 1024
+ 80  run  rob1024_wib1024    nab_s        --rob-size 1024 --wib --wib-size 1024
+ 81  run  rob1024_wib2048    lbm_s        --rob-size 1024 --wib --wib-size 2048
+ 82  run  rob1024_wib2048    mcf_s        --rob-size 1024 --wib --wib-size 2048
+ 83  run  rob1024_wib2048    bwaves_s     --rob-size 1024 --wib --wib-size 2048
+ 84  run  rob1024_wib2048    exchange2_s  --rob-size 1024 --wib --wib-size 2048
+ 85  run  rob1024_wib2048    nab_s        --rob-size 1024 --wib --wib-size 2048
+ 86  run  rob1024_wib4096    lbm_s        --rob-size 1024 --wib --wib-size 4096
+ 87  run  rob1024_wib4096    mcf_s        --rob-size 1024 --wib --wib-size 4096
+ 88  run  rob1024_wib4096    bwaves_s     --rob-size 1024 --wib --wib-size 4096
+ 89  run  rob1024_wib4096    exchange2_s  --rob-size 1024 --wib --wib-size 4096
+ 90  run  rob1024_wib4096    nab_s        --rob-size 1024 --wib --wib-size 4096
+ 91  run  rob2048_nowib      lbm_s        --rob-size 2048 --lsq-size 1024
+ 92  run  rob2048_nowib      mcf_s        --rob-size 2048 --lsq-size 1024
+ 93  run  rob2048_nowib      bwaves_s     --rob-size 2048 --lsq-size 1024
+ 94  run  rob2048_nowib      exchange2_s  --rob-size 2048 --lsq-size 1024
+ 95  run  rob2048_nowib      nab_s        --rob-size 2048 --lsq-size 1024
+ 96  run  rob2048_wib256     lbm_s        --rob-size 2048 --wib --wib-size 256
+ 97  run  rob2048_wib256     mcf_s        --rob-size 2048 --wib --wib-size 256
+ 98  run  rob2048_wib256     bwaves_s     --rob-size 2048 --wib --wib-size 256
+ 99  run  rob2048_wib256     exchange2_s  --rob-size 2048 --wib --wib-size 256
+100  run  rob2048_wib256     nab_s        --rob-size 2048 --wib --wib-size 256
+101  run  rob2048_wib512     lbm_s        --rob-size 2048 --wib --wib-size 512
+102  run  rob2048_wib512     mcf_s        --rob-size 2048 --wib --wib-size 512
+103  run  rob2048_wib512     bwaves_s     --rob-size 2048 --wib --wib-size 512
+104  run  rob2048_wib512     exchange2_s  --rob-size 2048 --wib --wib-size 512
+105  run  rob2048_wib512     nab_s        --rob-size 2048 --wib --wib-size 512
+106  run  rob2048_wib1024    lbm_s        --rob-size 2048 --wib --wib-size 1024
+107  run  rob2048_wib1024    mcf_s        --rob-size 2048 --wib --wib-size 1024
+108  run  rob2048_wib1024    bwaves_s     --rob-size 2048 --wib --wib-size 1024
+109  run  rob2048_wib1024    exchange2_s  --rob-size 2048 --wib --wib-size 1024
+110  run  rob2048_wib1024    nab_s        --rob-size 2048 --wib --wib-size 1024
+111  run  rob2048_wib2048    lbm_s        --rob-size 2048 --wib --wib-size 2048
+112  run  rob2048_wib2048    mcf_s        --rob-size 2048 --wib --wib-size 2048
+113  run  rob2048_wib2048    bwaves_s     --rob-size 2048 --wib --wib-size 2048
+114  run  rob2048_wib2048    exchange2_s  --rob-size 2048 --wib --wib-size 2048
+115  run  rob2048_wib2048    nab_s        --rob-size 2048 --wib --wib-size 2048
+116  run  rob2048_wib4096    lbm_s        --rob-size 2048 --wib --wib-size 4096
+117  run  rob2048_wib4096    mcf_s        --rob-size 2048 --wib --wib-size 4096
+118  run  rob2048_wib4096    bwaves_s     --rob-size 2048 --wib --wib-size 4096
+119  run  rob2048_wib4096    exchange2_s  --rob-size 2048 --wib --wib-size 4096
+120  run  rob2048_wib4096    nab_s        --rob-size 2048 --wib --wib-size 4096
+121  run  rob4096_nowib      lbm_s        --rob-size 4096 --lsq-size 2048
+122  run  rob4096_nowib      mcf_s        --rob-size 4096 --lsq-size 2048
+123  run  rob4096_nowib      bwaves_s     --rob-size 4096 --lsq-size 2048
+124  run  rob4096_nowib      exchange2_s  --rob-size 4096 --lsq-size 2048
+125  run  rob4096_nowib      nab_s        --rob-size 4096 --lsq-size 2048
+126  run  rob4096_wib256     lbm_s        --rob-size 4096 --wib --wib-size 256
+127  run  rob4096_wib256     mcf_s        --rob-size 4096 --wib --wib-size 256
+128  run  rob4096_wib256     bwaves_s     --rob-size 4096 --wib --wib-size 256
+129  run  rob4096_wib256     exchange2_s  --rob-size 4096 --wib --wib-size 256
+130  run  rob4096_wib256     nab_s        --rob-size 4096 --wib --wib-size 256
+131  run  rob4096_wib512     lbm_s        --rob-size 4096 --wib --wib-size 512
+132  run  rob4096_wib512     mcf_s        --rob-size 4096 --wib --wib-size 512
+133  run  rob4096_wib512     bwaves_s     --rob-size 4096 --wib --wib-size 512
+134  run  rob4096_wib512     exchange2_s  --rob-size 4096 --wib --wib-size 512
+135  run  rob4096_wib512     nab_s        --rob-size 4096 --wib --wib-size 512
+136  run  rob4096_wib1024    lbm_s        --rob-size 4096 --wib --wib-size 1024
+137  run  rob4096_wib1024    mcf_s        --rob-size 4096 --wib --wib-size 1024
+138  run  rob4096_wib1024    bwaves_s     --rob-size 4096 --wib --wib-size 1024
+139  run  rob4096_wib1024    exchange2_s  --rob-size 4096 --wib --wib-size 1024
+140  run  rob4096_wib1024    nab_s        --rob-size 4096 --wib --wib-size 1024
+141  run  rob4096_wib2048    lbm_s        --rob-size 4096 --wib --wib-size 2048
+142  run  rob4096_wib2048    mcf_s        --rob-size 4096 --wib --wib-size 2048
+143  run  rob4096_wib2048    bwaves_s     --rob-size 4096 --wib --wib-size 2048
+144  run  rob4096_wib2048    exchange2_s  --rob-size 4096 --wib --wib-size 2048
+145  run  rob4096_wib2048    nab_s        --rob-size 4096 --wib --wib-size 2048
+146  run  rob4096_wib4096    lbm_s        --rob-size 4096 --wib --wib-size 4096
+147  run  rob4096_wib4096    mcf_s        --rob-size 4096 --wib --wib-size 4096
+148  run  rob4096_wib4096    bwaves_s     --rob-size 4096 --wib --wib-size 4096
+149  run  rob4096_wib4096    exchange2_s  --rob-size 4096 --wib --wib-size 4096
+150  run  rob4096_wib4096    nab_s        --rob-size 4096 --wib --wib-size 4096
+==============================================================
+label      seltest
+started    2026-11-13 19:52:57
+host       4f0e034b6b64 / 20 cores
+memory     unlimited
+git        b41e446 docker (dirty)
+extra      none
+fastfwd    --enable-fast-forward (1B + 100M, overrides any -ff/-sim in extra)
+arms       30
+tests      150  (running 1..150)
+selected   5  only=-5
+jobs       8
+plan       results/seltest/plan.txt
+==============================================================
+benches    /work/benches  (all 5 present)
+  1  run  rob256_nowib       lbm_s        --rob-size 256 --lsq-size 128
+  2  run  rob256_nowib       mcf_s        --rob-size 256 --lsq-size 128
+  3  run  rob256_nowib       bwaves_s     --rob-size 256 --lsq-size 128
+  4  run  rob256_nowib       exchange2_s  --rob-size 256 --lsq-size 128
+  5  run  rob256_nowib       nab_s        --rob-size 256 --lsq-size 128
+  6  skip rob256_wib256      lbm_s        --rob-size 256 --wib --wib-size 256
+  7  skip rob256_wib256      mcf_s        --rob-size 256 --wib --wib-size 256
+  8  skip rob256_wib256      bwaves_s     --rob-size 256 --wib --wib-size 256
+  9  skip rob256_wib256      exchange2_s  --rob-size 256 --wib --wib-size 256
+ 10  skip rob256_wib256      nab_s        --rob-size 256 --wib --wib-size 256
+ 11  skip rob256_wib512      lbm_s        --rob-size 256 --wib --wib-size 512
+ 12  skip rob256_wib512      mcf_s        --rob-size 256 --wib --wib-size 512
+ 13  skip rob256_wib512      bwaves_s     --rob-size 256 --wib --wib-size 512
+ 14  skip rob256_wib512      exchange2_s  --rob-size 256 --wib --wib-size 512
+ 15  skip rob256_wib512      nab_s        --rob-size 256 --wib --wib-size 512
+ 16  skip rob256_wib1024     lbm_s        --rob-size 256 --wib --wib-size 1024
+ 17  skip rob256_wib1024     mcf_s        --rob-size 256 --wib --wib-size 1024
+ 18  skip rob256_wib1024     bwaves_s     --rob-size 256 --wib --wib-size 1024
+ 19  skip rob256_wib1024     exchange2_s  --rob-size 256 --wib --wib-size 1024
+ 20  skip rob256_wib1024     nab_s        --rob-size 256 --wib --wib-size 1024
+ 21  skip rob256_wib2048     lbm_s        --rob-size 256 --wib --wib-size 2048
+ 22  skip rob256_wib2048     mcf_s        --rob-size 256 --wib --wib-size 2048
+ 23  skip rob256_wib2048     bwaves_s     --rob-size 256 --wib --wib-size 2048
+ 24  skip rob256_wib2048     exchange2_s  --rob-size 256 --wib --wib-size 2048
+ 25  skip rob256_wib2048     nab_s        --rob-size 256 --wib --wib-size 2048
+ 26  skip rob256_wib4096     lbm_s        --rob-size 256 --wib --wib-size 4096
+ 27  skip rob256_wib4096     mcf_s        --rob-size 256 --wib --wib-size 4096
+ 28  skip rob256_wib4096     bwaves_s     --rob-size 256 --wib --wib-size 4096
+ 29  skip rob256_wib4096     exchange2_s  --rob-size 256 --wib --wib-size 4096
+ 30  skip rob256_wib4096     nab_s        --rob-size 256 --wib --wib-size 4096
+ 31  skip rob512_nowib       lbm_s        --rob-size 512 --lsq-size 256
+ 32  skip rob512_nowib       mcf_s        --rob-size 512 --lsq-size 256
+ 33  skip rob512_nowib       bwaves_s     --rob-size 512 --lsq-size 256
+ 34  skip rob512_nowib       exchange2_s  --rob-size 512 --lsq-size 256
+ 35  skip rob512_nowib       nab_s        --rob-size 512 --lsq-size 256
+ 36  skip rob512_wib256      lbm_s        --rob-size 512 --wib --wib-size 256
+ 37  skip rob512_wib256      mcf_s        --rob-size 512 --wib --wib-size 256
+ 38  skip rob512_wib256      bwaves_s     --rob-size 512 --wib --wib-size 256
+ 39  skip rob512_wib256      exchange2_s  --rob-size 512 --wib --wib-size 256
+ 40  skip rob512_wib256      nab_s        --rob-size 512 --wib --wib-size 256
+ 41  skip rob512_wib512      lbm_s        --rob-size 512 --wib --wib-size 512
+ 42  skip rob512_wib512      mcf_s        --rob-size 512 --wib --wib-size 512
+ 43  skip rob512_wib512      bwaves_s     --rob-size 512 --wib --wib-size 512
+ 44  skip rob512_wib512      exchange2_s  --rob-size 512 --wib --wib-size 512
+ 45  skip rob512_wib512      nab_s        --rob-size 512 --wib --wib-size 512
+ 46  skip rob512_wib1024     lbm_s        --rob-size 512 --wib --wib-size 1024
+ 47  skip rob512_wib1024     mcf_s        --rob-size 512 --wib --wib-size 1024
+ 48  skip rob512_wib1024     bwaves_s     --rob-size 512 --wib --wib-size 1024
+ 49  skip rob512_wib1024     exchange2_s  --rob-size 512 --wib --wib-size 1024
+ 50  skip rob512_wib1024     nab_s        --rob-size 512 --wib --wib-size 1024
+ 51  skip rob512_wib2048     lbm_s        --rob-size 512 --wib --wib-size 2048
+ 52  skip rob512_wib2048     mcf_s        --rob-size 512 --wib --wib-size 2048
+ 53  skip rob512_wib2048     bwaves_s     --rob-size 512 --wib --wib-size 2048
+ 54  skip rob512_wib2048     exchange2_s  --rob-size 512 --wib --wib-size 2048
+ 55  skip rob512_wib2048     nab_s        --rob-size 512 --wib --wib-size 2048
+ 56  skip rob512_wib4096     lbm_s        --rob-size 512 --wib --wib-size 4096
+ 57  skip rob512_wib4096     mcf_s        --rob-size 512 --wib --wib-size 4096
+ 58  skip rob512_wib4096     bwaves_s     --rob-size 512 --wib --wib-size 4096
+ 59  skip rob512_wib4096     exchange2_s  --rob-size 512 --wib --wib-size 4096
+ 60  skip rob512_wib4096     nab_s        --rob-size 512 --wib --wib-size 4096
+ 61  skip rob1024_nowib      lbm_s        --rob-size 1024 --lsq-size 512
+ 62  skip rob1024_nowib      mcf_s        --rob-size 1024 --lsq-size 512
+ 63  skip rob1024_nowib      bwaves_s     --rob-size 1024 --lsq-size 512
+ 64  skip rob1024_nowib      exchange2_s  --rob-size 1024 --lsq-size 512
+ 65  skip rob1024_nowib      nab_s        --rob-size 1024 --lsq-size 512
+ 66  skip rob1024_wib256     lbm_s        --rob-size 1024 --wib --wib-size 256
+ 67  skip rob1024_wib256     mcf_s        --rob-size 1024 --wib --wib-size 256
+ 68  skip rob1024_wib256     bwaves_s     --rob-size 1024 --wib --wib-size 256
+ 69  skip rob1024_wib256     exchange2_s  --rob-size 1024 --wib --wib-size 256
+ 70  skip rob1024_wib256     nab_s        --rob-size 1024 --wib --wib-size 256
+ 71  skip rob1024_wib512     lbm_s        --rob-size 1024 --wib --wib-size 512
+ 72  skip rob1024_wib512     mcf_s        --rob-size 1024 --wib --wib-size 512
+ 73  skip rob1024_wib512     bwaves_s     --rob-size 1024 --wib --wib-size 512
+ 74  skip rob1024_wib512     exchange2_s  --rob-size 1024 --wib --wib-size 512
+ 75  skip rob1024_wib512     nab_s        --rob-size 1024 --wib --wib-size 512
+ 76  skip rob1024_wib1024    lbm_s        --rob-size 1024 --wib --wib-size 1024
+ 77  skip rob1024_wib1024    mcf_s        --rob-size 1024 --wib --wib-size 1024
+ 78  skip rob1024_wib1024    bwaves_s     --rob-size 1024 --wib --wib-size 1024
+ 79  skip rob1024_wib1024    exchange2_s  --rob-size 1024 --wib --wib-size 1024
+ 80  skip rob1024_wib1024    nab_s        --rob-size 1024 --wib --wib-size 1024
+ 81  skip rob1024_wib2048    lbm_s        --rob-size 1024 --wib --wib-size 2048
+ 82  skip rob1024_wib2048    mcf_s        --rob-size 1024 --wib --wib-size 2048
+ 83  skip rob1024_wib2048    bwaves_s     --rob-size 1024 --wib --wib-size 2048
+ 84  skip rob1024_wib2048    exchange2_s  --rob-size 1024 --wib --wib-size 2048
+ 85  skip rob1024_wib2048    nab_s        --rob-size 1024 --wib --wib-size 2048
+ 86  skip rob1024_wib4096    lbm_s        --rob-size 1024 --wib --wib-size 4096
+ 87  skip rob1024_wib4096    mcf_s        --rob-size 1024 --wib --wib-size 4096
+ 88  skip rob1024_wib4096    bwaves_s     --rob-size 1024 --wib --wib-size 4096
+ 89  skip rob1024_wib4096    exchange2_s  --rob-size 1024 --wib --wib-size 4096
+ 90  skip rob1024_wib4096    nab_s        --rob-size 1024 --wib --wib-size 4096
+ 91  skip rob2048_nowib      lbm_s        --rob-size 2048 --lsq-size 1024
+ 92  skip rob2048_nowib      mcf_s        --rob-size 2048 --lsq-size 1024
+ 93  skip rob2048_nowib      bwaves_s     --rob-size 2048 --lsq-size 1024
+ 94  skip rob2048_nowib      exchange2_s  --rob-size 2048 --lsq-size 1024
+ 95  skip rob2048_nowib      nab_s        --rob-size 2048 --lsq-size 1024
+ 96  skip rob2048_wib256     lbm_s        --rob-size 2048 --wib --wib-size 256
+ 97  skip rob2048_wib256     mcf_s        --rob-size 2048 --wib --wib-size 256
+ 98  skip rob2048_wib256     bwaves_s     --rob-size 2048 --wib --wib-size 256
+ 99  skip rob2048_wib256     exchange2_s  --rob-size 2048 --wib --wib-size 256
+100  skip rob2048_wib256     nab_s        --rob-size 2048 --wib --wib-size 256
+101  skip rob2048_wib512     lbm_s        --rob-size 2048 --wib --wib-size 512
+102  skip rob2048_wib512     mcf_s        --rob-size 2048 --wib --wib-size 512
+103  skip rob2048_wib512     bwaves_s     --rob-size 2048 --wib --wib-size 512
+104  skip rob2048_wib512     exchange2_s  --rob-size 2048 --wib --wib-size 512
+105  skip rob2048_wib512     nab_s        --rob-size 2048 --wib --wib-size 512
+106  skip rob2048_wib1024    lbm_s        --rob-size 2048 --wib --wib-size 1024
+107  skip rob2048_wib1024    mcf_s        --rob-size 2048 --wib --wib-size 1024
+108  skip rob2048_wib1024    bwaves_s     --rob-size 2048 --wib --wib-size 1024
+109  skip rob2048_wib1024    exchange2_s  --rob-size 2048 --wib --wib-size 1024
+110  skip rob2048_wib1024    nab_s        --rob-size 2048 --wib --wib-size 1024
+111  skip rob2048_wib2048    lbm_s        --rob-size 2048 --wib --wib-size 2048
+112  skip rob2048_wib2048    mcf_s        --rob-size 2048 --wib --wib-size 2048
+113  skip rob2048_wib2048    bwaves_s     --rob-size 2048 --wib --wib-size 2048
+114  skip rob2048_wib2048    exchange2_s  --rob-size 2048 --wib --wib-size 2048
+115  skip rob2048_wib2048    nab_s        --rob-size 2048 --wib --wib-size 2048
+116  skip rob2048_wib4096    lbm_s        --rob-size 2048 --wib --wib-size 4096
+117  skip rob2048_wib4096    mcf_s        --rob-size 2048 --wib --wib-size 4096
+118  skip rob2048_wib4096    bwaves_s     --rob-size 2048 --wib --wib-size 4096
+119  skip rob2048_wib4096    exchange2_s  --rob-size 2048 --wib --wib-size 4096
+120  skip rob2048_wib4096    nab_s        --rob-size 2048 --wib --wib-size 4096
+121  skip rob4096_nowib      lbm_s        --rob-size 4096 --lsq-size 2048
+122  skip rob4096_nowib      mcf_s        --rob-size 4096 --lsq-size 2048
+123  skip rob4096_nowib      bwaves_s     --rob-size 4096 --lsq-size 2048
+124  skip rob4096_nowib      exchange2_s  --rob-size 4096 --lsq-size 2048
+125  skip rob4096_nowib      nab_s        --rob-size 4096 --lsq-size 2048
+126  skip rob4096_wib256     lbm_s        --rob-size 4096 --wib --wib-size 256
+127  skip rob4096_wib256     mcf_s        --rob-size 4096 --wib --wib-size 256
+128  skip rob4096_wib256     bwaves_s     --rob-size 4096 --wib --wib-size 256
+129  skip rob4096_wib256     exchange2_s  --rob-size 4096 --wib --wib-size 256
+130  skip rob4096_wib256     nab_s        --rob-size 4096 --wib --wib-size 256
+131  skip rob4096_wib512     lbm_s        --rob-size 4096 --wib --wib-size 512
+132  skip rob4096_wib512     mcf_s        --rob-size 4096 --wib --wib-size 512
+133  skip rob4096_wib512     bwaves_s     --rob-size 4096 --wib --wib-size 512
+134  skip rob4096_wib512     exchange2_s  --rob-size 4096 --wib --wib-size 512
+135  skip rob4096_wib512     nab_s        --rob-size 4096 --wib --wib-size 512
+136  skip rob4096_wib1024    lbm_s        --rob-size 4096 --wib --wib-size 1024
+137  skip rob4096_wib1024    mcf_s        --rob-size 4096 --wib --wib-size 1024
+138  skip rob4096_wib1024    bwaves_s     --rob-size 4096 --wib --wib-size 1024
+139  skip rob4096_wib1024    exchange2_s  --rob-size 4096 --wib --wib-size 1024
+140  skip rob4096_wib1024    nab_s        --rob-size 4096 --wib --wib-size 1024
+141  skip rob4096_wib2048    lbm_s        --rob-size 4096 --wib --wib-size 2048
+142  skip rob4096_wib2048    mcf_s        --rob-size 4096 --wib --wib-size 2048
+143  skip rob4096_wib2048    bwaves_s     --rob-size 4096 --wib --wib-size 2048
+144  skip rob4096_wib2048    exchange2_s  --rob-size 4096 --wib --wib-size 2048
+145  skip rob4096_wib2048    nab_s        --rob-size 4096 --wib --wib-size 2048
+146  skip rob4096_wib4096    lbm_s        --rob-size 4096 --wib --wib-size 4096
+147  skip rob4096_wib4096    mcf_s        --rob-size 4096 --wib --wib-size 4096
+148  skip rob4096_wib4096    bwaves_s     --rob-size 4096 --wib --wib-size 4096
+149  skip rob4096_wib4096    exchange2_s  --rob-size 4096 --wib --wib-size 4096
+150  skip rob4096_wib4096    nab_s        --rob-size 4096 --wib --wib-size 4096
+==============================================================
+label      seltest
+started    2026-11-13 19:53:11
+host       4f0e034b6b64 / 20 cores
+memory     unlimited
+git        b41e446 docker (dirty)
+extra      none
+fastfwd    --enable-fast-forward (1B + 100M, overrides any -ff/-sim in extra)
+arms       30
+tests      150  (running 1..150)
+selected   12  only=1-16  skip=7,12-14
+jobs       8
+plan       results/seltest/plan.txt
+==============================================================
+benches    /work/benches  (all 5 present)
+  1  run  rob256_nowib       lbm_s        --rob-size 256 --lsq-size 128
+  2  run  rob256_nowib       mcf_s        --rob-size 256 --lsq-size 128
+  3  run  rob256_nowib       bwaves_s     --rob-size 256 --lsq-size 128
+  4  run  rob256_nowib       exchange2_s  --rob-size 256 --lsq-size 128
+  5  run  rob256_nowib       nab_s        --rob-size 256 --lsq-size 128
+  6  run  rob256_wib256      lbm_s        --rob-size 256 --wib --wib-size 256
+  7  skip rob256_wib256      mcf_s        --rob-size 256 --wib --wib-size 256
+  8  run  rob256_wib256      bwaves_s     --rob-size 256 --wib --wib-size 256
+  9  run  rob256_wib256      exchange2_s  --rob-size 256 --wib --wib-size 256
+ 10  run  rob256_wib256      nab_s        --rob-size 256 --wib --wib-size 256
+ 11  run  rob256_wib512      lbm_s        --rob-size 256 --wib --wib-size 512
+ 12  skip rob256_wib512      mcf_s        --rob-size 256 --wib --wib-size 512
+ 13  skip rob256_wib512      bwaves_s     --rob-size 256 --wib --wib-size 512
+ 14  skip rob256_wib512      exchange2_s  --rob-size 256 --wib --wib-size 512
+ 15  run  rob256_wib512      nab_s        --rob-size 256 --wib --wib-size 512
+ 16  run  rob256_wib1024     lbm_s        --rob-size 256 --wib --wib-size 1024
+ 17  skip rob256_wib1024     mcf_s        --rob-size 256 --wib --wib-size 1024
+ 18  skip rob256_wib1024     bwaves_s     --rob-size 256 --wib --wib-size 1024
+ 19  skip rob256_wib1024     exchange2_s  --rob-size 256 --wib --wib-size 1024
+ 20  skip rob256_wib1024     nab_s        --rob-size 256 --wib --wib-size 1024
+ 21  skip rob256_wib2048     lbm_s        --rob-size 256 --wib --wib-size 2048
+ 22  skip rob256_wib2048     mcf_s        --rob-size 256 --wib --wib-size 2048
+ 23  skip rob256_wib2048     bwaves_s     --rob-size 256 --wib --wib-size 2048
+ 24  skip rob256_wib2048     exchange2_s  --rob-size 256 --wib --wib-size 2048
+ 25  skip rob256_wib2048     nab_s        --rob-size 256 --wib --wib-size 2048
+ 26  skip rob256_wib4096     lbm_s        --rob-size 256 --wib --wib-size 4096
+ 27  skip rob256_wib4096     mcf_s        --rob-size 256 --wib --wib-size 4096
+ 28  skip rob256_wib4096     bwaves_s     --rob-size 256 --wib --wib-size 4096
+ 29  skip rob256_wib4096     exchange2_s  --rob-size 256 --wib --wib-size 4096
+ 30  skip rob256_wib4096     nab_s        --rob-size 256 --wib --wib-size 4096
+ 31  skip rob512_nowib       lbm_s        --rob-size 512 --lsq-size 256
+ 32  skip rob512_nowib       mcf_s        --rob-size 512 --lsq-size 256
+ 33  skip rob512_nowib       bwaves_s     --rob-size 512 --lsq-size 256
+ 34  skip rob512_nowib       exchange2_s  --rob-size 512 --lsq-size 256
+ 35  skip rob512_nowib       nab_s        --rob-size 512 --lsq-size 256
+ 36  skip rob512_wib256      lbm_s        --rob-size 512 --wib --wib-size 256
+ 37  skip rob512_wib256      mcf_s        --rob-size 512 --wib --wib-size 256
+ 38  skip rob512_wib256      bwaves_s     --rob-size 512 --wib --wib-size 256
+ 39  skip rob512_wib256      exchange2_s  --rob-size 512 --wib --wib-size 256
+ 40  skip rob512_wib256      nab_s        --rob-size 512 --wib --wib-size 256
+ 41  skip rob512_wib512      lbm_s        --rob-size 512 --wib --wib-size 512
+ 42  skip rob512_wib512      mcf_s        --rob-size 512 --wib --wib-size 512
+ 43  skip rob512_wib512      bwaves_s     --rob-size 512 --wib --wib-size 512
+ 44  skip rob512_wib512      exchange2_s  --rob-size 512 --wib --wib-size 512
+ 45  skip rob512_wib512      nab_s        --rob-size 512 --wib --wib-size 512
+ 46  skip rob512_wib1024     lbm_s        --rob-size 512 --wib --wib-size 1024
+ 47  skip rob512_wib1024     mcf_s        --rob-size 512 --wib --wib-size 1024
+ 48  skip rob512_wib1024     bwaves_s     --rob-size 512 --wib --wib-size 1024
+ 49  skip rob512_wib1024     exchange2_s  --rob-size 512 --wib --wib-size 1024
+ 50  skip rob512_wib1024     nab_s        --rob-size 512 --wib --wib-size 1024
+ 51  skip rob512_wib2048     lbm_s        --rob-size 512 --wib --wib-size 2048
+ 52  skip rob512_wib2048     mcf_s        --rob-size 512 --wib --wib-size 2048
+ 53  skip rob512_wib2048     bwaves_s     --rob-size 512 --wib --wib-size 2048
+ 54  skip rob512_wib2048     exchange2_s  --rob-size 512 --wib --wib-size 2048
+ 55  skip rob512_wib2048     nab_s        --rob-size 512 --wib --wib-size 2048
+ 56  skip rob512_wib4096     lbm_s        --rob-size 512 --wib --wib-size 4096
+ 57  skip rob512_wib4096     mcf_s        --rob-size 512 --wib --wib-size 4096
+ 58  skip rob512_wib4096     bwaves_s     --rob-size 512 --wib --wib-size 4096
+ 59  skip rob512_wib4096     exchange2_s  --rob-size 512 --wib --wib-size 4096
+ 60  skip rob512_wib4096     nab_s        --rob-size 512 --wib --wib-size 4096
+ 61  skip rob1024_nowib      lbm_s        --rob-size 1024 --lsq-size 512
+ 62  skip rob1024_nowib      mcf_s        --rob-size 1024 --lsq-size 512
+ 63  skip rob1024_nowib      bwaves_s     --rob-size 1024 --lsq-size 512
+ 64  skip rob1024_nowib      exchange2_s  --rob-size 1024 --lsq-size 512
+ 65  skip rob1024_nowib      nab_s        --rob-size 1024 --lsq-size 512
+ 66  skip rob1024_wib256     lbm_s        --rob-size 1024 --wib --wib-size 256
+ 67  skip rob1024_wib256     mcf_s        --rob-size 1024 --wib --wib-size 256
+ 68  skip rob1024_wib256     bwaves_s     --rob-size 1024 --wib --wib-size 256
+ 69  skip rob1024_wib256     exchange2_s  --rob-size 1024 --wib --wib-size 256
+ 70  skip rob1024_wib256     nab_s        --rob-size 1024 --wib --wib-size 256
+ 71  skip rob1024_wib512     lbm_s        --rob-size 1024 --wib --wib-size 512
+ 72  skip rob1024_wib512     mcf_s        --rob-size 1024 --wib --wib-size 512
+ 73  skip rob1024_wib512     bwaves_s     --rob-size 1024 --wib --wib-size 512
+ 74  skip rob1024_wib512     exchange2_s  --rob-size 1024 --wib --wib-size 512
+ 75  skip rob1024_wib512     nab_s        --rob-size 1024 --wib --wib-size 512
+ 76  skip rob1024_wib1024    lbm_s        --rob-size 1024 --wib --wib-size 1024
+ 77  skip rob1024_wib1024    mcf_s        --rob-size 1024 --wib --wib-size 1024
+ 78  skip rob1024_wib1024    bwaves_s     --rob-size 1024 --wib --wib-size 1024
+ 79  skip rob1024_wib1024    exchange2_s  --rob-size 1024 --wib --wib-size 1024
+ 80  skip rob1024_wib1024    nab_s        --rob-size 1024 --wib --wib-size 1024
+ 81  skip rob1024_wib2048    lbm_s        --rob-size 1024 --wib --wib-size 2048
+ 82  skip rob1024_wib2048    mcf_s        --rob-size 1024 --wib --wib-size 2048
+ 83  skip rob1024_wib2048    bwaves_s     --rob-size 1024 --wib --wib-size 2048
+ 84  skip rob1024_wib2048    exchange2_s  --rob-size 1024 --wib --wib-size 2048
+ 85  skip rob1024_wib2048    nab_s        --rob-size 1024 --wib --wib-size 2048
+ 86  skip rob1024_wib4096    lbm_s        --rob-size 1024 --wib --wib-size 4096
+ 87  skip rob1024_wib4096    mcf_s        --rob-size 1024 --wib --wib-size 4096
+ 88  skip rob1024_wib4096    bwaves_s     --rob-size 1024 --wib --wib-size 4096
+ 89  skip rob1024_wib4096    exchange2_s  --rob-size 1024 --wib --wib-size 4096
+ 90  skip rob1024_wib4096    nab_s        --rob-size 1024 --wib --wib-size 4096
+ 91  skip rob2048_nowib      lbm_s        --rob-size 2048 --lsq-size 1024
+ 92  skip rob2048_nowib      mcf_s        --rob-size 2048 --lsq-size 1024
+ 93  skip rob2048_nowib      bwaves_s     --rob-size 2048 --lsq-size 1024
+ 94  skip rob2048_nowib      exchange2_s  --rob-size 2048 --lsq-size 1024
+ 95  skip rob2048_nowib      nab_s        --rob-size 2048 --lsq-size 1024
+ 96  skip rob2048_wib256     lbm_s        --rob-size 2048 --wib --wib-size 256
+ 97  skip rob2048_wib256     mcf_s        --rob-size 2048 --wib --wib-size 256
+ 98  skip rob2048_wib256     bwaves_s     --rob-size 2048 --wib --wib-size 256
+ 99  skip rob2048_wib256     exchange2_s  --rob-size 2048 --wib --wib-size 256
+100  skip rob2048_wib256     nab_s        --rob-size 2048 --wib --wib-size 256
+101  skip rob2048_wib512     lbm_s        --rob-size 2048 --wib --wib-size 512
+102  skip rob2048_wib512     mcf_s        --rob-size 2048 --wib --wib-size 512
+103  skip rob2048_wib512     bwaves_s     --rob-size 2048 --wib --wib-size 512
+104  skip rob2048_wib512     exchange2_s  --rob-size 2048 --wib --wib-size 512
+105  skip rob2048_wib512     nab_s        --rob-size 2048 --wib --wib-size 512
+106  skip rob2048_wib1024    lbm_s        --rob-size 2048 --wib --wib-size 1024
+107  skip rob2048_wib1024    mcf_s        --rob-size 2048 --wib --wib-size 1024
+108  skip rob2048_wib1024    bwaves_s     --rob-size 2048 --wib --wib-size 1024
+109  skip rob2048_wib1024    exchange2_s  --rob-size 2048 --wib --wib-size 1024
+110  skip rob2048_wib1024    nab_s        --rob-size 2048 --wib --wib-size 1024
+111  skip rob2048_wib2048    lbm_s        --rob-size 2048 --wib --wib-size 2048
+112  skip rob2048_wib2048    mcf_s        --rob-size 2048 --wib --wib-size 2048
+113  skip rob2048_wib2048    bwaves_s     --rob-size 2048 --wib --wib-size 2048
+114  skip rob2048_wib2048    exchange2_s  --rob-size 2048 --wib --wib-size 2048
+115  skip rob2048_wib2048    nab_s        --rob-size 2048 --wib --wib-size 2048
+116  skip rob2048_wib4096    lbm_s        --rob-size 2048 --wib --wib-size 4096
+117  skip rob2048_wib4096    mcf_s        --rob-size 2048 --wib --wib-size 4096
+118  skip rob2048_wib4096    bwaves_s     --rob-size 2048 --wib --wib-size 4096
+119  skip rob2048_wib4096    exchange2_s  --rob-size 2048 --wib --wib-size 4096
+120  skip rob2048_wib4096    nab_s        --rob-size 2048 --wib --wib-size 4096
+121  skip rob4096_nowib      lbm_s        --rob-size 4096 --lsq-size 2048
+122  skip rob4096_nowib      mcf_s        --rob-size 4096 --lsq-size 2048
+123  skip rob4096_nowib      bwaves_s     --rob-size 4096 --lsq-size 2048
+124  skip rob4096_nowib      exchange2_s  --rob-size 4096 --lsq-size 2048
+125  skip rob4096_nowib      nab_s        --rob-size 4096 --lsq-size 2048
+126  skip rob4096_wib256     lbm_s        --rob-size 4096 --wib --wib-size 256
+127  skip rob4096_wib256     mcf_s        --rob-size 4096 --wib --wib-size 256
+128  skip rob4096_wib256     bwaves_s     --rob-size 4096 --wib --wib-size 256
+129  skip rob4096_wib256     exchange2_s  --rob-size 4096 --wib --wib-size 256
+130  skip rob4096_wib256     nab_s        --rob-size 4096 --wib --wib-size 256
+131  skip rob4096_wib512     lbm_s        --rob-size 4096 --wib --wib-size 512
+132  skip rob4096_wib512     mcf_s        --rob-size 4096 --wib --wib-size 512
+133  skip rob4096_wib512     bwaves_s     --rob-size 4096 --wib --wib-size 512
+134  skip rob4096_wib512     exchange2_s  --rob-size 4096 --wib --wib-size 512
+135  skip rob4096_wib512     nab_s        --rob-size 4096 --wib --wib-size 512
+136  skip rob4096_wib1024    lbm_s        --rob-size 4096 --wib --wib-size 1024
+137  skip rob4096_wib1024    mcf_s        --rob-size 4096 --wib --wib-size 1024
+138  skip rob4096_wib1024    bwaves_s     --rob-size 4096 --wib --wib-size 1024
+139  skip rob4096_wib1024    exchange2_s  --rob-size 4096 --wib --wib-size 1024
+140  skip rob4096_wib1024    nab_s        --rob-size 4096 --wib --wib-size 1024
+141  skip rob4096_wib2048    lbm_s        --rob-size 4096 --wib --wib-size 2048
+142  skip rob4096_wib2048    mcf_s        --rob-size 4096 --wib --wib-size 2048
+143  skip rob4096_wib2048    bwaves_s     --rob-size 4096 --wib --wib-size 2048
+144  skip rob4096_wib2048    exchange2_s  --rob-size 4096 --wib --wib-size 2048
+145  skip rob4096_wib2048    nab_s        --rob-size 4096 --wib --wib-size 2048
+146  skip rob4096_wib4096    lbm_s        --rob-size 4096 --wib --wib-size 4096
+147  skip rob4096_wib4096    mcf_s        --rob-size 4096 --wib --wib-size 4096
+148  skip rob4096_wib4096    bwaves_s     --rob-size 4096 --wib --wib-size 4096
+149  skip rob4096_wib4096    exchange2_s  --rob-size 4096 --wib --wib-size 4096
+150  skip rob4096_wib4096    nab_s        --rob-size 4096 --wib --wib-size 4096
+==============================================================
+label      seltest
+started    2026-11-13 19:53:17
+host       4f0e034b6b64 / 20 cores
+memory     unlimited
+git        b41e446 docker (dirty)
+extra      none
+fastfwd    --enable-fast-forward (1B + 100M, overrides any -ff/-sim in extra)
+arms       30
+tests      150  (running 1..150)
+selected   91  only=3,7,10-14,66-  skip=12
+jobs       8
+plan       results/seltest/plan.txt
+==============================================================
+benches    /work/benches  (all 5 present)
+  1  skip rob256_nowib       lbm_s        --rob-size 256 --lsq-size 128
+  2  skip rob256_nowib       mcf_s        --rob-size 256 --lsq-size 128
+  3  run  rob256_nowib       bwaves_s     --rob-size 256 --lsq-size 128
+  4  skip rob256_nowib       exchange2_s  --rob-size 256 --lsq-size 128
+  5  skip rob256_nowib       nab_s        --rob-size 256 --lsq-size 128
+  6  skip rob256_wib256      lbm_s        --rob-size 256 --wib --wib-size 256
+  7  run  rob256_wib256      mcf_s        --rob-size 256 --wib --wib-size 256
+  8  skip rob256_wib256      bwaves_s     --rob-size 256 --wib --wib-size 256
+  9  skip rob256_wib256      exchange2_s  --rob-size 256 --wib --wib-size 256
+ 10  run  rob256_wib256      nab_s        --rob-size 256 --wib --wib-size 256
+ 11  run  rob256_wib512      lbm_s        --rob-size 256 --wib --wib-size 512
+ 12  skip rob256_wib512      mcf_s        --rob-size 256 --wib --wib-size 512
+ 13  run  rob256_wib512      bwaves_s     --rob-size 256 --wib --wib-size 512
+ 14  run  rob256_wib512      exchange2_s  --rob-size 256 --wib --wib-size 512
+ 15  skip rob256_wib512      nab_s        --rob-size 256 --wib --wib-size 512
+ 16  skip rob256_wib1024     lbm_s        --rob-size 256 --wib --wib-size 1024
+ 17  skip rob256_wib1024     mcf_s        --rob-size 256 --wib --wib-size 1024
+ 18  skip rob256_wib1024     bwaves_s     --rob-size 256 --wib --wib-size 1024
+ 19  skip rob256_wib1024     exchange2_s  --rob-size 256 --wib --wib-size 1024
+ 20  skip rob256_wib1024     nab_s        --rob-size 256 --wib --wib-size 1024
+ 21  skip rob256_wib2048     lbm_s        --rob-size 256 --wib --wib-size 2048
+ 22  skip rob256_wib2048     mcf_s        --rob-size 256 --wib --wib-size 2048
+ 23  skip rob256_wib2048     bwaves_s     --rob-size 256 --wib --wib-size 2048
+ 24  skip rob256_wib2048     exchange2_s  --rob-size 256 --wib --wib-size 2048
+ 25  skip rob256_wib2048     nab_s        --rob-size 256 --wib --wib-size 2048
+ 26  skip rob256_wib4096     lbm_s        --rob-size 256 --wib --wib-size 4096
+ 27  skip rob256_wib4096     mcf_s        --rob-size 256 --wib --wib-size 4096
+ 28  skip rob256_wib4096     bwaves_s     --rob-size 256 --wib --wib-size 4096
+ 29  skip rob256_wib4096     exchange2_s  --rob-size 256 --wib --wib-size 4096
+ 30  skip rob256_wib4096     nab_s        --rob-size 256 --wib --wib-size 4096
+ 31  skip rob512_nowib       lbm_s        --rob-size 512 --lsq-size 256
+ 32  skip rob512_nowib       mcf_s        --rob-size 512 --lsq-size 256
+ 33  skip rob512_nowib       bwaves_s     --rob-size 512 --lsq-size 256
+ 34  skip rob512_nowib       exchange2_s  --rob-size 512 --lsq-size 256
+ 35  skip rob512_nowib       nab_s        --rob-size 512 --lsq-size 256
+ 36  skip rob512_wib256      lbm_s        --rob-size 512 --wib --wib-size 256
+ 37  skip rob512_wib256      mcf_s        --rob-size 512 --wib --wib-size 256
+ 38  skip rob512_wib256      bwaves_s     --rob-size 512 --wib --wib-size 256
+ 39  skip rob512_wib256      exchange2_s  --rob-size 512 --wib --wib-size 256
+ 40  skip rob512_wib256      nab_s        --rob-size 512 --wib --wib-size 256
+ 41  skip rob512_wib512      lbm_s        --rob-size 512 --wib --wib-size 512
+ 42  skip rob512_wib512      mcf_s        --rob-size 512 --wib --wib-size 512
+ 43  skip rob512_wib512      bwaves_s     --rob-size 512 --wib --wib-size 512
+ 44  skip rob512_wib512      exchange2_s  --rob-size 512 --wib --wib-size 512
+ 45  skip rob512_wib512      nab_s        --rob-size 512 --wib --wib-size 512
+ 46  skip rob512_wib1024     lbm_s        --rob-size 512 --wib --wib-size 1024
+ 47  skip rob512_wib1024     mcf_s        --rob-size 512 --wib --wib-size 1024
+ 48  skip rob512_wib1024     bwaves_s     --rob-size 512 --wib --wib-size 1024
+ 49  skip rob512_wib1024     exchange2_s  --rob-size 512 --wib --wib-size 1024
+ 50  skip rob512_wib1024     nab_s        --rob-size 512 --wib --wib-size 1024
+ 51  skip rob512_wib2048     lbm_s        --rob-size 512 --wib --wib-size 2048
+ 52  skip rob512_wib2048     mcf_s        --rob-size 512 --wib --wib-size 2048
+ 53  skip rob512_wib2048     bwaves_s     --rob-size 512 --wib --wib-size 2048
+ 54  skip rob512_wib2048     exchange2_s  --rob-size 512 --wib --wib-size 2048
+ 55  skip rob512_wib2048     nab_s        --rob-size 512 --wib --wib-size 2048
+ 56  skip rob512_wib4096     lbm_s        --rob-size 512 --wib --wib-size 4096
+ 57  skip rob512_wib4096     mcf_s        --rob-size 512 --wib --wib-size 4096
+ 58  skip rob512_wib4096     bwaves_s     --rob-size 512 --wib --wib-size 4096
+ 59  skip rob512_wib4096     exchange2_s  --rob-size 512 --wib --wib-size 4096
+ 60  skip rob512_wib4096     nab_s        --rob-size 512 --wib --wib-size 4096
+ 61  skip rob1024_nowib      lbm_s        --rob-size 1024 --lsq-size 512
+ 62  skip rob1024_nowib      mcf_s        --rob-size 1024 --lsq-size 512
+ 63  skip rob1024_nowib      bwaves_s     --rob-size 1024 --lsq-size 512
+ 64  skip rob1024_nowib      exchange2_s  --rob-size 1024 --lsq-size 512
+ 65  skip rob1024_nowib      nab_s        --rob-size 1024 --lsq-size 512
+ 66  run  rob1024_wib256     lbm_s        --rob-size 1024 --wib --wib-size 256
+ 67  run  rob1024_wib256     mcf_s        --rob-size 1024 --wib --wib-size 256
+ 68  run  rob1024_wib256     bwaves_s     --rob-size 1024 --wib --wib-size 256
+ 69  run  rob1024_wib256     exchange2_s  --rob-size 1024 --wib --wib-size 256
+ 70  run  rob1024_wib256     nab_s        --rob-size 1024 --wib --wib-size 256
+ 71  run  rob1024_wib512     lbm_s        --rob-size 1024 --wib --wib-size 512
+ 72  run  rob1024_wib512     mcf_s        --rob-size 1024 --wib --wib-size 512
+ 73  run  rob1024_wib512     bwaves_s     --rob-size 1024 --wib --wib-size 512
+ 74  run  rob1024_wib512     exchange2_s  --rob-size 1024 --wib --wib-size 512
+ 75  run  rob1024_wib512     nab_s        --rob-size 1024 --wib --wib-size 512
+ 76  run  rob1024_wib1024    lbm_s        --rob-size 1024 --wib --wib-size 1024
+ 77  run  rob1024_wib1024    mcf_s        --rob-size 1024 --wib --wib-size 1024
+ 78  run  rob1024_wib1024    bwaves_s     --rob-size 1024 --wib --wib-size 1024
+ 79  run  rob1024_wib1024    exchange2_s  --rob-size 1024 --wib --wib-size 1024
+ 80  run  rob1024_wib1024    nab_s        --rob-size 1024 --wib --wib-size 1024
+ 81  run  rob1024_wib2048    lbm_s        --rob-size 1024 --wib --wib-size 2048
+ 82  run  rob1024_wib2048    mcf_s        --rob-size 1024 --wib --wib-size 2048
+ 83  run  rob1024_wib2048    bwaves_s     --rob-size 1024 --wib --wib-size 2048
+ 84  run  rob1024_wib2048    exchange2_s  --rob-size 1024 --wib --wib-size 2048
+ 85  run  rob1024_wib2048    nab_s        --rob-size 1024 --wib --wib-size 2048
+ 86  run  rob1024_wib4096    lbm_s        --rob-size 1024 --wib --wib-size 4096
+ 87  run  rob1024_wib4096    mcf_s        --rob-size 1024 --wib --wib-size 4096
+ 88  run  rob1024_wib4096    bwaves_s     --rob-size 1024 --wib --wib-size 4096
+ 89  run  rob1024_wib4096    exchange2_s  --rob-size 1024 --wib --wib-size 4096
+ 90  run  rob1024_wib4096    nab_s        --rob-size 1024 --wib --wib-size 4096
+ 91  run  rob2048_nowib      lbm_s        --rob-size 2048 --lsq-size 1024
+ 92  run  rob2048_nowib      mcf_s        --rob-size 2048 --lsq-size 1024
+ 93  run  rob2048_nowib      bwaves_s     --rob-size 2048 --lsq-size 1024
+ 94  run  rob2048_nowib      exchange2_s  --rob-size 2048 --lsq-size 1024
+ 95  run  rob2048_nowib      nab_s        --rob-size 2048 --lsq-size 1024
+ 96  run  rob2048_wib256     lbm_s        --rob-size 2048 --wib --wib-size 256
+ 97  run  rob2048_wib256     mcf_s        --rob-size 2048 --wib --wib-size 256
+ 98  run  rob2048_wib256     bwaves_s     --rob-size 2048 --wib --wib-size 256
+ 99  run  rob2048_wib256     exchange2_s  --rob-size 2048 --wib --wib-size 256
+100  run  rob2048_wib256     nab_s        --rob-size 2048 --wib --wib-size 256
+101  run  rob2048_wib512     lbm_s        --rob-size 2048 --wib --wib-size 512
+102  run  rob2048_wib512     mcf_s        --rob-size 2048 --wib --wib-size 512
+103  run  rob2048_wib512     bwaves_s     --rob-size 2048 --wib --wib-size 512
+104  run  rob2048_wib512     exchange2_s  --rob-size 2048 --wib --wib-size 512
+105  run  rob2048_wib512     nab_s        --rob-size 2048 --wib --wib-size 512
+106  run  rob2048_wib1024    lbm_s        --rob-size 2048 --wib --wib-size 1024
+107  run  rob2048_wib1024    mcf_s        --rob-size 2048 --wib --wib-size 1024
+108  run  rob2048_wib1024    bwaves_s     --rob-size 2048 --wib --wib-size 1024
+109  run  rob2048_wib1024    exchange2_s  --rob-size 2048 --wib --wib-size 1024
+110  run  rob2048_wib1024    nab_s        --rob-size 2048 --wib --wib-size 1024
+111  run  rob2048_wib2048    lbm_s        --rob-size 2048 --wib --wib-size 2048
+112  run  rob2048_wib2048    mcf_s        --rob-size 2048 --wib --wib-size 2048
+113  run  rob2048_wib2048    bwaves_s     --rob-size 2048 --wib --wib-size 2048
+114  run  rob2048_wib2048    exchange2_s  --rob-size 2048 --wib --wib-size 2048
+115  run  rob2048_wib2048    nab_s        --rob-size 2048 --wib --wib-size 2048
+116  run  rob2048_wib4096    lbm_s        --rob-size 2048 --wib --wib-size 4096
+117  run  rob2048_wib4096    mcf_s        --rob-size 2048 --wib --wib-size 4096
+118  run  rob2048_wib4096    bwaves_s     --rob-size 2048 --wib --wib-size 4096
+119  run  rob2048_wib4096    exchange2_s  --rob-size 2048 --wib --wib-size 4096
+120  run  rob2048_wib4096    nab_s        --rob-size 2048 --wib --wib-size 4096
+121  run  rob4096_nowib      lbm_s        --rob-size 4096 --lsq-size 2048
+122  run  rob4096_nowib      mcf_s        --rob-size 4096 --lsq-size 2048
+123  run  rob4096_nowib      bwaves_s     --rob-size 4096 --lsq-size 2048
+124  run  rob4096_nowib      exchange2_s  --rob-size 4096 --lsq-size 2048
+125  run  rob4096_nowib      nab_s        --rob-size 4096 --lsq-size 2048
+126  run  rob4096_wib256     lbm_s        --rob-size 4096 --wib --wib-size 256
+127  run  rob4096_wib256     mcf_s        --rob-size 4096 --wib --wib-size 256
+128  run  rob4096_wib256     bwaves_s     --rob-size 4096 --wib --wib-size 256
+129  run  rob4096_wib256     exchange2_s  --rob-size 4096 --wib --wib-size 256
+130  run  rob4096_wib256     nab_s        --rob-size 4096 --wib --wib-size 256
+131  run  rob4096_wib512     lbm_s        --rob-size 4096 --wib --wib-size 512
+132  run  rob4096_wib512     mcf_s        --rob-size 4096 --wib --wib-size 512
+133  run  rob4096_wib512     bwaves_s     --rob-size 4096 --wib --wib-size 512
+134  run  rob4096_wib512     exchange2_s  --rob-size 4096 --wib --wib-size 512
+135  run  rob4096_wib512     nab_s        --rob-size 4096 --wib --wib-size 512
+136  run  rob4096_wib1024    lbm_s        --rob-size 4096 --wib --wib-size 1024
+137  run  rob4096_wib1024    mcf_s        --rob-size 4096 --wib --wib-size 1024
+138  run  rob4096_wib1024    bwaves_s     --rob-size 4096 --wib --wib-size 1024
+139  run  rob4096_wib1024    exchange2_s  --rob-size 4096 --wib --wib-size 1024
+140  run  rob4096_wib1024    nab_s        --rob-size 4096 --wib --wib-size 1024
+141  run  rob4096_wib2048    lbm_s        --rob-size 4096 --wib --wib-size 2048
+142  run  rob4096_wib2048    mcf_s        --rob-size 4096 --wib --wib-size 2048
+143  run  rob4096_wib2048    bwaves_s     --rob-size 4096 --wib --wib-size 2048
+144  run  rob4096_wib2048    exchange2_s  --rob-size 4096 --wib --wib-size 2048
+145  run  rob4096_wib2048    nab_s        --rob-size 4096 --wib --wib-size 2048
+146  run  rob4096_wib4096    lbm_s        --rob-size 4096 --wib --wib-size 4096
+147  run  rob4096_wib4096    mcf_s        --rob-size 4096 --wib --wib-size 4096
+148  run  rob4096_wib4096    bwaves_s     --rob-size 4096 --wib --wib-size 4096
+149  run  rob4096_wib4096    exchange2_s  --rob-size 4096 --wib --wib-size 4096
+150  run  rob4096_wib4096    nab_s        --rob-size 4096 --wib --wib-size 4096
+==============================================================
+label      seltest
+started    2026-11-13 19:53:22
+host       4f0e034b6b64 / 20 cores
+memory     unlimited
+git        b41e446 docker (dirty)
+extra      none
+fastfwd    --enable-fast-forward (1B + 100M, overrides any -ff/-sim in extra)
+arms       30
+tests      150  (running 1..150)
+selected   80  skip=1-70
+jobs       8
+plan       results/seltest/plan.txt
+==============================================================
+benches    /work/benches  (all 5 present)
+  1  skip rob256_nowib       lbm_s        --rob-size 256 --lsq-size 128
+  2  skip rob256_nowib       mcf_s        --rob-size 256 --lsq-size 128
+  3  skip rob256_nowib       bwaves_s     --rob-size 256 --lsq-size 128
+  4  skip rob256_nowib       exchange2_s  --rob-size 256 --lsq-size 128
+  5  skip rob256_nowib       nab_s        --rob-size 256 --lsq-size 128
+  6  skip rob256_wib256      lbm_s        --rob-size 256 --wib --wib-size 256
+  7  skip rob256_wib256      mcf_s        --rob-size 256 --wib --wib-size 256
+  8  skip rob256_wib256      bwaves_s     --rob-size 256 --wib --wib-size 256
+  9  skip rob256_wib256      exchange2_s  --rob-size 256 --wib --wib-size 256
+ 10  skip rob256_wib256      nab_s        --rob-size 256 --wib --wib-size 256
+ 11  skip rob256_wib512      lbm_s        --rob-size 256 --wib --wib-size 512
+ 12  skip rob256_wib512      mcf_s        --rob-size 256 --wib --wib-size 512
+ 13  skip rob256_wib512      bwaves_s     --rob-size 256 --wib --wib-size 512
+ 14  skip rob256_wib512      exchange2_s  --rob-size 256 --wib --wib-size 512
+ 15  skip rob256_wib512      nab_s        --rob-size 256 --wib --wib-size 512
+ 16  skip rob256_wib1024     lbm_s        --rob-size 256 --wib --wib-size 1024
+ 17  skip rob256_wib1024     mcf_s        --rob-size 256 --wib --wib-size 1024
+ 18  skip rob256_wib1024     bwaves_s     --rob-size 256 --wib --wib-size 1024
+ 19  skip rob256_wib1024     exchange2_s  --rob-size 256 --wib --wib-size 1024
+ 20  skip rob256_wib1024     nab_s        --rob-size 256 --wib --wib-size 1024
+ 21  skip rob256_wib2048     lbm_s        --rob-size 256 --wib --wib-size 2048
+ 22  skip rob256_wib2048     mcf_s        --rob-size 256 --wib --wib-size 2048
+ 23  skip rob256_wib2048     bwaves_s     --rob-size 256 --wib --wib-size 2048
+ 24  skip rob256_wib2048     exchange2_s  --rob-size 256 --wib --wib-size 2048
+ 25  skip rob256_wib2048     nab_s        --rob-size 256 --wib --wib-size 2048
+ 26  skip rob256_wib4096     lbm_s        --rob-size 256 --wib --wib-size 4096
+ 27  skip rob256_wib4096     mcf_s        --rob-size 256 --wib --wib-size 4096
+ 28  skip rob256_wib4096     bwaves_s     --rob-size 256 --wib --wib-size 4096
+ 29  skip rob256_wib4096     exchange2_s  --rob-size 256 --wib --wib-size 4096
+ 30  skip rob256_wib4096     nab_s        --rob-size 256 --wib --wib-size 4096
+ 31  skip rob512_nowib       lbm_s        --rob-size 512 --lsq-size 256
+ 32  skip rob512_nowib       mcf_s        --rob-size 512 --lsq-size 256
+ 33  skip rob512_nowib       bwaves_s     --rob-size 512 --lsq-size 256
+ 34  skip rob512_nowib       exchange2_s  --rob-size 512 --lsq-size 256
+ 35  skip rob512_nowib       nab_s        --rob-size 512 --lsq-size 256
+ 36  skip rob512_wib256      lbm_s        --rob-size 512 --wib --wib-size 256
+ 37  skip rob512_wib256      mcf_s        --rob-size 512 --wib --wib-size 256
+ 38  skip rob512_wib256      bwaves_s     --rob-size 512 --wib --wib-size 256
+ 39  skip rob512_wib256      exchange2_s  --rob-size 512 --wib --wib-size 256
+ 40  skip rob512_wib256      nab_s        --rob-size 512 --wib --wib-size 256
+ 41  skip rob512_wib512      lbm_s        --rob-size 512 --wib --wib-size 512
+ 42  skip rob512_wib512      mcf_s        --rob-size 512 --wib --wib-size 512
+ 43  skip rob512_wib512      bwaves_s     --rob-size 512 --wib --wib-size 512
+ 44  skip rob512_wib512      exchange2_s  --rob-size 512 --wib --wib-size 512
+ 45  skip rob512_wib512      nab_s        --rob-size 512 --wib --wib-size 512
+ 46  skip rob512_wib1024     lbm_s        --rob-size 512 --wib --wib-size 1024
+ 47  skip rob512_wib1024     mcf_s        --rob-size 512 --wib --wib-size 1024
+ 48  skip rob512_wib1024     bwaves_s     --rob-size 512 --wib --wib-size 1024
+ 49  skip rob512_wib1024     exchange2_s  --rob-size 512 --wib --wib-size 1024
+ 50  skip rob512_wib1024     nab_s        --rob-size 512 --wib --wib-size 1024
+ 51  skip rob512_wib2048     lbm_s        --rob-size 512 --wib --wib-size 2048
+ 52  skip rob512_wib2048     mcf_s        --rob-size 512 --wib --wib-size 2048
+ 53  skip rob512_wib2048     bwaves_s     --rob-size 512 --wib --wib-size 2048
+ 54  skip rob512_wib2048     exchange2_s  --rob-size 512 --wib --wib-size 2048
+ 55  skip rob512_wib2048     nab_s        --rob-size 512 --wib --wib-size 2048
+ 56  skip rob512_wib4096     lbm_s        --rob-size 512 --wib --wib-size 4096
+ 57  skip rob512_wib4096     mcf_s        --rob-size 512 --wib --wib-size 4096
+ 58  skip rob512_wib4096     bwaves_s     --rob-size 512 --wib --wib-size 4096
+ 59  skip rob512_wib4096     exchange2_s  --rob-size 512 --wib --wib-size 4096
+ 60  skip rob512_wib4096     nab_s        --rob-size 512 --wib --wib-size 4096
+ 61  skip rob1024_nowib      lbm_s        --rob-size 1024 --lsq-size 512
+ 62  skip rob1024_nowib      mcf_s        --rob-size 1024 --lsq-size 512
+ 63  skip rob1024_nowib      bwaves_s     --rob-size 1024 --lsq-size 512
+ 64  skip rob1024_nowib      exchange2_s  --rob-size 1024 --lsq-size 512
+ 65  skip rob1024_nowib      nab_s        --rob-size 1024 --lsq-size 512
+ 66  skip rob1024_wib256     lbm_s        --rob-size 1024 --wib --wib-size 256
+ 67  skip rob1024_wib256     mcf_s        --rob-size 1024 --wib --wib-size 256
+ 68  skip rob1024_wib256     bwaves_s     --rob-size 1024 --wib --wib-size 256
+ 69  skip rob1024_wib256     exchange2_s  --rob-size 1024 --wib --wib-size 256
+ 70  skip rob1024_wib256     nab_s        --rob-size 1024 --wib --wib-size 256
+ 71  run  rob1024_wib512     lbm_s        --rob-size 1024 --wib --wib-size 512
+ 72  run  rob1024_wib512     mcf_s        --rob-size 1024 --wib --wib-size 512
+ 73  run  rob1024_wib512     bwaves_s     --rob-size 1024 --wib --wib-size 512
+ 74  run  rob1024_wib512     exchange2_s  --rob-size 1024 --wib --wib-size 512
+ 75  run  rob1024_wib512     nab_s        --rob-size 1024 --wib --wib-size 512
+ 76  run  rob1024_wib1024    lbm_s        --rob-size 1024 --wib --wib-size 1024
+ 77  run  rob1024_wib1024    mcf_s        --rob-size 1024 --wib --wib-size 1024
+ 78  run  rob1024_wib1024    bwaves_s     --rob-size 1024 --wib --wib-size 1024
+ 79  run  rob1024_wib1024    exchange2_s  --rob-size 1024 --wib --wib-size 1024
+ 80  run  rob1024_wib1024    nab_s        --rob-size 1024 --wib --wib-size 1024
+ 81  run  rob1024_wib2048    lbm_s        --rob-size 1024 --wib --wib-size 2048
+ 82  run  rob1024_wib2048    mcf_s        --rob-size 1024 --wib --wib-size 2048
+ 83  run  rob1024_wib2048    bwaves_s     --rob-size 1024 --wib --wib-size 2048
+ 84  run  rob1024_wib2048    exchange2_s  --rob-size 1024 --wib --wib-size 2048
+ 85  run  rob1024_wib2048    nab_s        --rob-size 1024 --wib --wib-size 2048
+ 86  run  rob1024_wib4096    lbm_s        --rob-size 1024 --wib --wib-size 4096
+ 87  run  rob1024_wib4096    mcf_s        --rob-size 1024 --wib --wib-size 4096
+ 88  run  rob1024_wib4096    bwaves_s     --rob-size 1024 --wib --wib-size 4096
+ 89  run  rob1024_wib4096    exchange2_s  --rob-size 1024 --wib --wib-size 4096
+ 90  run  rob1024_wib4096    nab_s        --rob-size 1024 --wib --wib-size 4096
+ 91  run  rob2048_nowib      lbm_s        --rob-size 2048 --lsq-size 1024
+ 92  run  rob2048_nowib      mcf_s        --rob-size 2048 --lsq-size 1024
+ 93  run  rob2048_nowib      bwaves_s     --rob-size 2048 --lsq-size 1024
+ 94  run  rob2048_nowib      exchange2_s  --rob-size 2048 --lsq-size 1024
+ 95  run  rob2048_nowib      nab_s        --rob-size 2048 --lsq-size 1024
+ 96  run  rob2048_wib256     lbm_s        --rob-size 2048 --wib --wib-size 256
+ 97  run  rob2048_wib256     mcf_s        --rob-size 2048 --wib --wib-size 256
+ 98  run  rob2048_wib256     bwaves_s     --rob-size 2048 --wib --wib-size 256
+ 99  run  rob2048_wib256     exchange2_s  --rob-size 2048 --wib --wib-size 256
+100  run  rob2048_wib256     nab_s        --rob-size 2048 --wib --wib-size 256
+101  run  rob2048_wib512     lbm_s        --rob-size 2048 --wib --wib-size 512
+102  run  rob2048_wib512     mcf_s        --rob-size 2048 --wib --wib-size 512
+103  run  rob2048_wib512     bwaves_s     --rob-size 2048 --wib --wib-size 512
+104  run  rob2048_wib512     exchange2_s  --rob-size 2048 --wib --wib-size 512
+105  run  rob2048_wib512     nab_s        --rob-size 2048 --wib --wib-size 512
+106  run  rob2048_wib1024    lbm_s        --rob-size 2048 --wib --wib-size 1024
+107  run  rob2048_wib1024    mcf_s        --rob-size 2048 --wib --wib-size 1024
+108  run  rob2048_wib1024    bwaves_s     --rob-size 2048 --wib --wib-size 1024
+109  run  rob2048_wib1024    exchange2_s  --rob-size 2048 --wib --wib-size 1024
+110  run  rob2048_wib1024    nab_s        --rob-size 2048 --wib --wib-size 1024
+111  run  rob2048_wib2048    lbm_s        --rob-size 2048 --wib --wib-size 2048
+112  run  rob2048_wib2048    mcf_s        --rob-size 2048 --wib --wib-size 2048
+113  run  rob2048_wib2048    bwaves_s     --rob-size 2048 --wib --wib-size 2048
+114  run  rob2048_wib2048    exchange2_s  --rob-size 2048 --wib --wib-size 2048
+115  run  rob2048_wib2048    nab_s        --rob-size 2048 --wib --wib-size 2048
+116  run  rob2048_wib4096    lbm_s        --rob-size 2048 --wib --wib-size 4096
+117  run  rob2048_wib4096    mcf_s        --rob-size 2048 --wib --wib-size 4096
+118  run  rob2048_wib4096    bwaves_s     --rob-size 2048 --wib --wib-size 4096
+119  run  rob2048_wib4096    exchange2_s  --rob-size 2048 --wib --wib-size 4096
+120  run  rob2048_wib4096    nab_s        --rob-size 2048 --wib --wib-size 4096
+121  run  rob4096_nowib      lbm_s        --rob-size 4096 --lsq-size 2048
+122  run  rob4096_nowib      mcf_s        --rob-size 4096 --lsq-size 2048
+123  run  rob4096_nowib      bwaves_s     --rob-size 4096 --lsq-size 2048
+124  run  rob4096_nowib      exchange2_s  --rob-size 4096 --lsq-size 2048
+125  run  rob4096_nowib      nab_s        --rob-size 4096 --lsq-size 2048
+126  run  rob4096_wib256     lbm_s        --rob-size 4096 --wib --wib-size 256
+127  run  rob4096_wib256     mcf_s        --rob-size 4096 --wib --wib-size 256
+128  run  rob4096_wib256     bwaves_s     --rob-size 4096 --wib --wib-size 256
+129  run  rob4096_wib256     exchange2_s  --rob-size 4096 --wib --wib-size 256
+130  run  rob4096_wib256     nab_s        --rob-size 4096 --wib --wib-size 256
+131  run  rob4096_wib512     lbm_s        --rob-size 4096 --wib --wib-size 512
+132  run  rob4096_wib512     mcf_s        --rob-size 4096 --wib --wib-size 512
+133  run  rob4096_wib512     bwaves_s     --rob-size 4096 --wib --wib-size 512
+134  run  rob4096_wib512     exchange2_s  --rob-size 4096 --wib --wib-size 512
+135  run  rob4096_wib512     nab_s        --rob-size 4096 --wib --wib-size 512
+136  run  rob4096_wib1024    lbm_s        --rob-size 4096 --wib --wib-size 1024
+137  run  rob4096_wib1024    mcf_s        --rob-size 4096 --wib --wib-size 1024
+138  run  rob4096_wib1024    bwaves_s     --rob-size 4096 --wib --wib-size 1024
+139  run  rob4096_wib1024    exchange2_s  --rob-size 4096 --wib --wib-size 1024
+140  run  rob4096_wib1024    nab_s        --rob-size 4096 --wib --wib-size 1024
+141  run  rob4096_wib2048    lbm_s        --rob-size 4096 --wib --wib-size 2048
+142  run  rob4096_wib2048    mcf_s        --rob-size 4096 --wib --wib-size 2048
+143  run  rob4096_wib2048    bwaves_s     --rob-size 4096 --wib --wib-size 2048
+144  run  rob4096_wib2048    exchange2_s  --rob-size 4096 --wib --wib-size 2048
+145  run  rob4096_wib2048    nab_s        --rob-size 4096 --wib --wib-size 2048
+146  run  rob4096_wib4096    lbm_s        --rob-size 4096 --wib --wib-size 4096
+147  run  rob4096_wib4096    mcf_s        --rob-size 4096 --wib --wib-size 4096
+148  run  rob4096_wib4096    bwaves_s     --rob-size 4096 --wib --wib-size 4096
+149  run  rob4096_wib4096    exchange2_s  --rob-size 4096 --wib --wib-size 4096
+150  run  rob4096_wib4096    nab_s        --rob-size 4096 --wib --wib-size 4096
+==============================================================
+label      seltest
+started    2026-11-13 19:53:36
+host       4f0e034b6b64 / 20 cores
+memory     unlimited
+git        b41e446 docker (dirty)
+extra      none
+fastfwd    --enable-fast-forward (1B + 100M, overrides any -ff/-sim in extra)
+arms       30
+tests      150  (running 1..150)
+selected   7  only=1-10  skip=2 4 6
+jobs       8
+plan       results/seltest/plan.txt
+==============================================================
+benches    /work/benches  (all 5 present)
+  1  run  rob256_nowib       lbm_s        --rob-size 256 --lsq-size 128
+  2  skip rob256_nowib       mcf_s        --rob-size 256 --lsq-size 128
+  3  run  rob256_nowib       bwaves_s     --rob-size 256 --lsq-size 128
+  4  skip rob256_nowib       exchange2_s  --rob-size 256 --lsq-size 128
+  5  run  rob256_nowib       nab_s        --rob-size 256 --lsq-size 128
+  6  skip rob256_wib256      lbm_s        --rob-size 256 --wib --wib-size 256
+  7  run  rob256_wib256      mcf_s        --rob-size 256 --wib --wib-size 256
+  8  run  rob256_wib256      bwaves_s     --rob-size 256 --wib --wib-size 256
+  9  run  rob256_wib256      exchange2_s  --rob-size 256 --wib --wib-size 256
+ 10  run  rob256_wib256      nab_s        --rob-size 256 --wib --wib-size 256
+ 11  skip rob256_wib512      lbm_s        --rob-size 256 --wib --wib-size 512
+ 12  skip rob256_wib512      mcf_s        --rob-size 256 --wib --wib-size 512
+ 13  skip rob256_wib512      bwaves_s     --rob-size 256 --wib --wib-size 512
+ 14  skip rob256_wib512      exchange2_s  --rob-size 256 --wib --wib-size 512
+ 15  skip rob256_wib512      nab_s        --rob-size 256 --wib --wib-size 512
+ 16  skip rob256_wib1024     lbm_s        --rob-size 256 --wib --wib-size 1024
+ 17  skip rob256_wib1024     mcf_s        --rob-size 256 --wib --wib-size 1024
+ 18  skip rob256_wib1024     bwaves_s     --rob-size 256 --wib --wib-size 1024
+ 19  skip rob256_wib1024     exchange2_s  --rob-size 256 --wib --wib-size 1024
+ 20  skip rob256_wib1024     nab_s        --rob-size 256 --wib --wib-size 1024
+ 21  skip rob256_wib2048     lbm_s        --rob-size 256 --wib --wib-size 2048
+ 22  skip rob256_wib2048     mcf_s        --rob-size 256 --wib --wib-size 2048
+ 23  skip rob256_wib2048     bwaves_s     --rob-size 256 --wib --wib-size 2048
+ 24  skip rob256_wib2048     exchange2_s  --rob-size 256 --wib --wib-size 2048
+ 25  skip rob256_wib2048     nab_s        --rob-size 256 --wib --wib-size 2048
+ 26  skip rob256_wib4096     lbm_s        --rob-size 256 --wib --wib-size 4096
+ 27  skip rob256_wib4096     mcf_s        --rob-size 256 --wib --wib-size 4096
+ 28  skip rob256_wib4096     bwaves_s     --rob-size 256 --wib --wib-size 4096
+ 29  skip rob256_wib4096     exchange2_s  --rob-size 256 --wib --wib-size 4096
+ 30  skip rob256_wib4096     nab_s        --rob-size 256 --wib --wib-size 4096
+ 31  skip rob512_nowib       lbm_s        --rob-size 512 --lsq-size 256
+ 32  skip rob512_nowib       mcf_s        --rob-size 512 --lsq-size 256
+ 33  skip rob512_nowib       bwaves_s     --rob-size 512 --lsq-size 256
+ 34  skip rob512_nowib       exchange2_s  --rob-size 512 --lsq-size 256
+ 35  skip rob512_nowib       nab_s        --rob-size 512 --lsq-size 256
+ 36  skip rob512_wib256      lbm_s        --rob-size 512 --wib --wib-size 256
+ 37  skip rob512_wib256      mcf_s        --rob-size 512 --wib --wib-size 256
+ 38  skip rob512_wib256      bwaves_s     --rob-size 512 --wib --wib-size 256
+ 39  skip rob512_wib256      exchange2_s  --rob-size 512 --wib --wib-size 256
+ 40  skip rob512_wib256      nab_s        --rob-size 512 --wib --wib-size 256
+ 41  skip rob512_wib512      lbm_s        --rob-size 512 --wib --wib-size 512
+ 42  skip rob512_wib512      mcf_s        --rob-size 512 --wib --wib-size 512
+ 43  skip rob512_wib512      bwaves_s     --rob-size 512 --wib --wib-size 512
+ 44  skip rob512_wib512      exchange2_s  --rob-size 512 --wib --wib-size 512
+ 45  skip rob512_wib512      nab_s        --rob-size 512 --wib --wib-size 512
+ 46  skip rob512_wib1024     lbm_s        --rob-size 512 --wib --wib-size 1024
+ 47  skip rob512_wib1024     mcf_s        --rob-size 512 --wib --wib-size 1024
+ 48  skip rob512_wib1024     bwaves_s     --rob-size 512 --wib --wib-size 1024
+ 49  skip rob512_wib1024     exchange2_s  --rob-size 512 --wib --wib-size 1024
+ 50  skip rob512_wib1024     nab_s        --rob-size 512 --wib --wib-size 1024
+ 51  skip rob512_wib2048     lbm_s        --rob-size 512 --wib --wib-size 2048
+ 52  skip rob512_wib2048     mcf_s        --rob-size 512 --wib --wib-size 2048
+ 53  skip rob512_wib2048     bwaves_s     --rob-size 512 --wib --wib-size 2048
+ 54  skip rob512_wib2048     exchange2_s  --rob-size 512 --wib --wib-size 2048
+ 55  skip rob512_wib2048     nab_s        --rob-size 512 --wib --wib-size 2048
+ 56  skip rob512_wib4096     lbm_s        --rob-size 512 --wib --wib-size 4096
+ 57  skip rob512_wib4096     mcf_s        --rob-size 512 --wib --wib-size 4096
+ 58  skip rob512_wib4096     bwaves_s     --rob-size 512 --wib --wib-size 4096
+ 59  skip rob512_wib4096     exchange2_s  --rob-size 512 --wib --wib-size 4096
+ 60  skip rob512_wib4096     nab_s        --rob-size 512 --wib --wib-size 4096
+ 61  skip rob1024_nowib      lbm_s        --rob-size 1024 --lsq-size 512
+ 62  skip rob1024_nowib      mcf_s        --rob-size 1024 --lsq-size 512
+ 63  skip rob1024_nowib      bwaves_s     --rob-size 1024 --lsq-size 512
+ 64  skip rob1024_nowib      exchange2_s  --rob-size 1024 --lsq-size 512
+ 65  skip rob1024_nowib      nab_s        --rob-size 1024 --lsq-size 512
+ 66  skip rob1024_wib256     lbm_s        --rob-size 1024 --wib --wib-size 256
+ 67  skip rob1024_wib256     mcf_s        --rob-size 1024 --wib --wib-size 256
+ 68  skip rob1024_wib256     bwaves_s     --rob-size 1024 --wib --wib-size 256
+ 69  skip rob1024_wib256     exchange2_s  --rob-size 1024 --wib --wib-size 256
+ 70  skip rob1024_wib256     nab_s        --rob-size 1024 --wib --wib-size 256
+ 71  skip rob1024_wib512     lbm_s        --rob-size 1024 --wib --wib-size 512
+ 72  skip rob1024_wib512     mcf_s        --rob-size 1024 --wib --wib-size 512
+ 73  skip rob1024_wib512     bwaves_s     --rob-size 1024 --wib --wib-size 512
+ 74  skip rob1024_wib512     exchange2_s  --rob-size 1024 --wib --wib-size 512
+ 75  skip rob1024_wib512     nab_s        --rob-size 1024 --wib --wib-size 512
+ 76  skip rob1024_wib1024    lbm_s        --rob-size 1024 --wib --wib-size 1024
+ 77  skip rob1024_wib1024    mcf_s        --rob-size 1024 --wib --wib-size 1024
+ 78  skip rob1024_wib1024    bwaves_s     --rob-size 1024 --wib --wib-size 1024
+ 79  skip rob1024_wib1024    exchange2_s  --rob-size 1024 --wib --wib-size 1024
+ 80  skip rob1024_wib1024    nab_s        --rob-size 1024 --wib --wib-size 1024
+ 81  skip rob1024_wib2048    lbm_s        --rob-size 1024 --wib --wib-size 2048
+ 82  skip rob1024_wib2048    mcf_s        --rob-size 1024 --wib --wib-size 2048
+ 83  skip rob1024_wib2048    bwaves_s     --rob-size 1024 --wib --wib-size 2048
+ 84  skip rob1024_wib2048    exchange2_s  --rob-size 1024 --wib --wib-size 2048
+ 85  skip rob1024_wib2048    nab_s        --rob-size 1024 --wib --wib-size 2048
+ 86  skip rob1024_wib4096    lbm_s        --rob-size 1024 --wib --wib-size 4096
+ 87  skip rob1024_wib4096    mcf_s        --rob-size 1024 --wib --wib-size 4096
+ 88  skip rob1024_wib4096    bwaves_s     --rob-size 1024 --wib --wib-size 4096
+ 89  skip rob1024_wib4096    exchange2_s  --rob-size 1024 --wib --wib-size 4096
+ 90  skip rob1024_wib4096    nab_s        --rob-size 1024 --wib --wib-size 4096
+ 91  skip rob2048_nowib      lbm_s        --rob-size 2048 --lsq-size 1024
+ 92  skip rob2048_nowib      mcf_s        --rob-size 2048 --lsq-size 1024
+ 93  skip rob2048_nowib      bwaves_s     --rob-size 2048 --lsq-size 1024
+ 94  skip rob2048_nowib      exchange2_s  --rob-size 2048 --lsq-size 1024
+ 95  skip rob2048_nowib      nab_s        --rob-size 2048 --lsq-size 1024
+ 96  skip rob2048_wib256     lbm_s        --rob-size 2048 --wib --wib-size 256
+ 97  skip rob2048_wib256     mcf_s        --rob-size 2048 --wib --wib-size 256
+ 98  skip rob2048_wib256     bwaves_s     --rob-size 2048 --wib --wib-size 256
+ 99  skip rob2048_wib256     exchange2_s  --rob-size 2048 --wib --wib-size 256
+100  skip rob2048_wib256     nab_s        --rob-size 2048 --wib --wib-size 256
+101  skip rob2048_wib512     lbm_s        --rob-size 2048 --wib --wib-size 512
+102  skip rob2048_wib512     mcf_s        --rob-size 2048 --wib --wib-size 512
+103  skip rob2048_wib512     bwaves_s     --rob-size 2048 --wib --wib-size 512
+104  skip rob2048_wib512     exchange2_s  --rob-size 2048 --wib --wib-size 512
+105  skip rob2048_wib512     nab_s        --rob-size 2048 --wib --wib-size 512
+106  skip rob2048_wib1024    lbm_s        --rob-size 2048 --wib --wib-size 1024
+107  skip rob2048_wib1024    mcf_s        --rob-size 2048 --wib --wib-size 1024
+108  skip rob2048_wib1024    bwaves_s     --rob-size 2048 --wib --wib-size 1024
+109  skip rob2048_wib1024    exchange2_s  --rob-size 2048 --wib --wib-size 1024
+110  skip rob2048_wib1024    nab_s        --rob-size 2048 --wib --wib-size 1024
+111  skip rob2048_wib2048    lbm_s        --rob-size 2048 --wib --wib-size 2048
+112  skip rob2048_wib2048    mcf_s        --rob-size 2048 --wib --wib-size 2048
+113  skip rob2048_wib2048    bwaves_s     --rob-size 2048 --wib --wib-size 2048
+114  skip rob2048_wib2048    exchange2_s  --rob-size 2048 --wib --wib-size 2048
+115  skip rob2048_wib2048    nab_s        --rob-size 2048 --wib --wib-size 2048
+116  skip rob2048_wib4096    lbm_s        --rob-size 2048 --wib --wib-size 4096
+117  skip rob2048_wib4096    mcf_s        --rob-size 2048 --wib --wib-size 4096
+118  skip rob2048_wib4096    bwaves_s     --rob-size 2048 --wib --wib-size 4096
+119  skip rob2048_wib4096    exchange2_s  --rob-size 2048 --wib --wib-size 4096
+120  skip rob2048_wib4096    nab_s        --rob-size 2048 --wib --wib-size 4096
+121  skip rob4096_nowib      lbm_s        --rob-size 4096 --lsq-size 2048
+122  skip rob4096_nowib      mcf_s        --rob-size 4096 --lsq-size 2048
+123  skip rob4096_nowib      bwaves_s     --rob-size 4096 --lsq-size 2048
+124  skip rob4096_nowib      exchange2_s  --rob-size 4096 --lsq-size 2048
+125  skip rob4096_nowib      nab_s        --rob-size 4096 --lsq-size 2048
+126  skip rob4096_wib256     lbm_s        --rob-size 4096 --wib --wib-size 256
+127  skip rob4096_wib256     mcf_s        --rob-size 4096 --wib --wib-size 256
+128  skip rob4096_wib256     bwaves_s     --rob-size 4096 --wib --wib-size 256
+129  skip rob4096_wib256     exchange2_s  --rob-size 4096 --wib --wib-size 256
+130  skip rob4096_wib256     nab_s        --rob-size 4096 --wib --wib-size 256
+131  skip rob4096_wib512     lbm_s        --rob-size 4096 --wib --wib-size 512
+132  skip rob4096_wib512     mcf_s        --rob-size 4096 --wib --wib-size 512
+133  skip rob4096_wib512     bwaves_s     --rob-size 4096 --wib --wib-size 512
+134  skip rob4096_wib512     exchange2_s  --rob-size 4096 --wib --wib-size 512
+135  skip rob4096_wib512     nab_s        --rob-size 4096 --wib --wib-size 512
+136  skip rob4096_wib1024    lbm_s        --rob-size 4096 --wib --wib-size 1024
+137  skip rob4096_wib1024    mcf_s        --rob-size 4096 --wib --wib-size 1024
+138  skip rob4096_wib1024    bwaves_s     --rob-size 4096 --wib --wib-size 1024
+139  skip rob4096_wib1024    exchange2_s  --rob-size 4096 --wib --wib-size 1024
+140  skip rob4096_wib1024    nab_s        --rob-size 4096 --wib --wib-size 1024
+141  skip rob4096_wib2048    lbm_s        --rob-size 4096 --wib --wib-size 2048
+142  skip rob4096_wib2048    mcf_s        --rob-size 4096 --wib --wib-size 2048
+143  skip rob4096_wib2048    bwaves_s     --rob-size 4096 --wib --wib-size 2048
+144  skip rob4096_wib2048    exchange2_s  --rob-size 4096 --wib --wib-size 2048
+145  skip rob4096_wib2048    nab_s        --rob-size 4096 --wib --wib-size 2048
+146  skip rob4096_wib4096    lbm_s        --rob-size 4096 --wib --wib-size 4096
+147  skip rob4096_wib4096    mcf_s        --rob-size 4096 --wib --wib-size 4096
+148  skip rob4096_wib4096    bwaves_s     --rob-size 4096 --wib --wib-size 4096
+149  skip rob4096_wib4096    exchange2_s  --rob-size 4096 --wib --wib-size 4096
+150  skip rob4096_wib4096    nab_s        --rob-size 4096 --wib --wib-size 4096
+==============================================================
+label      seltest
+started    2026-11-13 19:53:37
+host       4f0e034b6b64 / 20 cores
+memory     unlimited
+git        b41e446 docker (dirty)
+extra      none
+fastfwd    --enable-fast-forward (1B + 100M, overrides any -ff/-sim in extra)
+arms       30
+tests      150  (running 1..150)
+selected   91  only=3,7,10-14,66-  skip=12
+jobs       8
+plan       results/seltest/plan.txt
+==============================================================
+benches    /work/benches  (all 5 present)
+  1  skip rob256_nowib       lbm_s        --rob-size 256 --lsq-size 128
+  2  skip rob256_nowib       mcf_s        --rob-size 256 --lsq-size 128
+  3  run  rob256_nowib       bwaves_s     --rob-size 256 --lsq-size 128
+  4  skip rob256_nowib       exchange2_s  --rob-size 256 --lsq-size 128
+  5  skip rob256_nowib       nab_s        --rob-size 256 --lsq-size 128
+  6  skip rob256_wib256      lbm_s        --rob-size 256 --wib --wib-size 256
+  7  run  rob256_wib256      mcf_s        --rob-size 256 --wib --wib-size 256
+  8  skip rob256_wib256      bwaves_s     --rob-size 256 --wib --wib-size 256
+  9  skip rob256_wib256      exchange2_s  --rob-size 256 --wib --wib-size 256
+ 10  run  rob256_wib256      nab_s        --rob-size 256 --wib --wib-size 256
+ 11  run  rob256_wib512      lbm_s        --rob-size 256 --wib --wib-size 512
+ 12  skip rob256_wib512      mcf_s        --rob-size 256 --wib --wib-size 512
+ 13  run  rob256_wib512      bwaves_s     --rob-size 256 --wib --wib-size 512
+ 14  run  rob256_wib512      exchange2_s  --rob-size 256 --wib --wib-size 512
+ 15  skip rob256_wib512      nab_s        --rob-size 256 --wib --wib-size 512
+ 16  skip rob256_wib1024     lbm_s        --rob-size 256 --wib --wib-size 1024
+ 17  skip rob256_wib1024     mcf_s        --rob-size 256 --wib --wib-size 1024
+ 18  skip rob256_wib1024     bwaves_s     --rob-size 256 --wib --wib-size 1024
+ 19  skip rob256_wib1024     exchange2_s  --rob-size 256 --wib --wib-size 1024
+ 20  skip rob256_wib1024     nab_s        --rob-size 256 --wib --wib-size 1024
+ 21  skip rob256_wib2048     lbm_s        --rob-size 256 --wib --wib-size 2048
+ 22  skip rob256_wib2048     mcf_s        --rob-size 256 --wib --wib-size 2048
+ 23  skip rob256_wib2048     bwaves_s     --rob-size 256 --wib --wib-size 2048
+ 24  skip rob256_wib2048     exchange2_s  --rob-size 256 --wib --wib-size 2048
+ 25  skip rob256_wib2048     nab_s        --rob-size 256 --wib --wib-size 2048
+ 26  skip rob256_wib4096     lbm_s        --rob-size 256 --wib --wib-size 4096
+ 27  skip rob256_wib4096     mcf_s        --rob-size 256 --wib --wib-size 4096
+ 28  skip rob256_wib4096     bwaves_s     --rob-size 256 --wib --wib-size 4096
+ 29  skip rob256_wib4096     exchange2_s  --rob-size 256 --wib --wib-size 4096
+ 30  skip rob256_wib4096     nab_s        --rob-size 256 --wib --wib-size 4096
+ 31  skip rob512_nowib       lbm_s        --rob-size 512 --lsq-size 256
+ 32  skip rob512_nowib       mcf_s        --rob-size 512 --lsq-size 256
+ 33  skip rob512_nowib       bwaves_s     --rob-size 512 --lsq-size 256
+ 34  skip rob512_nowib       exchange2_s  --rob-size 512 --lsq-size 256
+ 35  skip rob512_nowib       nab_s        --rob-size 512 --lsq-size 256
+ 36  skip rob512_wib256      lbm_s        --rob-size 512 --wib --wib-size 256
+ 37  skip rob512_wib256      mcf_s        --rob-size 512 --wib --wib-size 256
+ 38  skip rob512_wib256      bwaves_s     --rob-size 512 --wib --wib-size 256
+ 39  skip rob512_wib256      exchange2_s  --rob-size 512 --wib --wib-size 256
+ 40  skip rob512_wib256      nab_s        --rob-size 512 --wib --wib-size 256
+ 41  skip rob512_wib512      lbm_s        --rob-size 512 --wib --wib-size 512
+ 42  skip rob512_wib512      mcf_s        --rob-size 512 --wib --wib-size 512
+ 43  skip rob512_wib512      bwaves_s     --rob-size 512 --wib --wib-size 512
+ 44  skip rob512_wib512      exchange2_s  --rob-size 512 --wib --wib-size 512
+ 45  skip rob512_wib512      nab_s        --rob-size 512 --wib --wib-size 512
+ 46  skip rob512_wib1024     lbm_s        --rob-size 512 --wib --wib-size 1024
+ 47  skip rob512_wib1024     mcf_s        --rob-size 512 --wib --wib-size 1024
+ 48  skip rob512_wib1024     bwaves_s     --rob-size 512 --wib --wib-size 1024
+ 49  skip rob512_wib1024     exchange2_s  --rob-size 512 --wib --wib-size 1024
+ 50  skip rob512_wib1024     nab_s        --rob-size 512 --wib --wib-size 1024
+ 51  skip rob512_wib2048     lbm_s        --rob-size 512 --wib --wib-size 2048
+ 52  skip rob512_wib2048     mcf_s        --rob-size 512 --wib --wib-size 2048
+ 53  skip rob512_wib2048     bwaves_s     --rob-size 512 --wib --wib-size 2048
+ 54  skip rob512_wib2048     exchange2_s  --rob-size 512 --wib --wib-size 2048
+ 55  skip rob512_wib2048     nab_s        --rob-size 512 --wib --wib-size 2048
+ 56  skip rob512_wib4096     lbm_s        --rob-size 512 --wib --wib-size 4096
+ 57  skip rob512_wib4096     mcf_s        --rob-size 512 --wib --wib-size 4096
+ 58  skip rob512_wib4096     bwaves_s     --rob-size 512 --wib --wib-size 4096
+ 59  skip rob512_wib4096     exchange2_s  --rob-size 512 --wib --wib-size 4096
+ 60  skip rob512_wib4096     nab_s        --rob-size 512 --wib --wib-size 4096
+ 61  skip rob1024_nowib      lbm_s        --rob-size 1024 --lsq-size 512
+ 62  skip rob1024_nowib      mcf_s        --rob-size 1024 --lsq-size 512
+ 63  skip rob1024_nowib      bwaves_s     --rob-size 1024 --lsq-size 512
+ 64  skip rob1024_nowib      exchange2_s  --rob-size 1024 --lsq-size 512
+ 65  skip rob1024_nowib      nab_s        --rob-size 1024 --lsq-size 512
+ 66  run  rob1024_wib256     lbm_s        --rob-size 1024 --wib --wib-size 256
+ 67  run  rob1024_wib256     mcf_s        --rob-size 1024 --wib --wib-size 256
+ 68  run  rob1024_wib256     bwaves_s     --rob-size 1024 --wib --wib-size 256
+ 69  run  rob1024_wib256     exchange2_s  --rob-size 1024 --wib --wib-size 256
+ 70  run  rob1024_wib256     nab_s        --rob-size 1024 --wib --wib-size 256
+ 71  run  rob1024_wib512     lbm_s        --rob-size 1024 --wib --wib-size 512
+ 72  run  rob1024_wib512     mcf_s        --rob-size 1024 --wib --wib-size 512
+ 73  run  rob1024_wib512     bwaves_s     --rob-size 1024 --wib --wib-size 512
+ 74  run  rob1024_wib512     exchange2_s  --rob-size 1024 --wib --wib-size 512
+ 75  run  rob1024_wib512     nab_s        --rob-size 1024 --wib --wib-size 512
+ 76  run  rob1024_wib1024    lbm_s        --rob-size 1024 --wib --wib-size 1024
+ 77  run  rob1024_wib1024    mcf_s        --rob-size 1024 --wib --wib-size 1024
+ 78  run  rob1024_wib1024    bwaves_s     --rob-size 1024 --wib --wib-size 1024
+ 79  run  rob1024_wib1024    exchange2_s  --rob-size 1024 --wib --wib-size 1024
+ 80  run  rob1024_wib1024    nab_s        --rob-size 1024 --wib --wib-size 1024
+ 81  run  rob1024_wib2048    lbm_s        --rob-size 1024 --wib --wib-size 2048
+ 82  run  rob1024_wib2048    mcf_s        --rob-size 1024 --wib --wib-size 2048
+ 83  run  rob1024_wib2048    bwaves_s     --rob-size 1024 --wib --wib-size 2048
+ 84  run  rob1024_wib2048    exchange2_s  --rob-size 1024 --wib --wib-size 2048
+ 85  run  rob1024_wib2048    nab_s        --rob-size 1024 --wib --wib-size 2048
+ 86  run  rob1024_wib4096    lbm_s        --rob-size 1024 --wib --wib-size 4096
+ 87  run  rob1024_wib4096    mcf_s        --rob-size 1024 --wib --wib-size 4096
+ 88  run  rob1024_wib4096    bwaves_s     --rob-size 1024 --wib --wib-size 4096
+ 89  run  rob1024_wib4096    exchange2_s  --rob-size 1024 --wib --wib-size 4096
+ 90  run  rob1024_wib4096    nab_s        --rob-size 1024 --wib --wib-size 4096
+ 91  run  rob2048_nowib      lbm_s        --rob-size 2048 --lsq-size 1024
+ 92  run  rob2048_nowib      mcf_s        --rob-size 2048 --lsq-size 1024
+ 93  run  rob2048_nowib      bwaves_s     --rob-size 2048 --lsq-size 1024
+ 94  run  rob2048_nowib      exchange2_s  --rob-size 2048 --lsq-size 1024
+ 95  run  rob2048_nowib      nab_s        --rob-size 2048 --lsq-size 1024
+ 96  run  rob2048_wib256     lbm_s        --rob-size 2048 --wib --wib-size 256
+ 97  run  rob2048_wib256     mcf_s        --rob-size 2048 --wib --wib-size 256
+ 98  run  rob2048_wib256     bwaves_s     --rob-size 2048 --wib --wib-size 256
+ 99  run  rob2048_wib256     exchange2_s  --rob-size 2048 --wib --wib-size 256
+100  run  rob2048_wib256     nab_s        --rob-size 2048 --wib --wib-size 256
+101  run  rob2048_wib512     lbm_s        --rob-size 2048 --wib --wib-size 512
+102  run  rob2048_wib512     mcf_s        --rob-size 2048 --wib --wib-size 512
+103  run  rob2048_wib512     bwaves_s     --rob-size 2048 --wib --wib-size 512
+104  run  rob2048_wib512     exchange2_s  --rob-size 2048 --wib --wib-size 512
+105  run  rob2048_wib512     nab_s        --rob-size 2048 --wib --wib-size 512
+106  run  rob2048_wib1024    lbm_s        --rob-size 2048 --wib --wib-size 1024
+107  run  rob2048_wib1024    mcf_s        --rob-size 2048 --wib --wib-size 1024
+108  run  rob2048_wib1024    bwaves_s     --rob-size 2048 --wib --wib-size 1024
+109  run  rob2048_wib1024    exchange2_s  --rob-size 2048 --wib --wib-size 1024
+110  run  rob2048_wib1024    nab_s        --rob-size 2048 --wib --wib-size 1024
+111  run  rob2048_wib2048    lbm_s        --rob-size 2048 --wib --wib-size 2048
+112  run  rob2048_wib2048    mcf_s        --rob-size 2048 --wib --wib-size 2048
+113  run  rob2048_wib2048    bwaves_s     --rob-size 2048 --wib --wib-size 2048
+114  run  rob2048_wib2048    exchange2_s  --rob-size 2048 --wib --wib-size 2048
+115  run  rob2048_wib2048    nab_s        --rob-size 2048 --wib --wib-size 2048
+116  run  rob2048_wib4096    lbm_s        --rob-size 2048 --wib --wib-size 4096
+117  run  rob2048_wib4096    mcf_s        --rob-size 2048 --wib --wib-size 4096
+118  run  rob2048_wib4096    bwaves_s     --rob-size 2048 --wib --wib-size 4096
+119  run  rob2048_wib4096    exchange2_s  --rob-size 2048 --wib --wib-size 4096
+120  run  rob2048_wib4096    nab_s        --rob-size 2048 --wib --wib-size 4096
+121  run  rob4096_nowib      lbm_s        --rob-size 4096 --lsq-size 2048
+122  run  rob4096_nowib      mcf_s        --rob-size 4096 --lsq-size 2048
+123  run  rob4096_nowib      bwaves_s     --rob-size 4096 --lsq-size 2048
+124  run  rob4096_nowib      exchange2_s  --rob-size 4096 --lsq-size 2048
+125  run  rob4096_nowib      nab_s        --rob-size 4096 --lsq-size 2048
+126  run  rob4096_wib256     lbm_s        --rob-size 4096 --wib --wib-size 256
+127  run  rob4096_wib256     mcf_s        --rob-size 4096 --wib --wib-size 256
+128  run  rob4096_wib256     bwaves_s     --rob-size 4096 --wib --wib-size 256
+129  run  rob4096_wib256     exchange2_s  --rob-size 4096 --wib --wib-size 256
+130  run  rob4096_wib256     nab_s        --rob-size 4096 --wib --wib-size 256
+131  run  rob4096_wib512     lbm_s        --rob-size 4096 --wib --wib-size 512
+132  run  rob4096_wib512     mcf_s        --rob-size 4096 --wib --wib-size 512
+133  run  rob4096_wib512     bwaves_s     --rob-size 4096 --wib --wib-size 512
+134  run  rob4096_wib512     exchange2_s  --rob-size 4096 --wib --wib-size 512
+135  run  rob4096_wib512     nab_s        --rob-size 4096 --wib --wib-size 512
+136  run  rob4096_wib1024    lbm_s        --rob-size 4096 --wib --wib-size 1024
+137  run  rob4096_wib1024    mcf_s        --rob-size 4096 --wib --wib-size 1024
+138  run  rob4096_wib1024    bwaves_s     --rob-size 4096 --wib --wib-size 1024
+139  run  rob4096_wib1024    exchange2_s  --rob-size 4096 --wib --wib-size 1024
+140  run  rob4096_wib1024    nab_s        --rob-size 4096 --wib --wib-size 1024
+141  run  rob4096_wib2048    lbm_s        --rob-size 4096 --wib --wib-size 2048
+142  run  rob4096_wib2048    mcf_s        --rob-size 4096 --wib --wib-size 2048
+143  run  rob4096_wib2048    bwaves_s     --rob-size 4096 --wib --wib-size 2048
+144  run  rob4096_wib2048    exchange2_s  --rob-size 4096 --wib --wib-size 2048
+145  run  rob4096_wib2048    nab_s        --rob-size 4096 --wib --wib-size 2048
+146  run  rob4096_wib4096    lbm_s        --rob-size 4096 --wib --wib-size 4096
+147  run  rob4096_wib4096    mcf_s        --rob-size 4096 --wib --wib-size 4096
+148  run  rob4096_wib4096    bwaves_s     --rob-size 4096 --wib --wib-size 4096
+149  run  rob4096_wib4096    exchange2_s  --rob-size 4096 --wib --wib-size 4096
+150  run  rob4096_wib4096    nab_s        --rob-size 4096 --wib --wib-size 4096

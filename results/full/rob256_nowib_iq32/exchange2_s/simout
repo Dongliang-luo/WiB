@@ -1,0 +1,41 @@
+Global frequency set at 1000000000000 ticks per second
+Redirecting stdout to results/full/rob256_nowib_iq32/exchange2_s/simout
+Redirecting stderr to results/full/rob256_nowib_iq32/exchange2_s/simerr
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 22.0.0.2
+gem5 compiled Nov 13 2026 15:14:46
+gem5 started Nov 13 2026 23:30:51
+gem5 executing on 4f0e034b6b64, pid 390
+command line: ./build/ECE565-X86/gem5.opt -re --outdir=results/full/rob256_nowib_iq32/exchange2_s configs/spec/spec_se_project_config.py --cpu-type=O3CPU -b exchange2_s --caches --l2cache --enable-fast-forward --rob-size 256 --lsq-size 128 --iq-size 32 --forward-com-size 5
+
+info: Standard input is not a terminal, disabling listeners.
+Fast-forward mode enabled: 1,000,000,000 instructions fast-forward, 100,000,000 instructions simulation
+Fast-forward: 1,000,000,000 instructions, then detailed simulation for 100,000,000 more instructions
+Detailed simulation instruction limit: 100,000,000
+Exe: /home/yara/mithuna2/green456/benchmark_sources/SPEC-OSG-2021/SPEC_2017/benchspec/CPU/648.exchange2_s/run/run_base_refspeed_spectre_safebet-m64.0000/exchange2_s_base.spectre_safebet-m64->/work/benches/SPEC_2017/648.exchange2_s/run/run_base_refspeed_spectre_safebet-m64.0000/exchange2_s_base.spectre_safebet-m64
+CWD: /home/yara/mithuna2/green456/benchmark_sources/SPEC-OSG-2021/SPEC_2017/benchspec/CPU/648.exchange2_s/run/run_base_refspeed_spectre_safebet-m64.0000/->/work/benches/SPEC_2017/648.exchange2_s/run/run_base_refspeed_spectre_safebet-m64.0000
+Input: cin->cin
+Output: exchange2.txt->exchange2.txt
+Cmd: ['/home/yara/mithuna2/green456/benchmark_sources/SPEC-OSG-2021/SPEC_2017/benchspec/CPU/648.exchange2_s/run/run_base_refspeed_spectre_safebet-m64.0000/exchange2_s_base.spectre_safebet-m64', '6']->['/work/benches/SPEC_2017/648.exchange2_s/run/run_base_refspeed_spectre_safebet-m64.0000/exchange2_s_base.spectre_safebet-m64', '6']
+Skipping copy. Local dir: /work/benches/SPEC_2017/648.exchange2_s already exists for remote: /home/yara/mithuna2/green456/benchmark_sources/SPEC-OSG-2021/SPEC_2017/benchspec/CPU/648.exchange2_s
+Skipping copy. Local dir: /work/benches/SPEC_2017/648.exchange2_s already exists for remote: /home/yara/mithuna2/green456/benchmark_sources/SPEC-OSG-2021/SPEC_2017/benchspec/CPU/648.exchange2_s
+Skipping copy. Local dir: /work/benches/SPEC_2017/648.exchange2_s already exists for remote: /home/yara/mithuna2/green456/benchmark_sources/SPEC-OSG-2021/SPEC_2017/benchspec/CPU/648.exchange2_s
+Applied custom cache defaults: L1D=16kB/4-way, L1I=16kB/4-way, L2=128kB/4-way
+Overriding L1 cache latencies to 3 cycles for CPU 0...
+L1D cache latencies set: tag=3, data=3, response=3 cycles
+L1I cache latencies set: tag=3, data=3, response=3 cycles
+Overriding memory controller latencies to 400 CPU cycles (200ns @ 2GHz)...
+Memory controller latencies set: frontend=100ns, backend=100ns (total=200ns = 400 CPU cycles @ 2GHz)
+
+Executing with fast-forward: 1,000,000,000 instructions
+Detailed simulation: 100,000,000 instructions
+Applying Table 1 specifications to switch CPU 0...
+  Configured switch CPU 0: issue=12, ROB=256, IQ=32
+  WIB: False, WIB size: 256, LQ/SQ=128, intRegs=384, fpRegs=384
+Switch at instruction count:1000000000
+Switched CPUS @ tick 1112326259000
+switching cpus
+**** REAL SIMULATION ****
+Exiting @ tick 1148809284500 because a thread reached the max instruction count

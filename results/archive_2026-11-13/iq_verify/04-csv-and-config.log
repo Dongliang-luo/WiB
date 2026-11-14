@@ -1,0 +1,18 @@
+########## 7. summary.csv (new iq column) ##########
+arm                      rob   wib   iq   ipc       load_misses insts_moved
+rob1024_nowib_iq32       1024  off   32   0.303897                       
+rob1024_nowib_iq64       1024  off   64   0.328932                       
+rob1024_nowib_iq128      1024  off   128  0.335999                       
+rob1024_wib256_iq32      1024  256   32   0.334126  18243      219973    
+rob1024_wib256_iq64      1024  256   64   0.335381  19365      223188    
+rob1024_wib256_iq128     1024  256   128  0.336845  18962      231331    
+rob1024_wib1024_iq32     1024  1024  32   0.334065  18744      286660    
+rob1024_wib1024_iq64     1024  1024  64   0.334896  19298      279144    
+rob1024_wib1024_iq128    1024  1024  128  0.336707  18995      281175    
+
+########## 8. did --forward-com-size reach gem5 per arm? ##########
+ARM                      IQ   cfgIQ  cfgFCS expect
+rob1024_nowib_iq32       32   32     5      5      OK
+rob1024_nowib_iq64       64   64     8      8      OK
+rob1024_nowib_iq128      128  128    16     16     OK
+rob1024_wib1024_iq128    128  128    16     16     OK

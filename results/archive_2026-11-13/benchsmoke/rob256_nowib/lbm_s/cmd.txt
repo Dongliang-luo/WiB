@@ -1,0 +1,1 @@
+./build/ECE565-X86/gem5.opt -re --outdir=results/benchsmoke/rob256_nowib/lbm_s configs/spec/spec_se_project_config.py --cpu-type=O3CPU -b lbm_s --caches --l2cache --rob-size 256 --lsq-size 128 --sim-instructions 2000000

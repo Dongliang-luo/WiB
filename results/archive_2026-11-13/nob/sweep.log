@@ -1,0 +1,19 @@
+==============================================================
+label      nob
+started    2026-11-13 19:54:32
+host       4f0e034b6b64 / 20 cores
+memory     unlimited
+git        b41e446 docker (dirty)
+extra      none
+fastfwd    --enable-fast-forward (1B + 100M, overrides any -ff/-sim in extra)
+arms       30
+tests      150  (running 1..150)
+selected   1  only=1
+jobs       1
+plan       results/nob/plan.txt
+==============================================================
+
+!! no benchmark binary under /tmp/nobenches for: lbm_s mcf_s bwaves_s exchange2_s nab_s
+Run ./bench_copy.sh on eceprog, commit what it writes, and pull it here.
+BENCH_CHECK=0 starts anyway, but a missing benchmark will stall the run
+on a password prompt.

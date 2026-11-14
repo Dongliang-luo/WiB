@@ -1,0 +1,43 @@
+scons: Reading SConscript files ...
+Mkdir("/work/build/ECE565-X86/gem5.build")
+Checking for linker -Wl,--as-needed support... (cached) yes
+Checking for linker -fuse-ld=mold support... (cached) yes
+Checking for compiler -Wno-free-nonheap-object support... (cached) yes
+Checking for compiler -gz support... (cached) yes
+Checking for linker -gz support... (cached) yes
+Info: Using Python config: python3-config
+Checking for C header file Python.h... (cached) yes
+Checking Python version... (cached) 3.10.12
+Checking for accept(0,0,0) in C++ library None... (cached) yes
+Checking for zlibVersion() in C++ library z... (cached) yes
+Checking for C library tcmalloc... (cached) yes
+Building in /work/build/ECE565-X86
+Using saved variables file(s) /work/build/ECE565-X86/gem5.build/variables
+Checking for C header file fenv.h... (cached) yes
+Checking for C header file png.h... (cached) yes
+Checking for clock_nanosleep(0,0,NULL,NULL) in C library None... (cached) yes
+Checking for C header file valgrind/valgrind.h... (cached) no
+Warning: Couldn't find HDF5 C++ libraries. Disabling HDF5 support.
+Checking for C header file linux/kvm.h... (cached) yes
+Checking for timer_create(CLOCK_MONOTONIC, NULL, NULL) in C library None... (cached) yes
+Checking size of struct kvm_xsave ... (cached) yes
+Checking for member exclude_host in struct perf_event_attr...(cached) yes
+Checking for C header file linux/if_tun.h... (cached) yes
+Checking for shm_open("/test", 0, 0) in C library None... (cached) yes
+Warning: Did not find protocol buffer library and/or headers.
+         Please install libprotobuf-dev for tracing support.
+Checking for C library None... (cached) yes
+Checking whether __i386__ is declared... (cached) no
+Checking whether __x86_64__ is declared... (cached) yes
+Checking for compiler -Wno-self-assign-overloaded support... (cached) yes
+Checking for compiler -Wno-free-nonheap-object support... (cached) yes
+scons: done reading SConscript files.
+scons: Building targets ...
+ [VER TAGS]  -> ECE565-X86/sim/tags.cc
+Building compilation database compile_commands.json
+scons: `build/ECE565-X86/gem5.opt' is up to date.
+scons: done building targets.
+*** Summary of Warnings ***
+Warning: Couldn't find HDF5 C++ libraries. Disabling HDF5 support.
+Warning: Did not find protocol buffer library and/or headers.
+         Please install libprotobuf-dev for tracing support.

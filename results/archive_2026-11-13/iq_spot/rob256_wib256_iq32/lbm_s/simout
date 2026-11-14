@@ -1,0 +1,30 @@
+Global frequency set at 1000000000000 ticks per second
+Redirecting stdout to results/iq_spot/rob256_wib256_iq32/lbm_s/simout
+Redirecting stderr to results/iq_spot/rob256_wib256_iq32/lbm_s/simerr
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 22.0.0.2
+gem5 compiled Nov 13 2026 15:14:46
+gem5 started Nov 13 2026 22:50:46
+gem5 executing on 4f0e034b6b64, pid 8689
+command line: ./build/ECE565-X86/gem5.opt -re --outdir=results/iq_spot/rob256_wib256_iq32/lbm_s configs/spec/spec_se_project_config.py --cpu-type=O3CPU -b lbm_s --caches --l2cache --rob-size 256 --wib --wib-size 256 --iq-size 32 --forward-com-size 5 --sim-instructions 1000000
+
+info: Standard input is not a terminal, disabling listeners.
+Pure O3CPU simulation: 1,000,000 instructions (no fast-forward)
+Exe: /home/yara/mithuna2/green456/benchmark_sources/SPEC-OSG-2021/SPEC_2017/benchspec/CPU/619.lbm_s/run/run_base_refspeed_spectre_safebet-m64.0000/lbm_s_base.spectre_safebet-m64->/work/benches/SPEC_2017/619.lbm_s/run/run_base_refspeed_spectre_safebet-m64.0000/lbm_s_base.spectre_safebet-m64
+CWD: /home/yara/mithuna2/green456/benchmark_sources/SPEC-OSG-2021/SPEC_2017/benchspec/CPU/619.lbm_s/run/run_base_refspeed_spectre_safebet-m64.0000/->/work/benches/SPEC_2017/619.lbm_s/run/run_base_refspeed_spectre_safebet-m64.0000
+Input: cin->cin
+Output: lbm_s.out->lbm_s.out
+Cmd: ['/home/yara/mithuna2/green456/benchmark_sources/SPEC-OSG-2021/SPEC_2017/benchspec/CPU/619.lbm_s/run/run_base_refspeed_spectre_safebet-m64.0000/lbm_s_base.spectre_safebet-m64', '2000', 'reference.dat', '0', '0', '200_200_260_ldc.of']->['/work/benches/SPEC_2017/619.lbm_s/run/run_base_refspeed_spectre_safebet-m64.0000/lbm_s_base.spectre_safebet-m64', '2000', 'reference.dat', '0', '0', '200_200_260_ldc.of']
+Skipping copy. Local dir: /work/benches/SPEC_2017/619.lbm_s already exists for remote: /home/yara/mithuna2/green456/benchmark_sources/SPEC-OSG-2021/SPEC_2017/benchspec/CPU/619.lbm_s
+Skipping copy. Local dir: /work/benches/SPEC_2017/619.lbm_s already exists for remote: /home/yara/mithuna2/green456/benchmark_sources/SPEC-OSG-2021/SPEC_2017/benchspec/CPU/619.lbm_s
+Skipping copy. Local dir: /work/benches/SPEC_2017/619.lbm_s already exists for remote: /home/yara/mithuna2/green456/benchmark_sources/SPEC-OSG-2021/SPEC_2017/benchspec/CPU/619.lbm_s
+Applied custom cache defaults: L1D=16kB/4-way, L1I=16kB/4-way, L2=128kB/4-way
+Overriding L1 cache latencies to 3 cycles for CPU 0...
+L1D cache latencies set: tag=3, data=3, response=3 cycles
+L1I cache latencies set: tag=3, data=3, response=3 cycles
+Overriding memory controller latencies to 400 CPU cycles (200ns @ 2GHz)...
+Memory controller latencies set: frontend=100ns, backend=100ns (total=200ns = 400 CPU cycles @ 2GHz)
+**** REAL SIMULATION ****
+Exiting @ tick 38581909000 because a thread reached the max instruction count

@@ -1,0 +1,38 @@
+==============================================================
+label      iq_spot
+started    2026-11-13 22:50:43
+host       4f0e034b6b64 / 20 cores
+memory     unlimited
+git        a44e7c8 docker (dirty)
+extra      --sim-instructions 1000000
+fastfwd    off (extra args control it)
+arms       90
+iq sizes   32 64 128
+fcs        auto
+tests      450  (running 1..450)
+selected   4  only=1,13,16,450
+jobs       4
+plan       results/iq_spot/plan.txt
+==============================================================
+benches    /work/benches  (all 5 present)
+[gem5]  ./build/ECE565-X86/gem5.opt
+[run ] #1/450 rob256_nowib_iq32/lbm_s  core=0  22:50:45
+[run ] #13/450 rob256_nowib_iq128/bwaves_s  core=1  22:50:45
+[run ] #16/450 rob256_wib256_iq32/lbm_s  core=2  22:50:45
+[run ] #450/450 rob4096_wib4096_iq128/nab_s  core=3  22:50:45
+[ok  ] #450 rob4096_wib4096_iq128/nab_s  ipc=0.251190  peakRSS=164MB
+[ok  ] #13 rob256_nowib_iq128/bwaves_s  ipc=0.016595  peakRSS=140MB
+[ok  ] #1 rob256_nowib_iq32/lbm_s  ipc=0.012927  peakRSS=117MB
+[ok  ] #16 rob256_wib256_iq32/lbm_s  ipc=0.012959  peakRSS=118MB
+
+==============================================================
+finished   2026-11-13 22:51:19
+launched   4   skipped 0   complete 4/450
+summary    results/iq_spot/summary.csv
+log        results/iq_spot/sweep.log
+==============================================================
+test,arm,rob,wib,iq,bench,exit,ipc,cpi,cycles,committed_insts,sim_seconds,host_inst_rate,peak_rss_mb,load_misses,insts_moved,insts_reinserted
+1,rob256_nowib_iq32,256,off,32,lbm_s,0,0.012927,77.357585,77357585,1000000,0.038679,37232,117,,,
+13,rob256_nowib_iq128,256,off,128,bwaves_s,0,0.016595,60.259480,60259480,1000000,0.030130,44955,140,,,
+16,rob256_wib256_iq32,256,256,32,lbm_s,0,0.012959,77.163819,77163819,1000000,0.038582,36372,118,16085,108225,81377
+450,rob4096_wib4096_iq128,4096,4096,128,nab_s,0,0.251190,3.981052,3981060,1000002,0.001991,179271,164,18907,458574,191582
