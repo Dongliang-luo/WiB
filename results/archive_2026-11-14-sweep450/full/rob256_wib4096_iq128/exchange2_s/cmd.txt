@@ -1,0 +1,1 @@
+taskset -c 4 ./build/ECE565-X86/gem5.opt -re --outdir=results/full/rob256_wib4096_iq128/exchange2_s configs/spec/spec_se_project_config.py --cpu-type=O3CPU -b exchange2_s --caches --l2cache --enable-fast-forward --rob-size 256 --wib --wib-size 4096 --iq-size 128 --forward-com-size 16

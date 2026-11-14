@@ -52,6 +52,14 @@
 #   BENCH_DIR   where the benchmarks live, default ./benches
 #   BENCH_CHECK 1 = refuse to start when a benchmark is missing, default 1
 #   WIB_GE_ROB  1 = skip arms where WIB < ROB, default 0
+#   DIAGONAL    1 = keep only the arms where WIB == ROB, default 0.
+#               The WIB paper sizes the WIB by the active list, which is
+#               the ROB ("a 2K-entry active list and 1K-entry load and
+#               store queues", with LSQ at half, which is what
+#               --wib-size already derives). Crossing every ROB with
+#               every WIB answers a question the paper never asks and
+#               costs ROBxWIB arms; the diagonal is the paper's own
+#               configuration, one arm per window size.
 #   CONTROLS    1 = run the WIB-off arms, default 1
 #   SKIP_DONE   1 = skip tests that already finished, default 1
 #   KEEP_GOING  1 = do not stop on failure, default 0
@@ -117,6 +125,9 @@ SKIP=${SKIP:-}
 BENCH_DIR=${BENCH_DIR:-benches}
 BENCH_CHECK=${BENCH_CHECK:-1}
 WIB_GE_ROB=${WIB_GE_ROB:-0}
+#////
+DIAGONAL=${DIAGONAL:-0}
+#////
 CONTROLS=${CONTROLS:-1}
 SKIP_DONE=${SKIP_DONE:-1}
 KEEP_GOING=${KEEP_GOING:-0}
@@ -307,6 +318,9 @@ PLAN=()
 for r in $ROB_SIZES; do
   [ "$CONTROLS" = "1" ] && arm_add "$r" "rob${r}_nowib" "--rob-size $r --lsq-size $((r / 2))" off
   for w in $WIB_SIZES; do
+    #////
+    [ "$DIAGONAL" = "1" ] && [ "$w" != "$r" ] && continue
+    #////
     [ "$WIB_GE_ROB" = "1" ] && [ "$w" -lt "$r" ] && continue
     arm_add "$r" "rob${r}_wib${w}" "--rob-size $r --wib --wib-size $w" "$w"
   done
@@ -348,6 +362,9 @@ done
 say "arms       ${#PLAN[@]}"
 #////
 say "iq sizes   $IQ_SIZES"
+#////
+[ "$DIAGONAL" = "1" ] && say "diagonal   on (WIB == ROB only)"
+#////
 say "fcs        $( [ "$FCS" = "0" ] && printf auto || printf %s "$FCS" )"
 #////
 say "tests      $TOTAL  (running $START_AT..$END_AT)"

@@ -1,0 +1,30 @@
+==============================================================
+label      targeted
+started    2026-11-14 03:07:18
+host       4f0e034b6b64 / 20 cores
+memory     20GB total, budget 17GB (reserve 3GB), cgroup unlimited
+bench mb   bwaves_s=7000 lbm_s=4000 mcf_s=400 nab_s=400 exchange2_s=400
+git        e67cbe7 docker (dirty)
+extra      none
+fastfwd    --enable-fast-forward (1B + 100M, overrides any -ff/-sim in extra)
+arms       11
+iq sizes   32
+diagonal   on (WIB == ROB only)
+fcs        auto
+tests      44  (running 1..44)
+selected   44
+jobs       20
+plan       results/targeted/plan.txt
+==============================================================
+benches    /work/benches  (all 4 present)
+[gem5]  ./build/ECE565-X86/gem5.opt
+queued     44 test(s), 0 skipped, order first-that-fits
+[run ] #1/44 rob128_nowib/lbm_s  core=0  03:07:19
+[run ] #2/44 rob128_nowib/mcf_s  core=1  03:07:19
+[run ] #3/44 rob128_nowib/bwaves_s  core=2  03:07:19
+[run ] #4/44 rob128_nowib/exchange2_s  core=3  03:07:19
+[run ] #5/44 rob256_nowib/lbm_s  core=4  03:07:19
+[run ] #6/44 rob256_nowib/mcf_s  core=5  03:07:19
+[run ] #8/44 rob256_nowib/exchange2_s  core=6  03:07:19
+[run ] #10/44 rob256_wib256/mcf_s  core=7  03:07:19
+[run ] #12/44 rob256_wib256/exchange2_s  core=8  03:07:19
