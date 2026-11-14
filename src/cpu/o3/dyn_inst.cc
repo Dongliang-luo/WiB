@@ -73,10 +73,6 @@ DynInst::DynInst(const Arrays &arrays, const StaticInstPtr &static_inst,
 #ifndef NDEBUG
     ++cpu->instcount;
 
-////
-    // raised from 1500 for the WiB - a 4k ROB plus the front-end buffers
-    // puts way more than 1500 DynInsts in flight. kept as a check so a
-    // refcount leak still trips it
     if (cpu->instcount > 65536) {
 #ifdef DEBUG
         cpu->dumpInsts();
@@ -84,7 +80,6 @@ DynInst::DynInst(const Arrays &arrays, const StaticInstPtr &static_inst,
 #endif
         assert(cpu->instcount <= 65536);
     }
-////
 
     DPRINTF(DynInst,
         "DynInst: [sn:%lli] Instruction created. Instcount for %s = %i\n",
