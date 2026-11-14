@@ -1,0 +1,920 @@
+diff --git a/configs/spec/spec_se_project_config.py b/configs/spec/spec_se_project_config.py
+index 95658de..48752a3 100644
+--- a/configs/spec/spec_se_project_config.py
++++ b/configs/spec/spec_se_project_config.py
+@@ -165,13 +165,15 @@ parser.add_argument("--lsq-size", type=int, default=64,
+ parser.add_argument("--fetch-queue-size", type=int, default=8,
+                     help="Instruction Fetch Queue size (default: 8)")
+ 
+-# Register File Parameters
+-parser.add_argument("--int-regs", type=int, default=128,
++# WIB: Register File Parameters
++parser.add_argument("--int-regs", type=int, default=None,
+                     help="Number of integer physical registers "
+-                         "(default: 128)")
+-parser.add_argument("--fp-regs", type=int, default=128,
++                         "(default: 128, or ROB size + 128 when the ROB "
++                         "is larger than 128)")
++parser.add_argument("--fp-regs", type=int, default=None,
+                     help="Number of floating point physical registers "
+-                         "(default: 128)")
++                         "(default: 128, or ROB size + 128 when the ROB "
++                         "is larger than 128)")
+ 
+ # Functional Unit Parameters
+ parser.add_argument("--int-alus", type=int, default=8,
+@@ -210,6 +212,13 @@ parser.add_argument("--disable-prefetch", action='store_true', default=True,
+ parser.add_argument("--store-wait-table-size", type=int, default=2048,
+                     help="Store-Wait Table size (default: 2048)")
+ 
++# WIB: addd CLI flags
++parser.add_argument("--wib", action='store_true',
++                    help="Enable the Waiting Instruction Buffer")
++parser.add_argument("--wib-size", type=int, default=0,
++                    help="WIB capacity in instructions (default: 0 = ROB "
++                         "size)")
++
+ # Branch Predictor Parameters
+ parser.add_argument("--enable-bimodal-bp", action='store_true',
+                     help="Enable bimodal branch predictor")
+@@ -232,6 +241,21 @@ parser.add_argument("--measure-ff-time", action='store_true',
+ 
+ args = parser.parse_args()
+ 
++# WIB: save sizes in a var instead of rederive
++
++# if wib == rob size then loadq half of rob 
++args.wib_size = args.wib_size or args.rob_size
++
++if args.wib:
++    args.lsq_size = max(1, args.wib_size // 2)
++
++# inc number of physical registers using param
++_reg_default = 128 if args.rob_size <= 128 else args.rob_size + 128
++if args.int_regs is None:
++    args.int_regs = _reg_default
++if args.fp_regs is None:
++    args.fp_regs = _reg_default
++
+ # Handle fast-forward configuration
+ if args.enable_fast_forward:
+     args.ff_instructions  = 1000000000  # 1B instructions
+@@ -396,6 +420,11 @@ def configure_table1_cpu(cpu, cpu_index):
+     if hasattr(cpu, 'LFSTSize'):
+         cpu.LFSTSize = args.store_wait_table_size
+ 
++    # WIB: fast forward enable and size
++    if hasattr(cpu, 'wibEnable'):
++        cpu.wibEnable = args.wib
++        cpu.wibSize = args.wib_size
++
+     # Functional Unit Configuration
+     if hasattr(cpu, 'fuPool'):
+         cpu.fuPool = Table1FUPool(args.int_alus, args.int_mult_div,
+@@ -405,6 +434,13 @@ def configure_table1_cpu(cpu, cpu_index):
+           f"issue={cpu.issueWidth}, ROB={cpu.numROBEntries}, "
+           f"IQ={cpu.numIQEntries}")
+ 
++    ##
++    
++    # make loadQ half of WIB
++    print(f"  WIB: {args.wib}, WIB size: {args.wib_size}, "
++          f"LQ/SQ={args.lsq_size}, "
++          f"intRegs={args.int_regs}, fpRegs={args.fp_regs}")
++    
+ # Set the callback for switch CPU configuration when fast-forward is enabled
+ if args.ff_instructions > 0:
+     args.custom_cpu_config_callback = configure_table1_cpu
+@@ -511,6 +547,11 @@ for i in range(np):
+         system.cpu[i].numPhysFloatRegs = args.fp_regs
+         system.cpu[i].SSITSize = args.store_wait_table_size
+         system.cpu[i].LFSTSize = args.store_wait_table_size
++
++        # WIB: enable and size
++        system.cpu[i].wibEnable = args.wib
++        system.cpu[i].wibSize = args.wib_size
++        
+         system.cpu[i].fuPool = Table1FUPool(args.int_alus,
+                                             args.int_mult_div,
+                                             args.fp_alus,
+diff --git a/src/cpu/o3/BaseO3CPU.py b/src/cpu/o3/BaseO3CPU.py
+index c58f9fe..d27b3fe 100644
+--- a/src/cpu/o3/BaseO3CPU.py
++++ b/src/cpu/o3/BaseO3CPU.py
+@@ -153,6 +153,10 @@ class BaseO3CPU(BaseCPU):
+     numIQEntries = Param.Unsigned(64, "Number of instruction queue entries")
+     numROBEntries = Param.Unsigned(192, "Number of reorder buffer entries")
+ 
++    # adding WIB params
++    wibEnable = Param.Bool(False, "Enable the WIB")
++    wibSize = Param.Unsigned(0, "WIB capacity (0 = ROB size)")
++
+     smtNumFetchingThreads = Param.Unsigned(1, "SMT Number of Fetching Threads")
+     smtFetchPolicy = Param.SMTFetchPolicy('RoundRobin', "SMT Fetch policy")
+     smtLSQPolicy    = Param.SMTQueuePolicy('Partitioned',
+diff --git a/src/cpu/o3/SConscript b/src/cpu/o3/SConscript
+index e255d89..ed091e6 100755
+--- a/src/cpu/o3/SConscript
++++ b/src/cpu/o3/SConscript
+@@ -57,6 +57,9 @@ if env['CONF']['TARGET_ISA'] != 'null':
+     Source('thread_context.cc')
+     Source('thread_state.cc')
+ 
++    # Linking WIB
++    Source('wib.cc')
++
+     DebugFlag('CommitRate')
+     DebugFlag('IEW')
+     DebugFlag('IQ')
+@@ -70,6 +73,9 @@ if env['CONF']['TARGET_ISA'] != 'null':
+     DebugFlag('StoreSet')
+     DebugFlag('Writeback')
+ 
++    # WIB debug
++    DebugFlag('WIB')
++
+     CompoundFlag('O3CPUAll', [ 'Fetch', 'Decode', 'Rename', 'IEW', 'Commit',
+         'IQ', 'ROB', 'FreeList', 'LSQ', 'LSQUnit', 'StoreSet', 'MemDepUnit',
+         'DynInst', 'O3CPU', 'Activity', 'Scoreboard', 'Writeback' ])
+diff --git a/src/cpu/o3/dep_graph.hh b/src/cpu/o3/dep_graph.hh
+index f5e74b7..d9d0ef6 100644
+--- a/src/cpu/o3/dep_graph.hh
++++ b/src/cpu/o3/dep_graph.hh
+@@ -115,6 +115,19 @@ class DependencyGraph
+     /** Checks if there are any dependents on a specific register. */
+     bool empty(RegIndex idx) const { return !dependGraph[idx].next; }
+ 
++    // returns instructions waiting on register idx without popping them (WiB)
++    std::vector<DynInstPtr>
++    dependentsOf(RegIndex idx) const
++    {
++        std::vector<DynInstPtr> waiting;
++        DepEntry *entry = dependGraph[idx].next;
++        while (entry != nullptr) {
++            waiting.push_back(entry->inst);
++            entry = entry->next;
++        }
++        return waiting;
++    }
++
+     /** Debugging function to dump out the dependency graph.
+      */
+     void dump();
+diff --git a/src/cpu/o3/dyn_inst.cc b/src/cpu/o3/dyn_inst.cc
+index 0b9a900..0f1b3d8 100644
+--- a/src/cpu/o3/dyn_inst.cc
++++ b/src/cpu/o3/dyn_inst.cc
+@@ -73,13 +73,18 @@ DynInst::DynInst(const Arrays &arrays, const StaticInstPtr &static_inst,
+ #ifndef NDEBUG
+     ++cpu->instcount;
+ 
+-    if (cpu->instcount > 1500) {
++////
++    // raised from 1500 for the WiB - a 4k ROB plus the front-end buffers
++    // puts way more than 1500 DynInsts in flight. kept as a check so a
++    // refcount leak still trips it
++    if (cpu->instcount > 65536) {
+ #ifdef DEBUG
+         cpu->dumpInsts();
+         dumpSNList();
+ #endif
+-        assert(cpu->instcount <= 1500);
++        assert(cpu->instcount <= 65536);
+     }
++////
+ 
+     DPRINTF(DynInst,
+         "DynInst: [sn:%lli] Instruction created. Instcount for %s = %i\n",
+diff --git a/src/cpu/o3/dyn_inst.hh b/src/cpu/o3/dyn_inst.hh
+index c49581b..1d44690 100644
+--- a/src/cpu/o3/dyn_inst.hh
++++ b/src/cpu/o3/dyn_inst.hh
+@@ -329,6 +329,11 @@ class DynInst : public ExecContext, public RefCounted
+     /** How many source registers are ready. */
+     uint8_t readyRegs = 0;
+ 
++    // flags for WiB
++    bool wibMissed = false; // load missed L1
++    bool inWIB = false; // waiting in WiB
++    bool onPretendList = false; // on the IQ pretend ready list
++
+   public:
+     /////////////////////// Load Store Data //////////////////////
+     /** The effective virtual address (lds & stores only). */
+diff --git a/src/cpu/o3/iew.cc b/src/cpu/o3/iew.cc
+index 5c507f0..4d937ef 100644
+--- a/src/cpu/o3/iew.cc
++++ b/src/cpu/o3/iew.cc
+@@ -892,7 +892,8 @@ IEW::dispatchInsts(ThreadID tid)
+     // Loop through the instructions, putting them in the instruction
+     // queue.
+     for ( ; dis_num_inst < insts_to_add &&
+-              dis_num_inst < dispatchWidth;
++              // change WIB width when reinserted
++              dis_num_inst < (int)(dispatchWidth - wibReinserted);
+           ++dis_num_inst)
+     {
+         inst = insts_to_dispatch.front();
+@@ -1454,6 +1455,12 @@ IEW::tick()
+         DPRINTF(IEW,"Issue: Processing [tid:%i]\n",tid);
+ 
+         checkSignalsAndUpdate(tid);
++
++        // WIB: reinsert take pri before dipatching new
++        wibReinserted = instQueue.reinsertFromWIB(dispatchWidth);
++        if (wibReinserted)
++            updatedQueues = true;
++
+         dispatch(tid);
+     }
+ 
+@@ -1467,6 +1474,10 @@ IEW::tick()
+         // be executed next cycle.)
+         instQueue.scheduleReadyInsts();
+ 
++        // WIB: moving out of issue Q, let rename 
++        if (instQueue.wibMoves)
++            updatedQueues = true;
++
+         // Also should advance its own time buffers if the stage ran.
+         // Not the best place for it, but this works (hopefully).
+         issueToExecQueue.advance();
+diff --git a/src/cpu/o3/iew.hh b/src/cpu/o3/iew.hh
+index 80fed29..87f78a0 100644
+--- a/src/cpu/o3/iew.hh
++++ b/src/cpu/o3/iew.hh
+@@ -388,6 +388,9 @@ class IEW
+ 
+     /** Width of dispatch, in instructions. */
+     unsigned dispatchWidth;
++ 
++    // WIB: reinserted tracker
++    unsigned wibReinserted = 0;
+ 
+     /** Width of issue, in instructions. */
+     unsigned issueWidth;
+diff --git a/src/cpu/o3/inst_queue.cc b/src/cpu/o3/inst_queue.cc
+index 9666926..285ca55 100644
+--- a/src/cpu/o3/inst_queue.cc
++++ b/src/cpu/o3/inst_queue.cc
+@@ -41,6 +41,7 @@
+ 
+ #include "cpu/o3/inst_queue.hh"
+ 
++#include <algorithm>
+ #include <limits>
+ #include <vector>
+ 
+@@ -49,6 +50,7 @@
+ #include "cpu/o3/fu_pool.hh"
+ #include "cpu/o3/limits.hh"
+ #include "debug/IQ.hh"
++#include "debug/WIB.hh"
+ #include "enums/OpClass.hh"
+ #include "params/BaseO3CPU.hh"
+ #include "sim/core.hh"
+@@ -95,7 +97,10 @@ InstructionQueue::InstructionQueue(CPU *cpu_ptr, IEW *iew_ptr,
+       totalWidth(params.issueWidth),
+       commitToIEWDelay(params.commitToIEWDelay),
+       iqStats(cpu, totalWidth),
+-      iqIOStats(cpu)
++
++      // WIB: stats
++      iqIOStats(cpu),
++      wibStats(cpu)
+ {
+     assert(fuPool);
+ 
+@@ -117,6 +122,14 @@ InstructionQueue::InstructionQueue(CPU *cpu_ptr, IEW *iew_ptr,
+     // Resize the register scoreboard.
+     regScoreboard.resize(numPhysRegs);
+ 
++    // makes WIB and sets one wait bit entry per register
++    if (params.wibEnable) {
++        unsigned wib_size = params.wibSize ? params.wibSize
++                                           : params.numROBEntries;
++        wib = std::make_unique<WIB>(wib_size);
++        waitBits.assign(numPhysRegs, 0);
++    }
++
+     //Initialize Mem Dependence Units
+     for (ThreadID tid = 0; tid < MaxThreads; tid++) {
+         memDepUnit[tid].init(params, tid, cpu_ptr);
+@@ -389,6 +402,21 @@ InstructionQueue::IQIOStats::IQIOStats(statistics::Group *parent)
+         .flags(total);
+ }
+ 
++InstructionQueue::WIBStats::WIBStats(statistics::Group *parent)
++    : statistics::Group(parent, "wib"),
++    ADD_STAT(loadMisses, statistics::units::Count::get(),
++             "Load misses detected by the WIB"),
++    ADD_STAT(instsMoved, statistics::units::Count::get(),
++             "Instructions moved from the IQ to the WIB"),
++    ADD_STAT(instsReinserted, statistics::units::Count::get(),
++             "Instructions moved from the WIB back to the IQ")
++{
++    // for printing baseline stats
++    loadMisses.prereq(loadMisses);
++    instsMoved.prereq(instsMoved);
++    instsReinserted.prereq(instsReinserted);
++}
++
+ void
+ InstructionQueue::resetState()
+ {
+@@ -517,7 +545,8 @@ InstructionQueue::numFreeEntries()
+ unsigned
+ InstructionQueue::numFreeEntries(ThreadID tid)
+ {
+-    return maxEntries[tid] - count[tid];
++    // when count more than maxEntires
++    return count[tid] >= maxEntries[tid] ? 0 : maxEntries[tid] - count[tid];
+ }
+ 
+ // Might want to do something more complex if it knows how many instructions
+@@ -592,6 +621,7 @@ InstructionQueue::insert(const DynInstPtr &new_inst)
+ 
+     if (new_inst->isMemRef()) {
+         memDepUnit[new_inst->threadNumber].insert(new_inst);
++        if (wib) addIfPretendReady(new_inst);
+     } else {
+         addIfReady(new_inst);
+     }
+@@ -887,7 +917,9 @@ InstructionQueue::scheduleReadyInsts()
+             if (!issuing_inst->isMemRef()) {
+                 // Memory instructions can not be freed from the IQ until they
+                 // complete.
+-                ++freeEntries;
++
++                releaseIQEntry();   // moving to wib 
++
+                 count[tid]--;
+                 issuing_inst->clearInIQ();
+             } else {
+@@ -902,6 +934,28 @@ InstructionQueue::scheduleReadyInsts()
+             ++order_it;
+         }
+     }
++    // issue pretend ready instrs in leftover slots after ready instrs (WiB)
++    wibMoves = 0;
++    while (total_issued < totalWidth && !pretendReady.empty()
++           && !wib->full()) {
++        DynInstPtr inst = pretendReady.top();
++        pretendReady.pop();
++        inst->onPretendList = false;
++        if (inst->isInIQ() && !inst->isSquashed()) {
++            InstSeqNum load = pretendLoad(inst);
++            if (load) {
++                moveToWIB(inst, load);
++                total_issued++;
++            }
++        }
++    }
++
++    // deadlock logic, instr waiting to come back
++    if (wib) {
++        bool stalled = total_issued == 0 && freeEntries == 0 &&
++                       wib->hasEligible();
++        wibStall = stalled ? wibStall + 1 : 0;
++    }
+ 
+     iqStats.numIssuedDist.sample(total_issued);
+     iqStats.instsIssued+= total_issued;
+@@ -981,6 +1035,16 @@ InstructionQueue::wakeDependents(const DynInstPtr &completed_inst)
+ 
+     assert(!completed_inst->isSquashed());
+ 
++    // clear wait bits and release dependent instructions
++    // waiting on returned missed load (WiB)
++    if (wib && completed_inst->wibMissed) {
++        completed_inst->wibMissed = false;
++        for (int i = 0; i < completed_inst->numDestRegs(); i++)
++            clearWait(completed_inst->renamedDestIdx(i));
++        wib->loadCompleted(completed_inst->seqNum);
++        cpu->activityThisCycle();
++    }
++
+     // Tell the memory dependence unit to wake any dependents on this
+     // instruction if it is a memory instruction.  Also complete the memory
+     // instruction at this point since we know it executed without issues.
+@@ -991,7 +1055,8 @@ InstructionQueue::wakeDependents(const DynInstPtr &completed_inst)
+         DPRINTF(IQ, "Completing mem instruction PC: %s [sn:%llu]\n",
+             completed_inst->pcState(), completed_inst->seqNum);
+ 
+-        ++freeEntries;
++        releaseIQEntry();   // release entre
++
+         completed_inst->memOpDone(true);
+         count[tid]--;
+     } else if (completed_inst->isReadBarrier() ||
+@@ -1042,7 +1107,10 @@ InstructionQueue::wakeDependents(const DynInstPtr &completed_inst)
+             // so that it knows which of its source registers is
+             // ready.  However that would mean that the dependency
+             // graph entries would need to hold the src_reg_idx.
+-            dep_inst->markSrcRegReady();
++
++            // record which source is ready (WiB)
++            if (wib) wakeSrc(dep_inst, dest_reg->flatIndex());
++            else dep_inst->markSrcRegReady();
+ 
+             addIfReady(dep_inst);
+ 
+@@ -1176,6 +1244,10 @@ InstructionQueue::squash(ThreadID tid)
+ 
+     doSquash(tid);
+ 
++    // WIB: dropping squashed and loads
++    if (wib)
++        wib->squash(squashedSeqNum[tid]);
++
+     // Also tell the memory dependence unit to squash.
+     memDepUnit[tid].squash(squashedSeqNum[tid], tid);
+ }
+@@ -1212,6 +1284,14 @@ InstructionQueue::doSquash(ThreadID tid)
+             continue;
+         }
+ 
++        // WIB squashig logic
++        if (squashed_inst->inWIB) {
++            squashed_inst->inWIB = false;
++            squashed_inst->setSquashedInIQ();
++            squashed_inst->setIssued();
++            squashed_inst->setCanCommit();
++        } else
++
+         if (!squashed_inst->isIssued() ||
+             (squashed_inst->isMemRef() &&
+              !squashed_inst->memOpDone())) {
+@@ -1295,7 +1375,8 @@ InstructionQueue::doSquash(ThreadID tid)
+             //Update Thread IQ Count
+             count[squashed_inst->threadNumber]--;
+ 
+-            ++freeEntries;
++            releaseIQEntry();   
++
+         }
+ 
+         // IQ clears out the heads of the dependency graph only when
+@@ -1316,6 +1397,10 @@ InstructionQueue::doSquash(ThreadID tid)
+             }
+             assert(dependGraph.empty(dest_reg->flatIndex()));
+             dependGraph.clearInst(dest_reg->flatIndex());
++
++            if (wib)
++                clearWait(dest_reg);  
++
+         }
+         instList[tid].erase(squash_it--);
+         ++iqStats.squashedInstsExamined;
+@@ -1447,6 +1532,8 @@ InstructionQueue::addIfReady(const DynInstPtr &inst)
+             listOrder.erase(readyIt[op_class]);
+             addToOrderList(op_class);
+         }
++    } else if (wib) {
++        addIfPretendReady(inst);
+     }
+ }
+ 
+@@ -1582,5 +1669,161 @@ InstructionQueue::dumpInsts()
+     }
+ }
+ 
++// WIB functions
++
++// missed loads' destination registers get wait bits
++void InstructionQueue::loadMissed(const DynInstPtr &load) {
++    if (!wib || load->wibMissed || load->isSquashed()) return;
++
++    // free bit vectors of loads that returned or were squashed
++    for (size_t i = 0; i < bitVector.size(); i++) {
++        if (!bitVector[i]->wibMissed || bitVector[i]->isSquashed()) {
++            bitVector.erase(bitVector.begin() + i);
++            i--;
++        }
++    }
++
++    if (bitVector.size() >= numBitVecs) return;
++
++    bitVector.push_back(load);
++
++    load->wibMissed = true;
++    wib->loadMissed(load->seqNum);
++    ++wibStats.loadMisses;
++
++    for (int i = 0; i < load->numDestRegs(); i++) {
++        setWait(load->renamedDestIdx(i), load->seqNum);
++    }
++}
++
++// Sets wait bit and wakes consumers in the IQ
++void InstructionQueue::setWait(PhysRegIdPtr reg, InstSeqNum load) {
++    if (reg->isFixedMapping()) return;
++
++    waitBits[reg->flatIndex()] = load;
++    for (const DynInstPtr &consumer :
++         dependGraph.dependentsOf(reg->flatIndex())) {
++        addIfPretendReady(consumer);
++    }
++}
++
++void InstructionQueue::clearWait(PhysRegIdPtr reg) {
++    if (!reg->isFixedMapping()) waitBits[reg->flatIndex()] = 0;
++}
++
++// goes through the sources and skips ready ones
++InstSeqNum InstructionQueue::pretendLoad(const DynInstPtr &inst) const {
++    InstSeqNum load = 0;
++    for (int i = 0; i < inst->numSrcRegs(); i++) {
++        if (inst->readySrcIdx(i))
++            continue;
++        InstSeqNum w = waitBits[inst->renamedSrcIdx(i)->flatIndex()];
++        if (w == 0)
++            return 0;
++        if (load == 0)
++            load = w;
++    }
++    return load;
++}
++
++// adds to pretend ready list
++void InstructionQueue::addIfPretendReady(const DynInstPtr &inst) {
++    if (!inst->onPretendList && pretendLoad(inst) != 0) {
++        inst->onPretendList = true;
++        pretendReady.push(inst);
++    }
++}
++
++// moves from pretend ready list to WiB
++void InstructionQueue::moveToWIB(const DynInstPtr &inst, InstSeqNum load) {
++    for (int i = 0; i < inst->numSrcRegs(); i++) {
++        if (!inst->readySrcIdx(i)) {
++            dependGraph.remove(inst->renamedSrcIdx(i)->flatIndex(), inst);
++        }
++    }
++    // free IQ entry
++    inst->clearInIQ();
++    releaseIQEntry();
++    count[inst->threadNumber]--;
++
++    inst->inWIB = true;
++    wib->insert(inst, load);
++    wibMoves++;
++    ++wibStats.instsMoved;
++
++    // consumers follow
++    for (int i = 0; i < inst->numDestRegs(); i++) {
++        setWait(inst->renamedDestIdx(i), load);
++    }
++}
++
++void InstructionQueue::wakeSrc(const DynInstPtr &inst, RegIndex flat)
++{
++    for (int i = 0; i < inst->numSrcRegs(); i++) {
++        if (!inst->readySrcIdx(i) &&
++            inst->renamedSrcIdx(i)->flatIndex() == flat) {
++            inst->markSrcRegReady(i);
++            return;
++        }
++    }
++}
++
++// iew before dispatch_ 
++unsigned
++InstructionQueue::reinsertFromWIB(unsigned max)
++{
++    if (!wib)
++        return 0;
++
++    unsigned room = std::min(max, freeEntries);
++    if (room == 0 && wibStall >= 32) {   //dedlock
++        room = 1;
++        wibStall = 0;
++    }
++
++    std::vector<DynInstPtr> batch;
++    wib->select(room, batch);
++    for (auto &inst : batch)
++        reinsert(inst);
++    if (!batch.empty())
++        cpu->activityThisCycle();
++    return batch.size();
++}
++
++// reinsert instruction from WIB to IQ
++void
++InstructionQueue::reinsert(const DynInstPtr &inst)
++{
++    DPRINTF(WIB, "[sn:%llu] goes back to the IQ\n", inst->seqNum);
++    ++wibStats.instsReinserted;
++    inst->inWIB = false;
++
++    // produces results normally
++    for (int i = 0; i < inst->numDestRegs(); i++)
++        clearWait(inst->renamedDestIdx(i));
++
++    // iq entry again via value
++    if (freeEntries)
++        --freeEntries;
++    else
++        ++iqOverflow;
++    count[inst->threadNumber]++;
++    inst->setInIQ();
++
++    // sources that finished - rest wait  
++    for (int i = 0; i < inst->numSrcRegs(); i++) {
++        PhysRegIdPtr reg = inst->renamedSrcIdx(i);
++        if (inst->readySrcIdx(i) || reg->isFixedMapping())
++            continue;
++        if (regScoreboard[reg->flatIndex()])
++            inst->markSrcRegReady(i);
++        else
++            dependGraph.insert(reg->flatIndex(), inst);
++    }
++
++    // ready list
++    addIfReady(inst);
++}
++
+ } // namespace o3
+ } // namespace gem5
+diff --git a/src/cpu/o3/inst_queue.hh b/src/cpu/o3/inst_queue.hh
+index 57928e7..b72e3e2 100644
+--- a/src/cpu/o3/inst_queue.hh
++++ b/src/cpu/o3/inst_queue.hh
+@@ -44,6 +44,7 @@
+ 
+ #include <list>
+ #include <map>
++#include <memory>
+ #include <queue>
+ #include <vector>
+ 
+@@ -56,7 +57,9 @@
+ #include "cpu/o3/limits.hh"
+ #include "cpu/o3/mem_dep_unit.hh"
+ #include "cpu/o3/store_set.hh"
++#include "cpu/o3/wib.hh"
+ #include "cpu/op_class.hh"
++#include "cpu/reg_class.hh"
+ #include "cpu/timebuf.hh"
+ #include "enums/SMTQueuePolicy.hh"
+ #include "sim/eventq.hh"
+@@ -277,6 +280,16 @@ class InstructionQueue
+     /** Debug function to print all instructions. */
+     void printInsts();
+ 
++    // WIB
++    bool wibEnabled() const { return wib != nullptr; }
++
++    // LSQ calls when load misses L1
++    void loadMissed(const DynInstPtr &load);
++    unsigned reinsertFromWIB(unsigned max);
++
++    // Instructions moved to the WIB by the last scheduleReadyInsts()
++    unsigned wibMoves = 0;
++
+   private:
+     /** Does the actual squashing. */
+     void doSquash(ThreadID tid);
+@@ -454,6 +467,39 @@ class InstructionQueue
+      */
+     std::vector<bool> regScoreboard;
+ 
++    // WIB
++    std::unique_ptr<WIB> wib;
++
++    // Wait bits for each register holds the missed load index or 0
++    std::vector<InstSeqNum> waitBits;
++
++    // Instructions whose sources are ready or waiting on a miss
++    ReadyInstQueue pretendReady;
++
++    // bit vectors fixed at 64
++    static constexpr size_t numBitVecs = 64;
++    std::vector<DynInstPtr> bitVector;
++
++    void setWait(PhysRegIdPtr reg, InstSeqNum load);
++    void clearWait(PhysRegIdPtr reg);
++    InstSeqNum pretendLoad(const DynInstPtr &inst) const;
++    void addIfPretendReady(const DynInstPtr &inst);
++    void moveToWIB(const DynInstPtr &inst, InstSeqNum load);
++    void wakeSrc(const DynInstPtr &inst, RegIndex flat);
++    void reinsert(const DynInstPtr &inst);
++
++    // deadlock - instr waiting to come back
++    unsigned iqOverflow = 0;   // entries used past the IQ size
++    unsigned wibStall = 0;     // stalled cycle count
++    void
++    releaseIQEntry()
++    {
++        if (iqOverflow)
++            --iqOverflow;
++        else
++            ++freeEntries;
++    }
++
+     /** Adds an instruction to the dependency graph, as a consumer. */
+     bool addToDependents(const DynInstPtr &new_inst);
+ 
+@@ -561,6 +607,17 @@ class InstructionQueue
+         statistics::Scalar fpAluAccesses;
+         statistics::Scalar vecAluAccesses;
+     } iqIOStats;
++
++
++    // WIB :stats
++    struct WIBStats : public statistics::Group
++    {
++        WIBStats(statistics::Group *parent);
++        statistics::Scalar loadMisses;
++        statistics::Scalar instsMoved;
++        statistics::Scalar instsReinserted;
++    } wibStats;
++
+ };
+ 
+ } // namespace o3
+diff --git a/src/cpu/o3/lsq_unit.cc b/src/cpu/o3/lsq_unit.cc
+index 52cf8cb..1bbdcc6 100644
+--- a/src/cpu/o3/lsq_unit.cc
++++ b/src/cpu/o3/lsq_unit.cc
+@@ -1220,6 +1220,12 @@ LSQUnit::trySendPacket(bool isLoad, PacketPtr data_pkt)
+         }
+         lsq->cachePortBusy(isLoad);
+         request->packetSent();
++
++        // checks if req missed L1 and only checks loads (WiB)
++        if (isLoad && !data_pkt->isResponse()) {
++            iewStage->instQueue.loadMissed(request->instruction());
++        }
++
+     } else {
+         if (cache_got_blocked) {
+             lsq->cacheBlocked(true);
+diff --git a/src/cpu/o3/wib.cc b/src/cpu/o3/wib.cc
+new file mode 100644
+index 0000000..a3b7ab1
+--- /dev/null
++++ b/src/cpu/o3/wib.cc
+@@ -0,0 +1,91 @@
++#include "cpu/o3/wib.hh"
++
++#include <algorithm>
++
++#include "cpu/o3/dyn_inst.hh"
++
++namespace gem5
++{
++namespace o3
++{
++
++WIB::WIB(unsigned capacity) : capacity(capacity) {}
++WIB::~WIB() {}
++
++bool
++WIB::OlderFirst::operator()(const DynInstPtr &a, const DynInstPtr &b) const
++{
++    return a->seqNum > b->seqNum;
++}
++
++void
++WIB::loadMissed(InstSeqNum load)
++{
++    waiting[load];   // empty list
++}
++
++void
++WIB::insert(const DynInstPtr &inst, InstSeqNum load)
++{
++    auto it = waiting.find(load);
++    if (it != waiting.end())
++        it->second.push_back(inst);
++    else
++        eligible.push(inst);   // load alr returned 
++    ++numInsts;
++}
++
++void
++WIB::loadCompleted(InstSeqNum load)
++{
++    auto it = waiting.find(load);
++    if (it == waiting.end())
++        return;
++    for (auto &inst : it->second)
++        eligible.push(inst);
++    waiting.erase(it);
++}
++
++void
++WIB::select(unsigned max, std::vector<DynInstPtr> &out)
++{
++    while (out.size() < max && !eligible.empty()) {
++        DynInstPtr inst = eligible.top();
++        eligible.pop();
++        --numInsts;
++        if (!inst->isSquashed())
++            out.push_back(inst);
++    }
++}
++
++void
++WIB::squash(InstSeqNum seq)
++{
++    auto younger = [seq](const DynInstPtr &i) { return i->seqNum > seq; };
++
++    for (auto it = waiting.begin(); it != waiting.end(); ) {
++        auto &list = it->second;
++        auto keep_end = std::remove_if(list.begin(), list.end(), younger);
++        numInsts -= list.end() - keep_end;
++        list.erase(keep_end, list.end());
++        if (it->first > seq)
++            it = waiting.erase(it);   // load is squashed
++        else
++            ++it;
++    }
++
++    // rebuild without squashed instr
++    std::vector<DynInstPtr> keep;
++    while (!eligible.empty()) {
++        if (younger(eligible.top()))
++            --numInsts;
++        else
++            keep.push_back(eligible.top());
++        eligible.pop();
++    }
++    for (auto &inst : keep)
++        eligible.push(inst);
++}
++
++}
++}
+\ No newline at end of file
+diff --git a/src/cpu/o3/wib.hh b/src/cpu/o3/wib.hh
+new file mode 100644
+index 0000000..1bd4dda
+--- /dev/null
++++ b/src/cpu/o3/wib.hh
+@@ -0,0 +1,63 @@
++#ifndef __CPU_O3_WIB_HH__
++#define __CPU_O3_WIB_HH__
++
++#include <queue>
++#include <unordered_map>
++#include <vector>
++
++#include "cpu/inst_seq.hh"
++#include "cpu/o3/dyn_inst_ptr.hh"
++
++namespace gem5
++{
++namespace o3
++{
++
++class WIB
++{
++  public:
++    explicit WIB(unsigned capacity);
++    ~WIB();
++
++    // tracking a missed load
++    void loadMissed(InstSeqNum load);
++
++    // instr if load dependant 
++    void insert(const DynInstPtr &inst, InstSeqNum load);
++
++    // ininsert IQ when load returns
++    void loadCompleted(InstSeqNum load);
++
++    // max instr (oldest) that can go back
++    void select(unsigned max, std::vector<DynInstPtr> &out);
++
++    // squashing logic
++    void squash(InstSeqNum seq);
++
++    // hitting capacity
++    bool full() const { return numInsts >= capacity; }
++
++    // check if any instr and go back IQ
++    bool hasEligible() const { return !eligible.empty(); }
++
++  private:
++    struct OlderFirst
++    {
++        bool operator()(const DynInstPtr &a, const DynInstPtr &b) const;
++    };
++
++    // bit vector for loads
++    std::unordered_map<InstSeqNum, std::vector<DynInstPtr>> waiting;
++
++    // instr whose load ret
++    std::priority_queue<DynInstPtr, std::vector<DynInstPtr>, OlderFirst>
++        eligible;
++
++    unsigned capacity;      // WIB size
++    unsigned numInsts = 0;  // instr in wib
++};
++
++}
++} 
++
++#endif // __CPU_O3_WIB_HH__

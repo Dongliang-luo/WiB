@@ -1,0 +1,33 @@
+Global frequency set at 1000000000000 ticks per second
+Redirecting stdout to results/rob1024_nowib/lbm_s/simout
+Redirecting stderr to results/rob1024_nowib/lbm_s/simerr
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 22.0.0.2
+gem5 compiled Nov 13 2026 20:55:49
+gem5 started Nov 13 2026 21:50:39
+gem5 executing on eceprog4.ecn.purdue.edu, pid 4012550
+command line: ./build/ECE565-X86/gem5.opt -re --outdir=results/rob1024_nowib/lbm_s configs/spec/spec_se_project_config.py --cpu-type=O3CPU -b lbm_s --caches --l2cache --enable-fast-forward --rob-size=1024 --lsq-size=512
+
+info: Standard input is not a terminal, disabling listeners.
+Fast-forward mode enabled: 1,000,000,000 instructions fast-forward, 100,000,000 instructions simulation
+Fast-forward: 1,000,000,000 instructions, then detailed simulation for 100,000,000 more instructions
+Detailed simulation instruction limit: 100,000,000
+Applied custom cache defaults: L1D=16kB/4-way, L1I=16kB/4-way, L2=128kB/4-way
+Overriding L1 cache latencies to 3 cycles for CPU 0...
+L1D cache latencies set: tag=3, data=3, response=3 cycles
+L1I cache latencies set: tag=3, data=3, response=3 cycles
+Overriding memory controller latencies to 400 CPU cycles (200ns @ 2GHz)...
+Memory controller latencies set: frontend=100ns, backend=100ns (total=200ns = 400 CPU cycles @ 2GHz)
+
+Executing with fast-forward: 1,000,000,000 instructions
+Detailed simulation: 100,000,000 instructions
+Applying Table 1 specifications to switch CPU 0...
+  Configured switch CPU 0: issue=12, ROB=1024, IQ=32
+  WIB: False, WIB size: 1024, LQ/SQ=512, intRegs=1152, fpRegs=1152
+Switch at instruction count:1000000000
+Switched CPUS @ tick 1124234897000
+switching cpus
+**** REAL SIMULATION ****
+Exiting @ tick 1351855226500 because a thread reached the max instruction count
