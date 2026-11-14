@@ -1,30 +1,137 @@
 ==============================================================
 label      targeted
-started    2026-11-14 03:07:18
+started    2026-11-14 03:15:42
 host       4f0e034b6b64 / 20 cores
-memory     20GB total, budget 17GB (reserve 3GB), cgroup unlimited
-bench mb   bwaves_s=7000 lbm_s=4000 mcf_s=400 nab_s=400 exchange2_s=400
-git        e67cbe7 docker (dirty)
+memory     20GB total, budget 20GB (reserve 5GB), cgroup unlimited
+bench mb   bwaves_s=6200 lbm_s=3800 mcf_s=250 nab_s=250 exchange2_s=250
+git        20aae02 docker (dirty)
 extra      none
 fastfwd    --enable-fast-forward (1B + 100M, overrides any -ff/-sim in extra)
-arms       11
+arms       9
 iq sizes   32
 diagonal   on (WIB == ROB only)
 fcs        auto
-tests      44  (running 1..44)
-selected   44
+tests      36  (running 1..36)
+selected   36
 jobs       20
 plan       results/targeted/plan.txt
 ==============================================================
 benches    /work/benches  (all 4 present)
 [gem5]  ./build/ECE565-X86/gem5.opt
-queued     44 test(s), 0 skipped, order first-that-fits
-[run ] #1/44 rob128_nowib/lbm_s  core=0  03:07:19
-[run ] #2/44 rob128_nowib/mcf_s  core=1  03:07:19
-[run ] #3/44 rob128_nowib/bwaves_s  core=2  03:07:19
-[run ] #4/44 rob128_nowib/exchange2_s  core=3  03:07:19
-[run ] #5/44 rob256_nowib/lbm_s  core=4  03:07:19
-[run ] #6/44 rob256_nowib/mcf_s  core=5  03:07:19
-[run ] #8/44 rob256_nowib/exchange2_s  core=6  03:07:19
-[run ] #10/44 rob256_wib256/mcf_s  core=7  03:07:19
-[run ] #12/44 rob256_wib256/exchange2_s  core=8  03:07:19
+queued     36 test(s), 0 skipped, order first-that-fits
+[run ] #1/36 rob128_nowib/lbm_s  core=0  03:15:42
+[run ] #2/36 rob128_nowib/mcf_s  core=1  03:15:42
+[run ] #3/36 rob128_nowib/bwaves_s  core=2  03:15:43
+[run ] #4/36 rob128_nowib/exchange2_s  core=3  03:15:43
+[run ] #5/36 rob256_nowib/lbm_s  core=4  03:15:43
+[run ] #6/36 rob256_nowib/mcf_s  core=5  03:15:43
+[run ] #8/36 rob256_nowib/exchange2_s  core=6  03:15:43
+[run ] #9/36 rob256_wib256/lbm_s  core=7  03:15:43
+[run ] #10/36 rob256_wib256/mcf_s  core=8  03:15:43
+[run ] #12/36 rob256_wib256/exchange2_s  core=9  03:15:43
+[run ] #14/36 rob512_nowib/mcf_s  core=10  03:15:43
+[run ] #16/36 rob512_nowib/exchange2_s  core=11  03:15:43
+[run ] #18/36 rob512_wib512/mcf_s  core=12  03:15:43
+[run ] #20/36 rob512_wib512/exchange2_s  core=13  03:15:43
+[run ] #22/36 rob1024_nowib/mcf_s  core=14  03:15:43
+[ok  ] #4 rob128_nowib/exchange2_s  ipc=1.364561  peakRSS=147MB
+[run ] #24/36 rob1024_nowib/exchange2_s  core=3  03:27:39
+[ok  ] #16 rob512_nowib/exchange2_s  ipc=1.370803  peakRSS=152MB
+[run ] #26/36 rob1024_wib1024/mcf_s  core=11  03:27:41
+[ok  ] #8 rob256_nowib/exchange2_s  ipc=1.370500  peakRSS=151MB
+[run ] #28/36 rob1024_wib1024/exchange2_s  core=6  03:27:45
+[ok  ] #20 rob512_wib512/exchange2_s  ipc=1.370707  peakRSS=153MB
+[run ] #30/36 rob2048_nowib/mcf_s  core=13  03:27:48
+[ok  ] #12 rob256_wib256/exchange2_s  ipc=1.370384  peakRSS=150MB
+[run ] #32/36 rob2048_nowib/exchange2_s  core=9  03:27:50
+[ok  ] #5 rob256_nowib/lbm_s  ipc=0.218554  peakRSS=3373MB
+[run ] #13/36 rob512_nowib/lbm_s  core=4  03:31:18
+[ok  ] #9 rob256_wib256/lbm_s  ipc=0.229417  peakRSS=3371MB
+[run ] #17/36 rob512_wib512/lbm_s  core=7  03:31:24
+[ok  ] #1 rob128_nowib/lbm_s  ipc=0.218198  peakRSS=3370MB
+[run ] #21/36 rob1024_nowib/lbm_s  core=0  03:31:43
+[ok  ] #3 rob128_nowib/bwaves_s  ipc=0.593769  peakRSS=6036MB
+[run ] #7/36 rob256_nowib/bwaves_s  core=2  03:32:47
+[ok  ] #6 rob256_nowib/mcf_s  ipc=0.130509  peakRSS=145MB
+[run ] #34/36 rob2048_wib2048/mcf_s  core=5  03:33:35
+[ok  ] #14 rob512_nowib/mcf_s  ipc=0.131275  peakRSS=150MB
+[run ] #36/36 rob2048_wib2048/exchange2_s  core=10  03:33:45
+[ok  ] #22 rob1024_nowib/mcf_s  ipc=0.131641  peakRSS=155MB
+[ok  ] #10 rob256_wib256/mcf_s  ipc=0.136028  peakRSS=145MB
+[ok  ] #2 rob128_nowib/mcf_s  ipc=0.128250  peakRSS=142MB
+[ok  ] #18 rob512_wib512/mcf_s  ipc=0.137705  peakRSS=149MB
+[ok  ] #24 rob1024_nowib/exchange2_s  ipc=1.370818  peakRSS=156MB
+[ok  ] #32 rob2048_nowib/exchange2_s  ipc=1.370818  peakRSS=159MB
+[ok  ] #28 rob1024_wib1024/exchange2_s  ipc=1.370708  peakRSS=158MB
+[ok  ] #36 rob2048_wib2048/exchange2_s  ipc=1.370761  peakRSS=162MB
+[ok  ] #30 rob2048_nowib/mcf_s  ipc=0.131752  peakRSS=165MB
+[ok  ] #13 rob512_nowib/lbm_s  ipc=0.218882  peakRSS=3375MB
+[run ] #25/36 rob1024_wib1024/lbm_s  core=1  03:44:33
+[ok  ] #17 rob512_wib512/lbm_s  ipc=0.229749  peakRSS=3375MB
+[run ] #29/36 rob2048_nowib/lbm_s  core=3  03:44:43
+[ok  ] #26 rob1024_wib1024/mcf_s  ipc=0.138299  peakRSS=157MB
+[ok  ] #21 rob1024_nowib/lbm_s  ipc=0.219661  peakRSS=3382MB
+[run ] #11/36 rob256_wib256/bwaves_s  core=0  03:45:07
+[ok  ] #7 rob256_nowib/bwaves_s  ipc=0.593769  peakRSS=6038MB
+[run ] #15/36 rob512_nowib/bwaves_s  core=2  03:46:39
+[ok  ] #34 rob2048_wib2048/mcf_s  ipc=0.138655  peakRSS=169MB
+[ok  ] #29 rob2048_nowib/lbm_s  ipc=0.221240  peakRSS=3391MB
+[run ] #33/36 rob2048_wib2048/lbm_s  core=3  03:56:21
+[ok  ] #25 rob1024_wib1024/lbm_s  ipc=0.230637  peakRSS=3382MB
+[ok  ] #11 rob256_wib256/bwaves_s  ipc=0.593770  peakRSS=6038MB
+[run ] #19/36 rob512_wib512/bwaves_s  core=0  03:57:47
+[ok  ] #15 rob512_nowib/bwaves_s  ipc=0.593769  peakRSS=6038MB
+[run ] #23/36 rob1024_nowib/bwaves_s  core=1  03:58:57
+[ok  ] #33 rob2048_wib2048/lbm_s  ipc=0.232382  peakRSS=3392MB
+[run ] #27/36 rob1024_wib1024/bwaves_s  core=2  04:07:56
+[ok  ] #19 rob512_wib512/bwaves_s  ipc=0.619621  peakRSS=6038MB
+[run ] #31/36 rob2048_nowib/bwaves_s  core=0  04:10:26
+[ok  ] #23 rob1024_nowib/bwaves_s  ipc=0.593769  peakRSS=6039MB
+[run ] #35/36 rob2048_wib2048/bwaves_s  core=1  04:11:08
+[ok  ] #27 rob1024_wib1024/bwaves_s  ipc=0.619631  peakRSS=6040MB
+[ok  ] #31 rob2048_nowib/bwaves_s  ipc=0.593769  peakRSS=6042MB
+[ok  ] #35 rob2048_wib2048/bwaves_s  ipc=0.619631  peakRSS=6045MB
+
+==============================================================
+finished   2026-11-14 04:23:45
+launched   36   skipped 0   complete 36/36
+summary    results/targeted/summary.csv
+log        results/targeted/sweep.log
+==============================================================
+test,arm,rob,wib,iq,bench,exit,ipc,cpi,cycles,committed_insts,sim_seconds,host_inst_rate,peak_rss_mb,load_misses,insts_moved,insts_reinserted
+1,rob128_nowib,128,off,32,lbm_s,0,0.218198,4.583002,458300245,100000007,0.229150,3122216,3370,,,
+2,rob128_nowib,128,off,32,mcf_s,0,0.128250,7.797278,779727812,100000001,0.389864,1915565,142,,,
+3,rob128_nowib,128,off,32,bwaves_s,0,0.593769,1.684156,168415587,100000001,0.084208,4892378,6036,,,
+4,rob128_nowib,128,off,32,exchange2_s,0,1.364561,0.732836,73283631,100000000,0.036642,4496499,147,,,
+5,rob256_nowib,256,off,32,lbm_s,0,0.218554,4.575527,457552765,100000007,0.228776,3250976,3373,,,
+6,rob256_nowib,256,off,32,mcf_s,0,0.130509,7.662331,766233157,100000001,0.383117,1982624,145,,,
+7,rob256_nowib,256,off,32,bwaves_s,0,0.593769,1.684156,168415587,100000001,0.084208,6424610,6038,,,
+8,rob256_nowib,256,off,32,exchange2_s,0,1.370500,0.729661,72966050,100000000,0.036483,4401439,151,,,
+9,rob256_wib256,256,256,32,lbm_s,0,0.229417,4.358867,435886711,100000007,0.217943,3173596,3371,13949849,13360645,13287460
+10,rob256_wib256,256,256,32,mcf_s,0,0.136028,7.351418,735141829,100000001,0.367571,1850262,145,9988278,47188020,45806380
+11,rob256_wib256,256,256,32,bwaves_s,0,0.593770,1.684154,168415401,100000001,0.084208,6010123,6038,748174,34376278,34372991
+12,rob256_wib256,256,256,32,exchange2_s,0,1.370384,0.729723,72972254,100000000,0.036486,4334673,150,901,6340,5301
+13,rob512_nowib,512,off,32,lbm_s,0,0.218882,4.568670,456867075,100000007,0.228434,4004587,3375,,,
+14,rob512_nowib,512,off,32,mcf_s,0,0.131275,7.617588,761758775,100000001,0.380879,1950734,150,,,
+15,rob512_nowib,512,off,32,bwaves_s,0,0.593769,1.684156,168415587,100000001,0.084208,6601174,6038,,,
+16,rob512_nowib,512,off,32,exchange2_s,0,1.370803,0.729499,72949942,100000000,0.036475,4351249,152,,,
+17,rob512_wib512,512,512,32,lbm_s,0,0.229749,4.352580,435257985,100000007,0.217629,3894527,3375,13953674,13385525,13312263
+18,rob512_wib512,512,512,32,mcf_s,0,0.137705,7.261886,726188643,100000001,0.363094,1780970,149,9996728,47349518,45830166
+19,rob512_wib512,512,512,32,bwaves_s,0,0.619621,1.613891,161389104,100000003,0.080695,5676891,6038,996975,49548196,49541875
+20,rob512_wib512,512,512,32,exchange2_s,0,1.370707,0.729551,72955078,100000000,0.036478,4323480,153,906,7315,3657
+21,rob1024_nowib,1024,off,32,lbm_s,0,0.219661,4.552475,455247535,100000007,0.227624,3948745,3382,,,
+22,rob1024_nowib,1024,off,32,mcf_s,0,0.131641,7.596437,759643722,100000001,0.379822,1918301,155,,,
+23,rob1024_nowib,1024,off,32,bwaves_s,0,0.593769,1.684156,168415587,100000001,0.084208,6637667,6039,,,
+24,rob1024_nowib,1024,off,32,exchange2_s,0,1.370818,0.729492,72949157,100000000,0.036475,5013642,156,,,
+25,rob1024_wib1024,1024,1024,32,lbm_s,0,0.230637,4.335820,433581981,100000007,0.216791,4093902,3382,13949905,13367668,13294667
+26,rob1024_wib1024,1024,1024,32,mcf_s,0,0.138299,7.230704,723070417,100000001,0.361535,2042582,157,10002463,47596681,45944098
+27,rob1024_wib1024,1024,1024,32,bwaves_s,0,0.619631,1.613865,161386490,100000003,0.080693,5626260,6040,997049,49948261,49935924
+28,rob1024_wib1024,1024,1024,32,exchange2_s,0,1.370708,0.729550,72955015,100000000,0.036478,4953904,158,910,11910,3859
+29,rob2048_nowib,2048,off,32,lbm_s,0,0.221240,4.519979,451997937,100000007,0.225999,4169143,3391,,,
+30,rob2048_nowib,2048,off,32,mcf_s,0,0.131752,7.590004,759000407,100000001,0.379500,2279189,165,,,
+31,rob2048_nowib,2048,off,32,bwaves_s,0,0.593769,1.684156,168415587,100000001,0.084208,6611951,6042,,,
+32,rob2048_nowib,2048,off,32,exchange2_s,0,1.370818,0.729491,72949141,100000000,0.036475,5001993,159,,,
+33,rob2048_wib2048,2048,2048,32,lbm_s,0,0.232382,4.303252,430325187,100000007,0.215163,4154595,3392,13946360,13354921,13281213
+34,rob2048_wib2048,2048,2048,32,mcf_s,0,0.138655,7.212171,721217116,100000001,0.360609,1905473,169,9991823,47631156,45916030
+35,rob2048_wib2048,2048,2048,32,bwaves_s,0,0.619631,1.613865,161386490,100000003,0.080693,5779358,6045,997046,49949074,49934492
+36,rob2048_wib2048,2048,2048,32,exchange2_s,0,1.370761,0.729522,72952173,100000000,0.036476,5214092,162,914,13457,3866

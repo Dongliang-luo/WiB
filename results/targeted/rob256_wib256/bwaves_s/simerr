@@ -1,0 +1,20 @@
+warn: No dot file generated. Please install pydot to generate the dot file and pdf.
+build/ECE565-X86/base/remote_gdb.cc:381: warn: Sockets disabled, not accepting gdb connections
+build/ECE565-X86/sim/simulate.cc:194: info: Entering event queue @ 0.  Starting simulation...
+build/ECE565-X86/sim/mem_state.cc:443: info: Increasing stack size by one page.
+build/ECE565-X86/sim/syscall_emul.cc:74: warn: ignoring syscall mprotect(...)
+build/ECE565-X86/sim/syscall_emul.cc:74: warn: ignoring syscall mprotect(...)
+build/ECE565-X86/sim/syscall_emul.cc:74: warn: ignoring syscall mprotect(...)
+build/ECE565-X86/sim/syscall_emul.cc:74: warn: ignoring syscall mprotect(...)
+build/ECE565-X86/sim/syscall_emul.cc:74: warn: ignoring syscall mprotect(...)
+build/ECE565-X86/sim/syscall_emul.cc:74: warn: ignoring syscall mprotect(...)
+build/ECE565-X86/sim/syscall_emul.cc:74: warn: ignoring syscall mprotect(...)
+build/ECE565-X86/sim/syscall_emul.cc:74: warn: ignoring syscall mprotect(...)
+build/ECE565-X86/sim/syscall_emul.cc:74: warn: ignoring syscall mprotect(...)
+build/ECE565-X86/sim/syscall_emul.cc:74: warn: ignoring syscall mprotect(...)
+build/ECE565-X86/sim/syscall_emul.cc:85: warn: ignoring syscall rt_sigaction(...)
+      (further warnings will be suppressed)
+build/ECE565-X86/sim/mem_state.cc:443: info: Increasing stack size by one page.
+build/ECE565-X86/sim/simulate.cc:194: info: Entering event queue @ 1194081184500.  Starting simulation...
+build/ECE565-X86/sim/power_state.cc:105: warn: PowerState: Already in the requested power state, request ignored
+build/ECE565-X86/sim/simulate.cc:194: info: Entering event queue @ 1194081185000.  Starting simulation...

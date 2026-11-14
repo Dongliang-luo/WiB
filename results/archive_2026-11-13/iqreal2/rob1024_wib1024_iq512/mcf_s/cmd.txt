@@ -1,1 +1,0 @@
-taskset -c 5 ./build/ECE565-X86/gem5.opt -re --outdir=results/iqreal2/rob1024_wib1024_iq512/mcf_s configs/spec/spec_se_project_config.py --cpu-type=O3CPU -b mcf_s --caches --l2cache --rob-size 1024 --wib --wib-size 1024 --iq-size 512 --forward-com-size 64 --sim-instructions 2000000

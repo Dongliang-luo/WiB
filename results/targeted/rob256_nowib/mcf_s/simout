@@ -6,8 +6,8 @@ gem5 is copyrighted software; use the --copyright option for details.
 
 gem5 version 22.0.0.2
 gem5 compiled Nov 13 2026 15:14:46
-gem5 started Nov 14 2026 03:07:19
-gem5 executing on 4f0e034b6b64, pid 535779
+gem5 started Nov 14 2026 03:15:43
+gem5 executing on 4f0e034b6b64, pid 546705
 command line: ./build/ECE565-X86/gem5.opt -re --outdir=results/targeted/rob256_nowib/mcf_s configs/spec/spec_se_project_config.py --cpu-type=O3CPU -b mcf_s --caches --l2cache --enable-fast-forward --rob-size 256 --lsq-size 128 --iq-size 32 --forward-com-size 5
 
 info: Standard input is not a terminal, disabling listeners.
@@ -35,3 +35,7 @@ Applying Table 1 specifications to switch CPU 0...
   Configured switch CPU 0: issue=12, ROB=256, IQ=32
   WIB: False, WIB size: 256, LQ/SQ=128, intRegs=384, fpRegs=384
 Switch at instruction count:1000000000
+Switched CPUS @ tick 1064957194000
+switching cpus
+**** REAL SIMULATION ****
+Exiting @ tick 1448073772500 because a thread reached the max instruction count

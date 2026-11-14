@@ -1,0 +1,59 @@
+chain: waiting, 2026-11-14 03:25:51
+chain: previous sweep ended, starting nab_s pass 2026-11-14 04:23:52
+==============================================================
+label      targeted
+started    2026-11-14 04:25:49
+host       4f0e034b6b64 / 20 cores
+memory     20GB total, budget 20GB (reserve 5GB), cgroup unlimited
+bench mb   bwaves_s=6200 lbm_s=3800 mcf_s=250 nab_s=250 exchange2_s=250
+git        20aae02 docker (dirty)
+extra      none
+fastfwd    --enable-fast-forward (1B + 100M, overrides any -ff/-sim in extra)
+arms       9
+iq sizes   32
+diagonal   on (WIB == ROB only)
+fcs        auto
+tests      9  (running 1..9)
+selected   9
+jobs       20
+plan       results/targeted/plan.txt
+==============================================================
+benches    /work/benches  (all 1 present)
+[gem5]  ./build/ECE565-X86/gem5.opt
+queued     9 test(s), 0 skipped, order first-that-fits
+[run ] #1/9 rob128_nowib/nab_s  core=0  04:25:49
+[run ] #2/9 rob256_nowib/nab_s  core=1  04:25:49
+[run ] #3/9 rob256_wib256/nab_s  core=2  04:25:49
+[run ] #4/9 rob512_nowib/nab_s  core=3  04:25:50
+[run ] #5/9 rob512_wib512/nab_s  core=4  04:25:50
+[run ] #6/9 rob1024_nowib/nab_s  core=5  04:25:50
+[run ] #7/9 rob1024_wib1024/nab_s  core=6  04:25:50
+[run ] #8/9 rob2048_nowib/nab_s  core=7  04:25:50
+[run ] #9/9 rob2048_wib2048/nab_s  core=8  04:25:50
+[ok  ] #4 rob512_nowib/nab_s  ipc=1.437311  peakRSS=149MB
+[ok  ] #6 rob1024_nowib/nab_s  ipc=1.447622  peakRSS=154MB
+[ok  ] #1 rob128_nowib/nab_s  ipc=1.426093  peakRSS=143MB
+[ok  ] #2 rob256_nowib/nab_s  ipc=1.432033  peakRSS=146MB
+[ok  ] #8 rob2048_nowib/nab_s  ipc=1.457212  peakRSS=166MB
+[ok  ] #3 rob256_wib256/nab_s  ipc=1.432222  peakRSS=145MB
+[ok  ] #5 rob512_wib512/nab_s  ipc=1.437748  peakRSS=149MB
+[ok  ] #7 rob1024_wib1024/nab_s  ipc=1.447608  peakRSS=156MB
+[ok  ] #9 rob2048_wib2048/nab_s  ipc=1.457259  peakRSS=166MB
+
+==============================================================
+finished   2026-11-14 04:35:42
+launched   9   skipped 0   complete 9/9
+summary    results/targeted/summary.csv
+log        results/targeted/sweep.log
+==============================================================
+test,arm,rob,wib,iq,bench,exit,ipc,cpi,cycles,committed_insts,sim_seconds,host_inst_rate,peak_rss_mb,load_misses,insts_moved,insts_reinserted
+1,rob128_nowib,128,off,32,nab_s,0,1.426093,0.701217,70121677,100000002,0.035061,5886155,143,,,
+2,rob256_nowib,256,off,32,nab_s,0,1.432033,0.698308,69830808,100000002,0.034915,5851057,146,,,
+3,rob256_wib256,256,256,32,nab_s,0,1.432222,0.698216,69821592,100000002,0.034911,5787700,145,17565,146512,144194
+4,rob512_nowib,512,off,32,nab_s,0,1.437311,0.695744,69574379,100000002,0.034787,5841379,149,,,
+5,rob512_wib512,512,512,32,nab_s,0,1.437748,0.695532,69553231,100000002,0.034777,5765394,149,17542,146297,143721
+6,rob1024_nowib,1024,off,32,nab_s,0,1.447622,0.690788,69078822,100000002,0.034539,5776608,154,,,
+7,rob1024_wib1024,1024,1024,32,nab_s,0,1.447608,0.690795,69079492,100000002,0.034540,5711040,156,17549,146382,143783
+8,rob2048_nowib,2048,off,32,nab_s,0,1.457212,0.686242,68624175,100000002,0.034312,5679214,166,,,
+9,rob2048_wib2048,2048,2048,32,nab_s,0,1.457259,0.686220,68621987,100000002,0.034311,5600807,166,17504,146426,143845
+chain: nab_s pass finished 2026-11-14 04:35:42

@@ -1,0 +1,1 @@
+taskset -c 3 ./build/ECE565-X86/gem5.opt -re --outdir=results/targeted/rob2048_wib2048/lbm_s configs/spec/spec_se_project_config.py --cpu-type=O3CPU -b lbm_s --caches --l2cache --enable-fast-forward --rob-size 2048 --wib --wib-size 2048 --iq-size 32 --forward-com-size 5

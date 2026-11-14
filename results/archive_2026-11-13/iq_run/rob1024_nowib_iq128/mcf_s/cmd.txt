@@ -1,1 +1,0 @@
-taskset -c 2 ./build/ECE565-X86/gem5.opt -re --outdir=results/iq_run/rob1024_nowib_iq128/mcf_s configs/spec/spec_se_project_config.py --cpu-type=O3CPU -b mcf_s --caches --l2cache --rob-size 1024 --lsq-size 512 --iq-size 128 --forward-com-size 16 --sim-instructions 1000000

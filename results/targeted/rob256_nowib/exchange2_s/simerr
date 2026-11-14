@@ -23,3 +23,6 @@ build/ECE565-X86/sim/mem_state.cc:443: info: Increasing stack size by one page.
 build/ECE565-X86/sim/mem_state.cc:443: info: Increasing stack size by one page.
 build/ECE565-X86/sim/mem_state.cc:443: info: Increasing stack size by one page.
 build/ECE565-X86/sim/mem_state.cc:443: info: Increasing stack size by one page.
+build/ECE565-X86/sim/simulate.cc:194: info: Entering event queue @ 1112326259000.  Starting simulation...
+build/ECE565-X86/sim/power_state.cc:105: warn: PowerState: Already in the requested power state, request ignored
+build/ECE565-X86/sim/simulate.cc:194: info: Entering event queue @ 1112326259500.  Starting simulation...

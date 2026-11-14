@@ -2,43 +2,44 @@
   2  run  rob128_nowib       mcf_s        --rob-size 128 --lsq-size 64 --iq-size 32 --forward-com-size 5
   3  run  rob128_nowib       bwaves_s     --rob-size 128 --lsq-size 64 --iq-size 32 --forward-com-size 5
   4  run  rob128_nowib       exchange2_s  --rob-size 128 --lsq-size 64 --iq-size 32 --forward-com-size 5
-  5  run  rob256_nowib       lbm_s        --rob-size 256 --lsq-size 128 --iq-size 32 --forward-com-size 5
-  6  run  rob256_nowib       mcf_s        --rob-size 256 --lsq-size 128 --iq-size 32 --forward-com-size 5
-  7  run  rob256_nowib       bwaves_s     --rob-size 256 --lsq-size 128 --iq-size 32 --forward-com-size 5
-  8  run  rob256_nowib       exchange2_s  --rob-size 256 --lsq-size 128 --iq-size 32 --forward-com-size 5
-  9  run  rob256_wib256      lbm_s        --rob-size 256 --wib --wib-size 256 --iq-size 32 --forward-com-size 5
- 10  run  rob256_wib256      mcf_s        --rob-size 256 --wib --wib-size 256 --iq-size 32 --forward-com-size 5
- 11  run  rob256_wib256      bwaves_s     --rob-size 256 --wib --wib-size 256 --iq-size 32 --forward-com-size 5
- 12  run  rob256_wib256      exchange2_s  --rob-size 256 --wib --wib-size 256 --iq-size 32 --forward-com-size 5
- 13  run  rob512_nowib       lbm_s        --rob-size 512 --lsq-size 256 --iq-size 32 --forward-com-size 5
- 14  run  rob512_nowib       mcf_s        --rob-size 512 --lsq-size 256 --iq-size 32 --forward-com-size 5
- 15  run  rob512_nowib       bwaves_s     --rob-size 512 --lsq-size 256 --iq-size 32 --forward-com-size 5
- 16  run  rob512_nowib       exchange2_s  --rob-size 512 --lsq-size 256 --iq-size 32 --forward-com-size 5
- 17  run  rob512_wib512      lbm_s        --rob-size 512 --wib --wib-size 512 --iq-size 32 --forward-com-size 5
- 18  run  rob512_wib512      mcf_s        --rob-size 512 --wib --wib-size 512 --iq-size 32 --forward-com-size 5
- 19  run  rob512_wib512      bwaves_s     --rob-size 512 --wib --wib-size 512 --iq-size 32 --forward-com-size 5
- 20  run  rob512_wib512      exchange2_s  --rob-size 512 --wib --wib-size 512 --iq-size 32 --forward-com-size 5
- 21  run  rob1024_nowib      lbm_s        --rob-size 1024 --lsq-size 512 --iq-size 32 --forward-com-size 5
- 22  run  rob1024_nowib      mcf_s        --rob-size 1024 --lsq-size 512 --iq-size 32 --forward-com-size 5
- 23  run  rob1024_nowib      bwaves_s     --rob-size 1024 --lsq-size 512 --iq-size 32 --forward-com-size 5
- 24  run  rob1024_nowib      exchange2_s  --rob-size 1024 --lsq-size 512 --iq-size 32 --forward-com-size 5
- 25  run  rob1024_wib1024    lbm_s        --rob-size 1024 --wib --wib-size 1024 --iq-size 32 --forward-com-size 5
- 26  run  rob1024_wib1024    mcf_s        --rob-size 1024 --wib --wib-size 1024 --iq-size 32 --forward-com-size 5
- 27  run  rob1024_wib1024    bwaves_s     --rob-size 1024 --wib --wib-size 1024 --iq-size 32 --forward-com-size 5
- 28  run  rob1024_wib1024    exchange2_s  --rob-size 1024 --wib --wib-size 1024 --iq-size 32 --forward-com-size 5
- 29  run  rob2048_nowib      lbm_s        --rob-size 2048 --lsq-size 1024 --iq-size 32 --forward-com-size 5
- 30  run  rob2048_nowib      mcf_s        --rob-size 2048 --lsq-size 1024 --iq-size 32 --forward-com-size 5
- 31  run  rob2048_nowib      bwaves_s     --rob-size 2048 --lsq-size 1024 --iq-size 32 --forward-com-size 5
- 32  run  rob2048_nowib      exchange2_s  --rob-size 2048 --lsq-size 1024 --iq-size 32 --forward-com-size 5
- 33  run  rob2048_wib2048    lbm_s        --rob-size 2048 --wib --wib-size 2048 --iq-size 32 --forward-com-size 5
- 34  run  rob2048_wib2048    mcf_s        --rob-size 2048 --wib --wib-size 2048 --iq-size 32 --forward-com-size 5
- 35  run  rob2048_wib2048    bwaves_s     --rob-size 2048 --wib --wib-size 2048 --iq-size 32 --forward-com-size 5
- 36  run  rob2048_wib2048    exchange2_s  --rob-size 2048 --wib --wib-size 2048 --iq-size 32 --forward-com-size 5
- 37  run  rob4096_nowib      lbm_s        --rob-size 4096 --lsq-size 2048 --iq-size 32 --forward-com-size 5
- 38  run  rob4096_nowib      mcf_s        --rob-size 4096 --lsq-size 2048 --iq-size 32 --forward-com-size 5
- 39  run  rob4096_nowib      bwaves_s     --rob-size 4096 --lsq-size 2048 --iq-size 32 --forward-com-size 5
- 40  run  rob4096_nowib      exchange2_s  --rob-size 4096 --lsq-size 2048 --iq-size 32 --forward-com-size 5
- 41  run  rob4096_wib4096    lbm_s        --rob-size 4096 --wib --wib-size 4096 --iq-size 32 --forward-com-size 5
- 42  run  rob4096_wib4096    mcf_s        --rob-size 4096 --wib --wib-size 4096 --iq-size 32 --forward-com-size 5
- 43  run  rob4096_wib4096    bwaves_s     --rob-size 4096 --wib --wib-size 4096 --iq-size 32 --forward-com-size 5
- 44  run  rob4096_wib4096    exchange2_s  --rob-size 4096 --wib --wib-size 4096 --iq-size 32 --forward-com-size 5
+  5  run  rob128_nowib       nab_s        --rob-size 128 --lsq-size 64 --iq-size 32 --forward-com-size 5
+  6  run  rob256_nowib       lbm_s        --rob-size 256 --lsq-size 128 --iq-size 32 --forward-com-size 5
+  7  run  rob256_nowib       mcf_s        --rob-size 256 --lsq-size 128 --iq-size 32 --forward-com-size 5
+  8  run  rob256_nowib       bwaves_s     --rob-size 256 --lsq-size 128 --iq-size 32 --forward-com-size 5
+  9  run  rob256_nowib       exchange2_s  --rob-size 256 --lsq-size 128 --iq-size 32 --forward-com-size 5
+ 10  run  rob256_nowib       nab_s        --rob-size 256 --lsq-size 128 --iq-size 32 --forward-com-size 5
+ 11  run  rob256_wib256      lbm_s        --rob-size 256 --wib --wib-size 256 --iq-size 32 --forward-com-size 5
+ 12  run  rob256_wib256      mcf_s        --rob-size 256 --wib --wib-size 256 --iq-size 32 --forward-com-size 5
+ 13  run  rob256_wib256      bwaves_s     --rob-size 256 --wib --wib-size 256 --iq-size 32 --forward-com-size 5
+ 14  run  rob256_wib256      exchange2_s  --rob-size 256 --wib --wib-size 256 --iq-size 32 --forward-com-size 5
+ 15  run  rob256_wib256      nab_s        --rob-size 256 --wib --wib-size 256 --iq-size 32 --forward-com-size 5
+ 16  run  rob512_nowib       lbm_s        --rob-size 512 --lsq-size 256 --iq-size 32 --forward-com-size 5
+ 17  run  rob512_nowib       mcf_s        --rob-size 512 --lsq-size 256 --iq-size 32 --forward-com-size 5
+ 18  run  rob512_nowib       bwaves_s     --rob-size 512 --lsq-size 256 --iq-size 32 --forward-com-size 5
+ 19  run  rob512_nowib       exchange2_s  --rob-size 512 --lsq-size 256 --iq-size 32 --forward-com-size 5
+ 20  run  rob512_nowib       nab_s        --rob-size 512 --lsq-size 256 --iq-size 32 --forward-com-size 5
+ 21  run  rob512_wib512      lbm_s        --rob-size 512 --wib --wib-size 512 --iq-size 32 --forward-com-size 5
+ 22  run  rob512_wib512      mcf_s        --rob-size 512 --wib --wib-size 512 --iq-size 32 --forward-com-size 5
+ 23  run  rob512_wib512      bwaves_s     --rob-size 512 --wib --wib-size 512 --iq-size 32 --forward-com-size 5
+ 24  run  rob512_wib512      exchange2_s  --rob-size 512 --wib --wib-size 512 --iq-size 32 --forward-com-size 5
+ 25  run  rob512_wib512      nab_s        --rob-size 512 --wib --wib-size 512 --iq-size 32 --forward-com-size 5
+ 26  run  rob1024_nowib      lbm_s        --rob-size 1024 --lsq-size 512 --iq-size 32 --forward-com-size 5
+ 27  run  rob1024_nowib      mcf_s        --rob-size 1024 --lsq-size 512 --iq-size 32 --forward-com-size 5
+ 28  run  rob1024_nowib      bwaves_s     --rob-size 1024 --lsq-size 512 --iq-size 32 --forward-com-size 5
+ 29  run  rob1024_nowib      exchange2_s  --rob-size 1024 --lsq-size 512 --iq-size 32 --forward-com-size 5
+ 30  run  rob1024_nowib      nab_s        --rob-size 1024 --lsq-size 512 --iq-size 32 --forward-com-size 5
+ 31  run  rob1024_wib1024    lbm_s        --rob-size 1024 --wib --wib-size 1024 --iq-size 32 --forward-com-size 5
+ 32  run  rob1024_wib1024    mcf_s        --rob-size 1024 --wib --wib-size 1024 --iq-size 32 --forward-com-size 5
+ 33  run  rob1024_wib1024    bwaves_s     --rob-size 1024 --wib --wib-size 1024 --iq-size 32 --forward-com-size 5
+ 34  run  rob1024_wib1024    exchange2_s  --rob-size 1024 --wib --wib-size 1024 --iq-size 32 --forward-com-size 5
+ 35  run  rob1024_wib1024    nab_s        --rob-size 1024 --wib --wib-size 1024 --iq-size 32 --forward-com-size 5
+ 36  run  rob2048_nowib      lbm_s        --rob-size 2048 --lsq-size 1024 --iq-size 32 --forward-com-size 5
+ 37  run  rob2048_nowib      mcf_s        --rob-size 2048 --lsq-size 1024 --iq-size 32 --forward-com-size 5
+ 38  run  rob2048_nowib      bwaves_s     --rob-size 2048 --lsq-size 1024 --iq-size 32 --forward-com-size 5
+ 39  run  rob2048_nowib      exchange2_s  --rob-size 2048 --lsq-size 1024 --iq-size 32 --forward-com-size 5
+ 40  run  rob2048_nowib      nab_s        --rob-size 2048 --lsq-size 1024 --iq-size 32 --forward-com-size 5
+ 41  run  rob2048_wib2048    lbm_s        --rob-size 2048 --wib --wib-size 2048 --iq-size 32 --forward-com-size 5
+ 42  run  rob2048_wib2048    mcf_s        --rob-size 2048 --wib --wib-size 2048 --iq-size 32 --forward-com-size 5
+ 43  run  rob2048_wib2048    bwaves_s     --rob-size 2048 --wib --wib-size 2048 --iq-size 32 --forward-com-size 5
+ 44  run  rob2048_wib2048    exchange2_s  --rob-size 2048 --wib --wib-size 2048 --iq-size 32 --forward-com-size 5
+ 45  run  rob2048_wib2048    nab_s        --rob-size 2048 --wib --wib-size 2048 --iq-size 32 --forward-com-size 5

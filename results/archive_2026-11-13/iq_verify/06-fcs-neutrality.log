@@ -1,6 +1,0 @@
-########## 9. is --forward-com-size 5 neutral vs omitting it? ##########
-without  rc=0 ipc=0.334065 cycles=2993440 moved=286660 reinserted=176192
-with     rc=0 ipc=0.334065 cycles=2993440 moved=286660 reinserted=176192
-
-stats diff (ignoring host timing, which varies run to run):
-  identical (0 differing stat lines)

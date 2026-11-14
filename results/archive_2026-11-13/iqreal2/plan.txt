@@ -1,6 +1,0 @@
-  1  run  rob1024_nowib_iq32 mcf_s        --rob-size 1024 --lsq-size 512 --iq-size 32 --forward-com-size 5
-  2  run  rob1024_wib1024_iq32 mcf_s        --rob-size 1024 --wib --wib-size 1024 --iq-size 32 --forward-com-size 5
-  3  run  rob1024_nowib_iq256 mcf_s        --rob-size 1024 --lsq-size 512 --iq-size 256 --forward-com-size 32
-  4  run  rob1024_wib1024_iq256 mcf_s        --rob-size 1024 --wib --wib-size 1024 --iq-size 256 --forward-com-size 32
-  5  run  rob1024_nowib_iq512 mcf_s        --rob-size 1024 --lsq-size 512 --iq-size 512 --forward-com-size 64
-  6  run  rob1024_wib1024_iq512 mcf_s        --rob-size 1024 --wib --wib-size 1024 --iq-size 512 --forward-com-size 64

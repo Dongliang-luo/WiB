@@ -1,2 +1,0 @@
-test,arm,rob,wib,bench,exit,ipc,cpi,cycles,committed_insts,sim_seconds,host_inst_rate,peak_rss_mb,load_misses,insts_moved,insts_reinserted
-1,rob256_nowib,256,off,lbm_s,0,0.011564,86.473709,172947417,2000000,0.086474,34526,129,,,

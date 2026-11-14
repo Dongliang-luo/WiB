@@ -7,3 +7,6 @@ build/ECE565-X86/sim/syscall_emul.cc:74: warn: ignoring syscall mprotect(...)
 build/ECE565-X86/sim/syscall_emul.cc:74: warn: ignoring syscall mprotect(...)
 build/ECE565-X86/sim/syscall_emul.cc:74: warn: ignoring syscall mprotect(...)
 build/ECE565-X86/sim/syscall_emul.cc:74: warn: ignoring syscall mprotect(...)
+build/ECE565-X86/sim/simulate.cc:194: info: Entering event queue @ 1124234910000.  Starting simulation...
+build/ECE565-X86/sim/power_state.cc:105: warn: PowerState: Already in the requested power state, request ignored
+build/ECE565-X86/sim/simulate.cc:194: info: Entering event queue @ 1124234911000.  Starting simulation...

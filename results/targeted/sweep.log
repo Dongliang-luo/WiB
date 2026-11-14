@@ -28,3 +28,222 @@ queued     44 test(s), 0 skipped, order first-that-fits
 [run ] #8/44 rob256_nowib/exchange2_s  core=6  03:07:19
 [run ] #10/44 rob256_wib256/mcf_s  core=7  03:07:19
 [run ] #12/44 rob256_wib256/exchange2_s  core=8  03:07:19
+==============================================================
+label      targeted
+started    2026-11-14 03:15:42
+host       4f0e034b6b64 / 20 cores
+memory     20GB total, budget 20GB (reserve 5GB), cgroup unlimited
+bench mb   bwaves_s=6200 lbm_s=3800 mcf_s=250 nab_s=250 exchange2_s=250
+git        20aae02 docker (dirty)
+extra      none
+fastfwd    --enable-fast-forward (1B + 100M, overrides any -ff/-sim in extra)
+arms       9
+iq sizes   32
+diagonal   on (WIB == ROB only)
+fcs        auto
+tests      36  (running 1..36)
+selected   36
+jobs       20
+plan       results/targeted/plan.txt
+==============================================================
+benches    /work/benches  (all 4 present)
+[gem5]  ./build/ECE565-X86/gem5.opt
+queued     36 test(s), 0 skipped, order first-that-fits
+[run ] #1/36 rob128_nowib/lbm_s  core=0  03:15:42
+[run ] #2/36 rob128_nowib/mcf_s  core=1  03:15:42
+[run ] #3/36 rob128_nowib/bwaves_s  core=2  03:15:43
+[run ] #4/36 rob128_nowib/exchange2_s  core=3  03:15:43
+[run ] #5/36 rob256_nowib/lbm_s  core=4  03:15:43
+[run ] #6/36 rob256_nowib/mcf_s  core=5  03:15:43
+[run ] #8/36 rob256_nowib/exchange2_s  core=6  03:15:43
+[run ] #9/36 rob256_wib256/lbm_s  core=7  03:15:43
+[run ] #10/36 rob256_wib256/mcf_s  core=8  03:15:43
+[run ] #12/36 rob256_wib256/exchange2_s  core=9  03:15:43
+[run ] #14/36 rob512_nowib/mcf_s  core=10  03:15:43
+[run ] #16/36 rob512_nowib/exchange2_s  core=11  03:15:43
+[run ] #18/36 rob512_wib512/mcf_s  core=12  03:15:43
+[run ] #20/36 rob512_wib512/exchange2_s  core=13  03:15:43
+[run ] #22/36 rob1024_nowib/mcf_s  core=14  03:15:43
+[ok  ] #4 rob128_nowib/exchange2_s  ipc=1.364561  peakRSS=147MB
+[run ] #24/36 rob1024_nowib/exchange2_s  core=3  03:27:39
+[ok  ] #16 rob512_nowib/exchange2_s  ipc=1.370803  peakRSS=152MB
+[run ] #26/36 rob1024_wib1024/mcf_s  core=11  03:27:41
+[ok  ] #8 rob256_nowib/exchange2_s  ipc=1.370500  peakRSS=151MB
+[run ] #28/36 rob1024_wib1024/exchange2_s  core=6  03:27:45
+[ok  ] #20 rob512_wib512/exchange2_s  ipc=1.370707  peakRSS=153MB
+[run ] #30/36 rob2048_nowib/mcf_s  core=13  03:27:48
+[ok  ] #12 rob256_wib256/exchange2_s  ipc=1.370384  peakRSS=150MB
+[run ] #32/36 rob2048_nowib/exchange2_s  core=9  03:27:50
+[ok  ] #5 rob256_nowib/lbm_s  ipc=0.218554  peakRSS=3373MB
+[run ] #13/36 rob512_nowib/lbm_s  core=4  03:31:18
+[ok  ] #9 rob256_wib256/lbm_s  ipc=0.229417  peakRSS=3371MB
+[run ] #17/36 rob512_wib512/lbm_s  core=7  03:31:24
+[ok  ] #1 rob128_nowib/lbm_s  ipc=0.218198  peakRSS=3370MB
+[run ] #21/36 rob1024_nowib/lbm_s  core=0  03:31:43
+[ok  ] #3 rob128_nowib/bwaves_s  ipc=0.593769  peakRSS=6036MB
+[run ] #7/36 rob256_nowib/bwaves_s  core=2  03:32:47
+[ok  ] #6 rob256_nowib/mcf_s  ipc=0.130509  peakRSS=145MB
+[run ] #34/36 rob2048_wib2048/mcf_s  core=5  03:33:35
+[ok  ] #14 rob512_nowib/mcf_s  ipc=0.131275  peakRSS=150MB
+[run ] #36/36 rob2048_wib2048/exchange2_s  core=10  03:33:45
+[ok  ] #22 rob1024_nowib/mcf_s  ipc=0.131641  peakRSS=155MB
+[ok  ] #10 rob256_wib256/mcf_s  ipc=0.136028  peakRSS=145MB
+[ok  ] #2 rob128_nowib/mcf_s  ipc=0.128250  peakRSS=142MB
+[ok  ] #18 rob512_wib512/mcf_s  ipc=0.137705  peakRSS=149MB
+[ok  ] #24 rob1024_nowib/exchange2_s  ipc=1.370818  peakRSS=156MB
+[ok  ] #32 rob2048_nowib/exchange2_s  ipc=1.370818  peakRSS=159MB
+[ok  ] #28 rob1024_wib1024/exchange2_s  ipc=1.370708  peakRSS=158MB
+[ok  ] #36 rob2048_wib2048/exchange2_s  ipc=1.370761  peakRSS=162MB
+[ok  ] #30 rob2048_nowib/mcf_s  ipc=0.131752  peakRSS=165MB
+[ok  ] #13 rob512_nowib/lbm_s  ipc=0.218882  peakRSS=3375MB
+[run ] #25/36 rob1024_wib1024/lbm_s  core=1  03:44:33
+[ok  ] #17 rob512_wib512/lbm_s  ipc=0.229749  peakRSS=3375MB
+[run ] #29/36 rob2048_nowib/lbm_s  core=3  03:44:43
+[ok  ] #26 rob1024_wib1024/mcf_s  ipc=0.138299  peakRSS=157MB
+[ok  ] #21 rob1024_nowib/lbm_s  ipc=0.219661  peakRSS=3382MB
+[run ] #11/36 rob256_wib256/bwaves_s  core=0  03:45:07
+[ok  ] #7 rob256_nowib/bwaves_s  ipc=0.593769  peakRSS=6038MB
+[run ] #15/36 rob512_nowib/bwaves_s  core=2  03:46:39
+[ok  ] #34 rob2048_wib2048/mcf_s  ipc=0.138655  peakRSS=169MB
+[ok  ] #29 rob2048_nowib/lbm_s  ipc=0.221240  peakRSS=3391MB
+[run ] #33/36 rob2048_wib2048/lbm_s  core=3  03:56:21
+[ok  ] #25 rob1024_wib1024/lbm_s  ipc=0.230637  peakRSS=3382MB
+[ok  ] #11 rob256_wib256/bwaves_s  ipc=0.593770  peakRSS=6038MB
+[run ] #19/36 rob512_wib512/bwaves_s  core=0  03:57:47
+[ok  ] #15 rob512_nowib/bwaves_s  ipc=0.593769  peakRSS=6038MB
+[run ] #23/36 rob1024_nowib/bwaves_s  core=1  03:58:57
+[ok  ] #33 rob2048_wib2048/lbm_s  ipc=0.232382  peakRSS=3392MB
+[run ] #27/36 rob1024_wib1024/bwaves_s  core=2  04:07:56
+[ok  ] #19 rob512_wib512/bwaves_s  ipc=0.619621  peakRSS=6038MB
+[run ] #31/36 rob2048_nowib/bwaves_s  core=0  04:10:26
+[ok  ] #23 rob1024_nowib/bwaves_s  ipc=0.593769  peakRSS=6039MB
+[run ] #35/36 rob2048_wib2048/bwaves_s  core=1  04:11:08
+[ok  ] #27 rob1024_wib1024/bwaves_s  ipc=0.619631  peakRSS=6040MB
+[ok  ] #31 rob2048_nowib/bwaves_s  ipc=0.593769  peakRSS=6042MB
+[ok  ] #35 rob2048_wib2048/bwaves_s  ipc=0.619631  peakRSS=6045MB
+
+==============================================================
+finished   2026-11-14 04:23:45
+launched   36   skipped 0   complete 36/36
+summary    results/targeted/summary.csv
+log        results/targeted/sweep.log
+==============================================================
+==============================================================
+label      targeted
+started    2026-11-14 04:25:49
+host       4f0e034b6b64 / 20 cores
+memory     20GB total, budget 20GB (reserve 5GB), cgroup unlimited
+bench mb   bwaves_s=6200 lbm_s=3800 mcf_s=250 nab_s=250 exchange2_s=250
+git        20aae02 docker (dirty)
+extra      none
+fastfwd    --enable-fast-forward (1B + 100M, overrides any -ff/-sim in extra)
+arms       9
+iq sizes   32
+diagonal   on (WIB == ROB only)
+fcs        auto
+tests      9  (running 1..9)
+selected   9
+jobs       20
+plan       results/targeted/plan.txt
+==============================================================
+benches    /work/benches  (all 1 present)
+[gem5]  ./build/ECE565-X86/gem5.opt
+queued     9 test(s), 0 skipped, order first-that-fits
+[run ] #1/9 rob128_nowib/nab_s  core=0  04:25:49
+[run ] #2/9 rob256_nowib/nab_s  core=1  04:25:49
+[run ] #3/9 rob256_wib256/nab_s  core=2  04:25:49
+[run ] #4/9 rob512_nowib/nab_s  core=3  04:25:50
+[run ] #5/9 rob512_wib512/nab_s  core=4  04:25:50
+[run ] #6/9 rob1024_nowib/nab_s  core=5  04:25:50
+[run ] #7/9 rob1024_wib1024/nab_s  core=6  04:25:50
+[run ] #8/9 rob2048_nowib/nab_s  core=7  04:25:50
+[run ] #9/9 rob2048_wib2048/nab_s  core=8  04:25:50
+[ok  ] #4 rob512_nowib/nab_s  ipc=1.437311  peakRSS=149MB
+[ok  ] #6 rob1024_nowib/nab_s  ipc=1.447622  peakRSS=154MB
+[ok  ] #1 rob128_nowib/nab_s  ipc=1.426093  peakRSS=143MB
+[ok  ] #2 rob256_nowib/nab_s  ipc=1.432033  peakRSS=146MB
+[ok  ] #8 rob2048_nowib/nab_s  ipc=1.457212  peakRSS=166MB
+[ok  ] #3 rob256_wib256/nab_s  ipc=1.432222  peakRSS=145MB
+[ok  ] #5 rob512_wib512/nab_s  ipc=1.437748  peakRSS=149MB
+[ok  ] #7 rob1024_wib1024/nab_s  ipc=1.447608  peakRSS=156MB
+[ok  ] #9 rob2048_wib2048/nab_s  ipc=1.457259  peakRSS=166MB
+
+==============================================================
+finished   2026-11-14 04:35:42
+launched   9   skipped 0   complete 9/9
+summary    results/targeted/summary.csv
+log        results/targeted/sweep.log
+==============================================================
+==============================================================
+label      targeted
+started    2026-11-14 04:40:40
+host       4f0e034b6b64 / 20 cores
+memory     20GB total, budget 20GB (reserve 5GB), cgroup unlimited
+bench mb   bwaves_s=7000 lbm_s=4000 mcf_s=400 nab_s=400 exchange2_s=400
+git        20aae02 docker (dirty)
+extra      none
+fastfwd    --enable-fast-forward (1B + 100M, overrides any -ff/-sim in extra)
+arms       9
+iq sizes   32
+diagonal   on (WIB == ROB only)
+fcs        auto
+tests      45  (running 1..45)
+selected   45
+jobs       20
+plan       results/targeted/plan.txt
+==============================================================
+benches    /work/benches  (all 5 present)
+[gem5]  ./build/ECE565-X86/gem5.opt
+[skip] #1 rob128_nowib/lbm_s already done
+[skip] #2 rob128_nowib/mcf_s already done
+[skip] #3 rob128_nowib/bwaves_s already done
+[skip] #4 rob128_nowib/exchange2_s already done
+[skip] #5 rob128_nowib/nab_s already done
+[skip] #6 rob256_nowib/lbm_s already done
+[skip] #7 rob256_nowib/mcf_s already done
+[skip] #8 rob256_nowib/bwaves_s already done
+[skip] #9 rob256_nowib/exchange2_s already done
+[skip] #10 rob256_nowib/nab_s already done
+[skip] #11 rob256_wib256/lbm_s already done
+[skip] #12 rob256_wib256/mcf_s already done
+[skip] #13 rob256_wib256/bwaves_s already done
+[skip] #14 rob256_wib256/exchange2_s already done
+[skip] #15 rob256_wib256/nab_s already done
+[skip] #16 rob512_nowib/lbm_s already done
+[skip] #17 rob512_nowib/mcf_s already done
+[skip] #18 rob512_nowib/bwaves_s already done
+[skip] #19 rob512_nowib/exchange2_s already done
+[skip] #20 rob512_nowib/nab_s already done
+[skip] #21 rob512_wib512/lbm_s already done
+[skip] #22 rob512_wib512/mcf_s already done
+[skip] #23 rob512_wib512/bwaves_s already done
+[skip] #24 rob512_wib512/exchange2_s already done
+[skip] #25 rob512_wib512/nab_s already done
+[skip] #26 rob1024_nowib/lbm_s already done
+[skip] #27 rob1024_nowib/mcf_s already done
+[skip] #28 rob1024_nowib/bwaves_s already done
+[skip] #29 rob1024_nowib/exchange2_s already done
+[skip] #30 rob1024_nowib/nab_s already done
+[skip] #31 rob1024_wib1024/lbm_s already done
+[skip] #32 rob1024_wib1024/mcf_s already done
+[skip] #33 rob1024_wib1024/bwaves_s already done
+[skip] #34 rob1024_wib1024/exchange2_s already done
+[skip] #35 rob1024_wib1024/nab_s already done
+[skip] #36 rob2048_nowib/lbm_s already done
+[skip] #37 rob2048_nowib/mcf_s already done
+[skip] #38 rob2048_nowib/bwaves_s already done
+[skip] #39 rob2048_nowib/exchange2_s already done
+[skip] #40 rob2048_nowib/nab_s already done
+[skip] #41 rob2048_wib2048/lbm_s already done
+[skip] #42 rob2048_wib2048/mcf_s already done
+[skip] #43 rob2048_wib2048/bwaves_s already done
+[skip] #44 rob2048_wib2048/exchange2_s already done
+[skip] #45 rob2048_wib2048/nab_s already done
+queued     0 test(s), 45 skipped, order first-that-fits
+
+==============================================================
+finished   2026-11-14 04:40:46
+launched   0   skipped 45   complete 45/45
+summary    results/targeted/summary.csv
+log        results/targeted/sweep.log
+==============================================================
