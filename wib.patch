@@ -161,18 +161,14 @@ index f5e74b7..d9d0ef6 100644
       */
      void dump();
 diff --git a/src/cpu/o3/dyn_inst.cc b/src/cpu/o3/dyn_inst.cc
-index 0b9a900..0f1b3d8 100644
+index 0b9a900..cc18a4a 100644
 --- a/src/cpu/o3/dyn_inst.cc
 +++ b/src/cpu/o3/dyn_inst.cc
-@@ -73,13 +73,18 @@ DynInst::DynInst(const Arrays &arrays, const StaticInstPtr &static_inst,
+@@ -73,12 +73,12 @@ DynInst::DynInst(const Arrays &arrays, const StaticInstPtr &static_inst,
  #ifndef NDEBUG
      ++cpu->instcount;
  
 -    if (cpu->instcount > 1500) {
-+////
-+    // raised from 1500 for the WiB - a 4k ROB plus the front-end buffers
-+    // puts way more than 1500 DynInsts in flight. kept as a check so a
-+    // refcount leak still trips it
 +    if (cpu->instcount > 65536) {
  #ifdef DEBUG
          cpu->dumpInsts();
@@ -181,10 +177,8 @@ index 0b9a900..0f1b3d8 100644
 -        assert(cpu->instcount <= 1500);
 +        assert(cpu->instcount <= 65536);
      }
-+////
  
      DPRINTF(DynInst,
-         "DynInst: [sn:%lli] Instruction created. Instcount for %s = %i\n",
 diff --git a/src/cpu/o3/dyn_inst.hh b/src/cpu/o3/dyn_inst.hh
 index c49581b..1d44690 100644
 --- a/src/cpu/o3/dyn_inst.hh
