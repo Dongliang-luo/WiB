@@ -1,0 +1,10 @@
+tmux new -s wib                    
+cd ~ && git clone -b docker <repo> WiB && cd WiB
+
+
+nproc; free -g | head -2
+cat /sys/fs/cgroup/memory.max 2>/dev/null || cat /sys/fs/cgroup/memory/memory.limit_in_bytes 2>/dev/null || echo "no cgroup limit"
+
+scons USE_HDF5=0 -j20 build/ECE565-X86/gem5.opt
+
+START_AT=151 JOBS=20 PIN=0 MEM_SIZE=8GB MEM_BUDGET=<GB> BUILD=0 ./run_wib_sweep.sh full
