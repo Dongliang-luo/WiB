@@ -30,3 +30,4 @@ Switch at instruction count:1000000000
 Switched CPUS @ tick 1194092497500
 switching cpus
 **** REAL SIMULATION ****
+Exiting @ tick 1274784498500 because a thread reached the max instruction count
