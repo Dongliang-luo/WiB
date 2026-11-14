@@ -44,9 +44,7 @@
 
 #include <list>
 #include <map>
-
 #include <memory>
-
 #include <queue>
 #include <vector>
 
@@ -59,13 +57,9 @@
 #include "cpu/o3/limits.hh"
 #include "cpu/o3/mem_dep_unit.hh"
 #include "cpu/o3/store_set.hh"
-
 #include "cpu/o3/wib.hh"
-
 #include "cpu/op_class.hh"
-
 #include "cpu/reg_class.hh"
-
 #include "cpu/timebuf.hh"
 #include "enums/SMTQueuePolicy.hh"
 #include "sim/eventq.hh"
@@ -289,9 +283,11 @@ class InstructionQueue
     // WIB
     bool wibEnabled() const { return wib != nullptr; }
 
+    // LSQ calls when load misses L1
     void loadMissed(const DynInstPtr &load);
     unsigned reinsertFromWIB(unsigned max);
-    // instr moved to wib
+
+    // Instructions moved to the WIB by the last scheduleReadyInsts()
     unsigned wibMoves = 0;
 
   private:
@@ -471,19 +467,25 @@ class InstructionQueue
      */
     std::vector<bool> regScoreboard;
 
+    // WIB
     std::unique_ptr<WIB> wib;
-    // wait bits - same as PR
-    std::vector<InstSeqNum> waitOn;
 
-    // instr where source ready - oldest first
+    // Wait bits for each register holds the missed load index or 0
+    std::vector<InstSeqNum> waitBits;
+
+    // Instructions whose sources are ready or waiting on a miss
     ReadyInstQueue pretendReady;
+
+    // bit vectors fixed at 64
+    static constexpr size_t numBitVecs = 64;
+    std::vector<DynInstPtr> bitVector;
 
     void setWait(PhysRegIdPtr reg, InstSeqNum load);
     void clearWait(PhysRegIdPtr reg);
     InstSeqNum pretendLoad(const DynInstPtr &inst) const;
     void addIfPretendReady(const DynInstPtr &inst);
     void moveToWIB(const DynInstPtr &inst, InstSeqNum load);
-    void markSrcReadyByReg(const DynInstPtr &inst, RegIndex flat);
+    void wakeSrc(const DynInstPtr &inst, RegIndex flat);
     void reinsert(const DynInstPtr &inst);
 
     // deadlock - instr waiting to come back

@@ -41,9 +41,7 @@
 
 #include "cpu/o3/inst_queue.hh"
 
-
 #include <algorithm>
-
 #include <limits>
 #include <vector>
 
@@ -52,9 +50,7 @@
 #include "cpu/o3/fu_pool.hh"
 #include "cpu/o3/limits.hh"
 #include "debug/IQ.hh"
-
 #include "debug/WIB.hh"
-
 #include "enums/OpClass.hh"
 #include "params/BaseO3CPU.hh"
 #include "sim/core.hh"
@@ -111,7 +107,6 @@ InstructionQueue::InstructionQueue(CPU *cpu_ptr, IEW *iew_ptr,
     const auto &reg_classes = params.isa[0]->regClasses();
     // Set the number of total physical registers
     // As the vector registers have two addressing modes, they are added twice
-    // 
     numPhysRegs = params.numPhysIntRegs + params.numPhysFloatRegs +
                     params.numPhysVecRegs +
                     params.numPhysVecRegs * (
@@ -127,12 +122,12 @@ InstructionQueue::InstructionQueue(CPU *cpu_ptr, IEW *iew_ptr,
     // Resize the register scoreboard.
     regScoreboard.resize(numPhysRegs);
 
-    // WIB: wait bit - physical reg
+    // makes WIB and sets one wait bit entry per register
     if (params.wibEnable) {
         unsigned wib_size = params.wibSize ? params.wibSize
                                            : params.numROBEntries;
         wib = std::make_unique<WIB>(wib_size);
-        waitOn.assign(numPhysRegs, 0);
+        waitBits.assign(numPhysRegs, 0);
     }
 
     //Initialize Mem Dependence Units
@@ -626,9 +621,7 @@ InstructionQueue::insert(const DynInstPtr &new_inst)
 
     if (new_inst->isMemRef()) {
         memDepUnit[new_inst->threadNumber].insert(new_inst);
-        // WIB: mem instructions - wait bits on ins
-        if (wib)
-            addIfPretendReady(new_inst);
+        if (wib) addIfPretendReady(new_inst);
     } else {
         addIfReady(new_inst);
     }
@@ -814,32 +807,7 @@ InstructionQueue::scheduleReadyInsts()
     ListOrderIt order_it = listOrder.begin();
     ListOrderIt order_end_it = listOrder.end();
 
-    wibMoves = 0;
-    // WIB: Pretent ready behaviour
-    auto can_move = [this] { return !pretendReady.empty() && !wib->full(); };
-
-    while (total_issued < totalWidth &&
-           (order_it != order_end_it || can_move())) {
-
-        // pretend ready older than oldest ready
-        if (can_move() &&
-            (order_it == order_end_it ||
-             pretendReady.top()->seqNum < (*order_it).oldestInst)) {
-            DynInstPtr inst = pretendReady.top();
-            pretendReady.pop();
-            inst->onPretendList = false;
-            // recheck in case list is stale
-            if (inst->isInIQ() && !inst->isIssued() && !inst->isSquashed() &&
-                !inst->readyToIssue()) {
-                InstSeqNum load = pretendLoad(inst);
-                if (load) {
-                    moveToWIB(inst, load);
-                    ++total_issued;
-                }
-            }
-            continue;
-        }
-
+    while (total_issued < totalWidth && order_it != order_end_it) {
         OpClass op_class = (*order_it).queueType;
 
         assert(!readyInsts[op_class].empty());
@@ -966,6 +934,21 @@ InstructionQueue::scheduleReadyInsts()
             ++order_it;
         }
     }
+    // issue pretend ready instrs in leftover slots after ready instrs (WiB)
+    wibMoves = 0;
+    while (total_issued < totalWidth && !pretendReady.empty()
+           && !wib->full()) {
+        DynInstPtr inst = pretendReady.top();
+        pretendReady.pop();
+        inst->onPretendList = false;
+        if (inst->isInIQ() && !inst->isSquashed()) {
+            InstSeqNum load = pretendLoad(inst);
+            if (load) {
+                moveToWIB(inst, load);
+                total_issued++;
+            }
+        }
+    }
 
     // deadlock logic, instr waiting to come back
     if (wib) {
@@ -1052,10 +1035,10 @@ InstructionQueue::wakeDependents(const DynInstPtr &completed_inst)
 
     assert(!completed_inst->isSquashed());
 
-    // when miss load reurn
+    // clear wait bits and release dependent instructions
+    // waiting on returned missed load (WiB)
     if (wib && completed_inst->wibMissed) {
         completed_inst->wibMissed = false;
-        // clear wait annd instr release
         for (int i = 0; i < completed_inst->numDestRegs(); i++)
             clearWait(completed_inst->renamedDestIdx(i));
         wib->loadCompleted(completed_inst->seqNum);
@@ -1125,11 +1108,9 @@ InstructionQueue::wakeDependents(const DynInstPtr &completed_inst)
             // ready.  However that would mean that the dependency
             // graph entries would need to hold the src_reg_idx.
 
-            // WIB: record which src ready
-            if (wib)
-                markSrcReadyByReg(dep_inst, dest_reg->flatIndex());
-            else
-                dep_inst->markSrcRegReady();
+            // record which source is ready (WiB)
+            if (wib) wakeSrc(dep_inst, dest_reg->flatIndex());
+            else dep_inst->markSrcRegReady();
 
             addIfReady(dep_inst);
 
@@ -1551,9 +1532,7 @@ InstructionQueue::addIfReady(const DynInstPtr &inst)
             listOrder.erase(readyIt[op_class]);
             addToOrderList(op_class);
         }
-
     } else if (wib) {
-        // WIB: if every source waiting on miss
         addIfPretendReady(inst);
     }
 }
@@ -1690,48 +1669,55 @@ InstructionQueue::dumpInsts()
     }
 }
 
-//// WIB    ////
-void
-InstructionQueue::loadMissed(const DynInstPtr &load)
-{
-    if (!wib || load->wibMissed || load->isSquashed())
-        return;   //split load twice 
+// WIB functions
+
+// missed loads' destination registers get wait bits
+void InstructionQueue::loadMissed(const DynInstPtr &load) {
+    if (!wib || load->wibMissed || load->isSquashed()) return;
+
+    // free bit vectors of loads that returned or were squashed
+    for (size_t i = 0; i < bitVector.size(); i++) {
+        if (!bitVector[i]->wibMissed || bitVector[i]->isSquashed()) {
+            bitVector.erase(bitVector.begin() + i);
+            i--;
+        }
+    }
+
+    if (bitVector.size() >= numBitVecs) return;
+
+    bitVector.push_back(load);
+
     load->wibMissed = true;
     wib->loadMissed(load->seqNum);
     ++wibStats.loadMisses;
-    DPRINTF(WIB, "[sn:%llu] missed in the L1 D-cache\n", load->seqNum);
-    for (int i = 0; i < load->numDestRegs(); i++)
+
+    for (int i = 0; i < load->numDestRegs(); i++) {
         setWait(load->renamedDestIdx(i), load->seqNum);
+    }
 }
 
-// sets wait bit to wake consumers in IQ
-void
-InstructionQueue::setWait(PhysRegIdPtr reg, InstSeqNum load)
-{
-    if (reg->isFixedMapping())
-        return;
-    waitOn[reg->flatIndex()] = load;
-    dependGraph.forEachDependent(reg->flatIndex(),
-        [this](const DynInstPtr &c) { addIfPretendReady(c); });
+// Sets wait bit and wakes consumers in the IQ
+void InstructionQueue::setWait(PhysRegIdPtr reg, InstSeqNum load) {
+    if (reg->isFixedMapping()) return;
+
+    waitBits[reg->flatIndex()] = load;
+    for (const DynInstPtr &consumer :
+         dependGraph.dependentsOf(reg->flatIndex())) {
+        addIfPretendReady(consumer);
+    }
 }
 
-void
-InstructionQueue::clearWait(PhysRegIdPtr reg)
-{
-    if (!reg->isFixedMapping())
-        waitOn[reg->flatIndex()] = 0;
+void InstructionQueue::clearWait(PhysRegIdPtr reg) {
+    if (!reg->isFixedMapping()) waitBits[reg->flatIndex()] = 0;
 }
 
-// if sources ready or 0
-InstSeqNum
-InstructionQueue::pretendLoad(const DynInstPtr &inst) const
-{
+// goes through the sources and skips ready ones
+InstSeqNum InstructionQueue::pretendLoad(const DynInstPtr &inst) const {
     InstSeqNum load = 0;
     for (int i = 0; i < inst->numSrcRegs(); i++) {
-        PhysRegIdPtr reg = inst->renamedSrcIdx(i);
-        if (inst->readySrcIdx(i) || reg->isFixedMapping())
+        if (inst->readySrcIdx(i))
             continue;
-        InstSeqNum w = waitOn[reg->flatIndex()];
+        InstSeqNum w = waitBits[inst->renamedSrcIdx(i)->flatIndex()];
         if (w == 0)
             return 0;
         if (load == 0)
@@ -1740,35 +1726,21 @@ InstructionQueue::pretendLoad(const DynInstPtr &inst) const
     return load;
 }
 
-void
-InstructionQueue::addIfPretendReady(const DynInstPtr &inst)
-{
-    if (inst->onPretendList || !inst->isInIQ() || inst->isIssued() ||
-        inst->isSquashed() || inst->readyToIssue() ||
-        inst->isNonSpeculative() || inst->isSerializing() ||
-        inst->isReadBarrier() || inst->isWriteBarrier() ||
-        inst->isAtomic() || pretendLoad(inst) == 0) {
-        return;
+// adds to pretend ready list
+void InstructionQueue::addIfPretendReady(const DynInstPtr &inst) {
+    if (!inst->onPretendList && pretendLoad(inst) != 0) {
+        inst->onPretendList = true;
+        pretendReady.push(inst);
     }
-    inst->onPretendList = true;
-    pretendReady.push(inst);
 }
 
-// pretend ready out of IQ 
-void
-InstructionQueue::moveToWIB(const DynInstPtr &inst, InstSeqNum load)
-{
-    DPRINTF(WIB, "[sn:%llu] moves to the WIB (load [sn:%llu])\n",
-            inst->seqNum, load);
-
-    // leave dependany
+// moves from pretend ready list to WiB
+void InstructionQueue::moveToWIB(const DynInstPtr &inst, InstSeqNum load) {
     for (int i = 0; i < inst->numSrcRegs(); i++) {
-        PhysRegIdPtr reg = inst->renamedSrcIdx(i);
-        // put it back
-        if (!inst->readySrcIdx(i) && !reg->isFixedMapping())
-            dependGraph.remove(reg->flatIndex(), inst);
+        if (!inst->readySrcIdx(i)) {
+            dependGraph.remove(inst->renamedSrcIdx(i)->flatIndex(), inst);
+        }
     }
-
     // free IQ entry
     inst->clearInIQ();
     releaseIQEntry();
@@ -1776,28 +1748,24 @@ InstructionQueue::moveToWIB(const DynInstPtr &inst, InstSeqNum load)
 
     inst->inWIB = true;
     wib->insert(inst, load);
-    ++wibMoves;
+    wibMoves++;
     ++wibStats.instsMoved;
 
-    // results same miss - consumers follow
-    for (int i = 0; i < inst->numDestRegs(); i++)
+    // consumers follow
+    for (int i = 0; i < inst->numDestRegs(); i++) {
         setWait(inst->renamedDestIdx(i), load);
+    }
 }
 
-// mark source ready by register
-void
-InstructionQueue::markSrcReadyByReg(const DynInstPtr &inst, RegIndex flat)
+void InstructionQueue::wakeSrc(const DynInstPtr &inst, RegIndex flat)
 {
     for (int i = 0; i < inst->numSrcRegs(); i++) {
-        PhysRegIdPtr reg = inst->renamedSrcIdx(i);
-        if (!inst->readySrcIdx(i) && !reg->isFixedMapping() &&
-            reg->flatIndex() == flat) {
+        if (!inst->readySrcIdx(i) &&
+            inst->renamedSrcIdx(i)->flatIndex() == flat) {
             inst->markSrcRegReady(i);
             return;
         }
     }
-    panic("[sn:%llu] has no unready source for register %d",
-          inst->seqNum, flat);
 }
 
 // iew before dispatch_ 
