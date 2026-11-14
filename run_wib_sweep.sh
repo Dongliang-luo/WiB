@@ -57,6 +57,26 @@
 #   KEEP_GOING  1 = do not stop on failure, default 0
 #   DRY_RUN     1 = print the numbered plan and exit
 #   MEM_SIZE    per-run gem5 memory, e.g. 4GB; empty = auto from cgroup
+#   MEM_BUDGET  resident GB the in-flight runs may add up to, 0 = auto
+#               (MemTotal - MEM_RESERVE). A run waits for budget as well
+#               as for a job slot, because JOBS alone cannot stop the
+#               OOM killer: a gem5 run resides in anything from 150MB to
+#               2.5GB depending only on which benchmark it is.
+#   MEM_RESERVE GB held back from MemTotal for everything else, default 5
+#   BENCH_MB    per-benchmark resident estimate, "<bench>=<mb> ...",
+#               default "bwaves_s=7000 lbm_s=4000 mcf_s=400 nab_s=400
+#               exchange2_s=400". Measured peaks under the 1B
+#               fast-forward are bwaves_s 6038MB, lbm_s 3373MB,
+#               exchange2_s 150MB, mcf_s 146MB, nab_s 134MB, so these
+#               carry headroom. MB and not GB because the light three
+#               are ~150MB: rounding them up to 1GB each would cap
+#               concurrency near MEM_BUDGET instead of at JOBS.
+#   ORDERED     1 = dispatch in strict test-number order. Default 0
+#               lets the dispatcher take the first queued test that
+#               fits the budget now and leave an unaffordable one in
+#               place, so 150MB runs are not stuck behind a 6GB one.
+#               Every test still runs exactly once; only the start
+#               order changes, and the log records it.
 #   MOLD        1 = link with mold when it is on PATH, default 1
 #   FF          1 = pass --enable-fast-forward (forces 1B + 100M).
 #               0 = omit it so --ff-instructions / --sim-instructions
@@ -102,6 +122,13 @@ SKIP_DONE=${SKIP_DONE:-1}
 KEEP_GOING=${KEEP_GOING:-0}
 DRY_RUN=${DRY_RUN:-0}
 MEM_SIZE=${MEM_SIZE:-}
+#////
+MEM_BUDGET=${MEM_BUDGET:-0}
+MEM_RESERVE=${MEM_RESERVE:-5}
+BENCH_MB=${BENCH_MB:-"bwaves_s=7000 lbm_s=4000 mcf_s=400 nab_s=400 exchange2_s=400"}
+BENCH_MB_DEFAULT=${BENCH_MB_DEFAULT:-4000}
+ORDERED=${ORDERED:-0}
+#////
 MOLD=${MOLD:-1}
 FF=${FF:-1}
 PIN=${PIN:-1}
@@ -146,6 +173,34 @@ if [ "$MEMLIMIT" -gt 0 ]; then
 fi
 MEM_ARGS=()
 [ -n "$MEM_SIZE" ] && MEM_ARGS=(--mem-size "$MEM_SIZE")
+
+#////
+# Real memory, not the cgroup and not --mem-size. In Docker the cgroup
+# limit is usually absent, so the block above reads "unlimited" while the
+# actual ceiling is the VM RAM one level up; and --mem-size is simulated
+# memory, which says nothing about what a run resides in. What the OOM
+# killer acts on is RSS, and RSS is per benchmark: lbm_s and bwaves_s hold
+# about 2.5GB each once they are into the fast-forward, while exchange2_s
+# and nab_s stay under 200MB. Running JOBS of the heavy ones at once is
+# what takes a process out with exit 137, so a run is admitted against a
+# GB budget as well as against the job count.
+MEM_TOTAL_GB=$(awk '/^MemTotal:/ { print int($2 / 1048576) }' /proc/meminfo 2>/dev/null)
+MEM_TOTAL_GB=${MEM_TOTAL_GB:-0}
+if [ "$MEM_BUDGET" = "0" ] && [ "$MEM_TOTAL_GB" -gt 0 ]; then
+  MEM_BUDGET=$((MEM_TOTAL_GB - MEM_RESERVE))
+  [ "$MEM_BUDGET" -lt 4 ] && MEM_BUDGET=4
+fi
+
+# Expected resident MB for one run of a benchmark.
+bench_mb() {
+  local kv
+  for kv in $BENCH_MB; do
+    if [ "${kv%%=*}" = "$1" ]; then printf %s "${kv#*=}"; return; fi
+  done
+  printf %s "$BENCH_MB_DEFAULT"
+}
+MEM_BUDGET_MB=$((MEM_BUDGET * 1024))
+#////
 
 FF_ARGS=()
 [ "$FF" = "1" ] && FF_ARGS=(--enable-fast-forward)
@@ -206,7 +261,10 @@ say "=============================================================="
 say "label      $LABEL"
 say "started    $(date '+%F %T')"
 say "host       $(hostname 2>/dev/null) / $NPROC cores"
-say "memory     $MEMNOTE"
+#////
+say "memory     ${MEM_TOTAL_GB}GB total, budget ${MEM_BUDGET}GB (reserve ${MEM_RESERVE}GB), cgroup $MEMNOTE"
+say "bench mb   $BENCH_MB"
+#////
 say "git        $(git rev-parse --short HEAD 2>/dev/null) $(git rev-parse --abbrev-ref HEAD 2>/dev/null)$DIRTY"
 say "extra      ${EXTRA[*]:-none}"
 say "fastfwd    $( [ "$FF" = "1" ] && echo "--enable-fast-forward (1B + 100M, overrides any -ff/-sim in extra)" || echo "off (extra args control it)" )"
@@ -368,6 +426,16 @@ dump_failure() {
     tail -40 "$d/$f" | tee -a "$LOG"
   done
   say "=============================================================="
+  #////
+  # 137 is SIGKILL, which here means the Linux OOM killer, not gem5.
+  if [ "$rc" = "137" ]; then
+    say ""
+    say "exit 137 is SIGKILL: this run was almost certainly killed for"
+    say "memory. ${MEM_TOTAL_GB}GB total, budget ${MEM_BUDGET}GB, this"
+    say "bench budgeted $(bench_mb "${TBENCH[$i]}")MB. Lower JOBS, lower"
+    say "MEM_BUDGET, or raise this bench weight in BENCH_MB."
+  fi
+  #////
   say "Resume after fixing:   START_AT=${TNUM[$i]} BUILD=0 $0 $LABEL"
   say "Re-run just this test: ONLY=${TNUM[$i]} BUILD=0 $0 $LABEL"
 }
@@ -421,28 +489,75 @@ reap() {
 
 active() { local c=0 p; for p in "${PIDS[@]}"; do [ -n "$p" ] && c=$((c + 1)); done; printf '%s' "$c"; }
 
+#////
+# Budgeted MB of the runs still in flight.
+inflight_mb() {
+  local g=0 j
+  for j in "${!PIDS[@]}"; do
+    [ -n "${PIDS[$j]}" ] && g=$((g + ${TMB[${PSLOT[$j]}]}))
+  done
+  printf '%s' "$g"
+}
+#////
+
 launched=0; skipped=0; ok=0
+
+#////
+# Eligibility first, dispatch second. The dispatcher has to be able to
+# look past a test it cannot afford yet, and it cannot do that while the
+# filtering is interleaved with the launching.
+QUEUE=()
+TMB=()
 for i in $(seq 0 $((TOTAL - 1))); do
+  TMB+=("$(bench_mb "${TBENCH[$i]}")")
   t=${TNUM[$i]}
   [ "$t" -lt "$START_AT" ] && continue
   [ "$t" -gt "$END_AT" ] && continue
-  #////
   if [ -n "$ONLY" ] && ! in_spec "$t" "$ONLY"; then continue; fi
   if [ -n "$SKIP" ] && in_spec "$t" "$SKIP"; then
     say "[skip] #$t ${TARM[$i]}/${TBENCH[$i]} excluded by SKIP=$SKIP"
     skipped=$((skipped + 1)); continue
   fi
-  #////
   d=$OUT/${TARM[$i]}/${TBENCH[$i]}
   if [ "$SKIP_DONE" = "1" ] && [ -s "$d/stats.txt" ] && [ "$(cat "$d/exit_code" 2>/dev/null)" = "0" ]; then
     say "[skip] #$t ${TARM[$i]}/${TBENCH[$i]} already done"
     skipped=$((skipped + 1)); continue
   fi
-  while [ "$(active)" -ge "$JOBS" ]; do
-    reap || break 2
-    sleep 2
-  done
+  QUEUE+=("$i")
+done
+say "queued     ${#QUEUE[@]} test(s), $skipped skipped, order $( [ "$ORDERED" = "1" ] && printf strict || printf 'first-that-fits' )"
+
+# A test is admitted when there is a job slot and the budget covers its
+# benchmark. The "held -gt 0" guard means a run always starts when
+# nothing else holds memory, so a benchmark heavier than the whole
+# budget still runs instead of deadlocking the sweep.
+fits() { # <active> <held-mb> <need-mb>
+  [ "$1" -ge "$JOBS" ] && return 1
+  [ "$2" -gt 0 ] && [ "$MEM_BUDGET_MB" -gt 0 ] &&
+    [ $(($2 + $3)) -gt "$MEM_BUDGET_MB" ] && return 1
+  return 0
+}
+
+while [ "${#QUEUE[@]}" -gt 0 ]; do
   if [ "$FAILED" = "1" ] && [ "$KEEP_GOING" != "1" ]; then break; fi
+  a=$(active)
+  held=$(inflight_mb)
+  pick=-1
+  for q in "${!QUEUE[@]}"; do
+    if fits "$a" "$held" "${TMB[${QUEUE[$q]}]}"; then pick=$q; break; fi
+    [ "$ORDERED" = "1" ] && break
+  done
+  if [ "$pick" -lt 0 ]; then
+    reap || break
+    sleep 2
+    continue
+  fi
+  i=${QUEUE[$pick]}
+  unset "QUEUE[$pick]"
+  QUEUE=("${QUEUE[@]+${QUEUE[@]}}")
+  t=${TNUM[$i]}
+  d=$OUT/${TARM[$i]}/${TBENCH[$i]}
+  #////
   mkdir -p "$d"; rm -f "$d/exit_code" "$d/rss_kb"
   CORE=$(pick_core)
   PRE=()
