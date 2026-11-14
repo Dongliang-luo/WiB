@@ -316,3 +316,11 @@ queued     117 test(s), 33 skipped, order first-that-fits
 [run ] #56/450 rob256_wib1024_iq128/lbm_s  core=5  02:27:15
 [ok  ] #48 rob256_wib1024_iq32/bwaves_s  ipc=0.593770  peakRSS=6039MB
 [run ] #53/450 rob256_wib1024_iq64/bwaves_s  core=7  02:30:25
+[ok  ] #84 rob256_wib4096_iq64/exchange2_s  ipc=1.422852  peakRSS=159MB
+[run ] #85/450 rob256_wib4096_iq64/nab_s  core=13  02:33:15
+[ok  ] #56 rob256_wib1024_iq128/lbm_s  ipc=0.343790  peakRSS=3379MB
+[run ] #61/450 rob256_wib2048_iq32/lbm_s  core=5  02:47:00
+[ok  ] #82 rob256_wib4096_iq64/mcf_s  ipc=0.136951  peakRSS=171MB
+[run ] #87/450 rob256_wib4096_iq128/mcf_s  core=19  02:47:54
+[ok  ] #53 rob256_wib1024_iq64/bwaves_s  ipc=0.619311  peakRSS=6039MB
+[run ] #58/450 rob256_wib1024_iq128/bwaves_s  core=7  02:50:30

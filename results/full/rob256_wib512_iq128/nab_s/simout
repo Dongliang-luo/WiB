@@ -35,3 +35,6 @@ Applying Table 1 specifications to switch CPU 0...
   Configured switch CPU 0: issue=12, ROB=256, IQ=128
   WIB: True, WIB size: 512, LQ/SQ=256, intRegs=384, fpRegs=384
 Switch at instruction count:1000000000
+Switched CPUS @ tick 455632055000
+switching cpus
+**** REAL SIMULATION ****

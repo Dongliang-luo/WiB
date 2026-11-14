@@ -35,3 +35,7 @@ Applying Table 1 specifications to switch CPU 0...
   Configured switch CPU 0: issue=12, ROB=256, IQ=64
   WIB: True, WIB size: 4096, LQ/SQ=2048, intRegs=384, fpRegs=384
 Switch at instruction count:1000000000
+Switched CPUS @ tick 1064957194000
+switching cpus
+**** REAL SIMULATION ****
+Exiting @ tick 1430051324000 because a thread reached the max instruction count
