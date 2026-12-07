@@ -1,5 +1,3 @@
-
-
 import argparse
 import sys
 import os
@@ -22,6 +20,7 @@ from common import MemConfig
 from common.FileSystemConfig import config_filesystem
 from common.Caches import *
 from common.cpu2000 import *
+from common import HostGlibc
 
 import spec2k6_spec2k17
 
@@ -166,6 +165,12 @@ parser.add_argument("--disable-victim-cache", action='store_false', dest='victim
                     help="Disable victim cache (2-level: L1→L2, L2 is 128KB like baseline)")
 parser.set_defaults(victim_cache_enabled=True)  # Default: victim cache ON
 
+# victim cache arguments
+parser.add_argument("--vcache-policy", choices=['victim', 'mostly_excl'],
+                    default='victim')
+parser.add_argument("--vcache-entries", type=int, choices=[16, 64],
+                    default=64)
+
 # Fast-forward and Simulation Control Parameters
 parser.add_argument("--ff-instructions", type=int, default=0,
                     help="Number of instructions to fast-forward (default: 0)")
@@ -199,12 +204,35 @@ elif args.sim_instructions > 0:
     print(f"Pure detailed simulation: {args.sim_instructions:,} instructions")
 
 # Library redirects
-args.redirects = ['/lib64=/package/gcc/8.3.0/lib64']
+def _ensure_lib_redirect_dir():
+    libdir = os.path.expanduser('~/.local/gem5-libs64')
+    os.makedirs(libdir, exist_ok=True)
+
+    src_dir = '/package/gcc/8.3.0/lib64'
+    for name in os.listdir(src_dir):
+        link = os.path.join(libdir, name)
+        if not os.path.lexists(link):
+            try:
+                os.symlink(os.path.join(src_dir, name), link)
+            except FileExistsError:
+                pass
+
+    gfortran3 = os.path.join(libdir, 'libgfortran.so.3')
+    if not os.path.lexists(gfortran3):
+        try:
+            os.symlink('/package/gcc/4.9.4/lib64/libgfortran.so.3', gfortran3)
+        except FileExistsError:
+            pass
+
+    return libdir
+
+args.redirects = ['/lib64=' + _ensure_lib_redirect_dir()]
 
 multiprocesses = []
 numThreads = 1
 
 process = spec2k6_spec2k17.get_process(args, buildEnv['TARGET_ISA'])
+HostGlibc.apply(process, args)
 multiprocesses.append(process)
 
 (CPUClass, test_mem_mode, FutureClass) = Simulation.setCPUClass(args)
@@ -302,8 +330,11 @@ else:
         
         # L2 Cache (Victim Cache): 64 entries, fully-assoc, 1 cycle, mostly_excl
         # This simulates a victim cache between L1 and L3
-        system.l2 = VictimCacheL2(clk_domain=system.cpu_clk_domain)
-        print("L2 (Victim):  4KB (64 entries), fully-assoc, 1 cycle, mostly_excl")
+        vc_entries = args.vcache_entries
+        system.l2 = VictimCacheL2(clk_domain=system.cpu_clk_domain,
+                                  size=f"{vc_entries * args.cacheline_size}B",
+                                  assoc=vc_entries)
+        system.l2.victim_cache = (args.vcache_policy == 'victim')
         
         # Create crossbars for three-level hierarchy
         # L1 ← tol2bus → L2 ← tol3bus → L3 ← membus → Memory
@@ -344,7 +375,7 @@ else:
         if args.victim_cache_enabled:
             # Victim cache config: Send L1 evictions to victim cache
             dcache.writeback_clean = True
-            icache.writeback_clean = False 
+            icache.writeback_clean = (args.vcache_policy == 'victim')
         else:
             # Baseline config: Normal L1 behavior (no writeback of clean lines)
             dcache.writeback_clean = False
@@ -431,5 +462,3 @@ else:
             print(f"Detailed simulation: {args.sim_instructions:,} instructions\n")
     
     Simulation.run(args, root, system, FutureClass)
-
-

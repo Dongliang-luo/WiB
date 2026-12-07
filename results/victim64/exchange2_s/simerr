@@ -1,0 +1,29 @@
+build/ECE565-X86/base/statistics.hh:280: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.
+build/ECE565-X86/base/statistics.hh:280: warn: One of the stats is a legacy stat. Legacy stat is a stat that does not belong to any statistics::Group. Legacy stat is deprecated.
+build/ECE565-X86/base/remote_gdb.cc:381: warn: Sockets disabled, not accepting gdb connections
+build/ECE565-X86/sim/simulate.cc:194: info: Entering event queue @ 0.  Starting simulation...
+build/ECE565-X86/sim/mem_state.cc:443: info: Increasing stack size by one page.
+build/ECE565-X86/sim/syscall_emul.cc:74: warn: ignoring syscall mprotect(...)
+build/ECE565-X86/sim/syscall_emul.cc:74: warn: ignoring syscall mprotect(...)
+build/ECE565-X86/sim/syscall_emul.cc:74: warn: ignoring syscall mprotect(...)
+build/ECE565-X86/sim/syscall_emul.cc:74: warn: ignoring syscall mprotect(...)
+build/ECE565-X86/sim/syscall_emul.cc:74: warn: ignoring syscall mprotect(...)
+build/ECE565-X86/sim/syscall_emul.cc:74: warn: ignoring syscall mprotect(...)
+build/ECE565-X86/sim/syscall_emul.cc:74: warn: ignoring syscall mprotect(...)
+build/ECE565-X86/sim/syscall_emul.cc:74: warn: ignoring syscall mprotect(...)
+build/ECE565-X86/sim/syscall_emul.cc:74: warn: ignoring syscall mprotect(...)
+build/ECE565-X86/sim/syscall_emul.cc:74: warn: ignoring syscall mprotect(...)
+build/ECE565-X86/sim/syscall_emul.cc:85: warn: ignoring syscall rt_sigaction(...)
+      (further warnings will be suppressed)
+build/ECE565-X86/sim/mem_state.cc:443: info: Increasing stack size by one page.
+build/ECE565-X86/sim/mem_state.cc:443: info: Increasing stack size by one page.
+build/ECE565-X86/sim/mem_state.cc:443: info: Increasing stack size by one page.
+build/ECE565-X86/sim/mem_state.cc:443: info: Increasing stack size by one page.
+build/ECE565-X86/sim/mem_state.cc:443: info: Increasing stack size by one page.
+build/ECE565-X86/sim/mem_state.cc:443: info: Increasing stack size by one page.
+build/ECE565-X86/sim/mem_state.cc:443: info: Increasing stack size by one page.
+build/ECE565-X86/sim/mem_state.cc:443: info: Increasing stack size by one page.
+build/ECE565-X86/sim/mem_state.cc:443: info: Increasing stack size by one page.
+build/ECE565-X86/sim/simulate.cc:194: info: Entering event queue @ 1112340534500.  Starting simulation...
+build/ECE565-X86/sim/power_state.cc:105: warn: PowerState: Already in the requested power state, request ignored
+build/ECE565-X86/sim/simulate.cc:194: info: Entering event queue @ 1112340535000.  Starting simulation...

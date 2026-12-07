@@ -101,6 +101,7 @@ BaseCache::BaseCache(const BaseCacheParams &p, unsigned blk_size)
       numTarget(p.tgts_per_mshr),
       forwardSnoops(true),
       clusivity(p.clusivity),
+      victimCache(p.victim_cache),
       isReadOnly(p.is_read_only),
       replaceExpansions(p.replace_expansions),
       moveContractions(p.move_contractions),
@@ -1474,6 +1475,13 @@ BaseCache::access(PacketPtr pkt, CacheBlk *&blk, Cycles &lat,
         satisfyRequest(pkt, blk);
         maintainClusivity(pkt->fromCache(), blk);
 
+        /// dirty hit eviction
+        if (victimCache && pkt->fromCache() && blk->isValid()) {
+            assert(blk->isSet(CacheBlk::DirtyBit));
+            stats.dirtyHitEvictions++;
+            evictBlock(blk, writebacks);
+        }
+
         return true;
     }
 
@@ -2271,6 +2279,8 @@ BaseCache::CacheStats::CacheStats(BaseCache &c)
              "number of data expansions"),
     ADD_STAT(dataContractions, statistics::units::Count::get(),
              "number of data contractions"),
+    ADD_STAT(dirtyHitEvictions, statistics::units::Count::get(),
+             "number of vcache hits on dirty lines written down "),
     cmd(MemCmd::NUM_MEM_CMDS)
 {
     for (int idx = 0; idx < MemCmd::NUM_MEM_CMDS; ++idx)

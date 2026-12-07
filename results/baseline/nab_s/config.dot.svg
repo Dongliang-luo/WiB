@@ -82,47 +82,47 @@
 </g>
 </g>
 <g id="clust17" class="cluster">
+<title>cluster_system_cpu_interrupts</title>
+<g id="a_clust17"><a xlink:title="clk_domain=system.cpu.interrupts.clk_domain&#10;eventq_index=0&#10;int_latency=1000&#10;pio_latency=100000&#10;system=system">
+<path fill="#bab6ae" stroke="#000000" d="M620,-163C620,-163 897,-163 897,-163 903,-163 909,-169 909,-175 909,-175 909,-242 909,-242 909,-248 903,-254 897,-254 897,-254 620,-254 620,-254 614,-254 608,-248 608,-242 608,-242 608,-175 608,-175 608,-169 614,-163 620,-163"/>
+<text text-anchor="middle" x="758.5" y="-238.8" font-family="Arial" font-size="14.00" fill="#000000">interrupts </text>
+<text text-anchor="middle" x="758.5" y="-223.8" font-family="Arial" font-size="14.00" fill="#000000">: X86LocalApic</text>
+</a>
+</g>
+</g>
+<g id="clust19" class="cluster">
 <title>cluster_system_cpu_icache</title>
-<g id="a_clust17"><a xlink:title="addr_ranges=0:18446744073709551615&#10;assoc=4&#10;clk_domain=system.cpu_clk_domain&#10;clusivity=mostly_incl&#10;compressor=Null&#10;data_latency=3&#10;demand_mshr_reserve=1&#10;eventq_index=0&#10;is_read_only=true&#10;max_miss_count=0&#10;move_contractions=true&#10;mshrs=4&#10;power_model=&#10;power_state=system.cpu.icache.power_state&#10;prefetch_on_access=false&#10;prefetch_on_pf_hit=false&#10;prefetcher=Null&#10;&#13;eplace_expansions=true&#10;&#13;eplacement_policy=system.cpu.icache.replacement_policy&#10;&#13;esponse_latency=3&#10;sequential_access=false&#10;size=16384&#10;system=system&#10;tag_latency=3&#10;tags=system.cpu.icache.tags&#10;tgts_per_mshr=20&#10;warmup_percentage=0&#10;write_allocator=Null&#10;write_buffers=8&#10;writeback_clean=true">
+<g id="a_clust19"><a xlink:title="addr_ranges=0:18446744073709551615&#10;assoc=1&#10;clk_domain=system.cpu_clk_domain&#10;clusivity=mostly_incl&#10;compressor=Null&#10;data_latency=2&#10;demand_mshr_reserve=1&#10;eventq_index=0&#10;is_read_only=true&#10;max_miss_count=0&#10;move_contractions=true&#10;mshrs=4&#10;power_model=&#10;power_state=system.cpu.icache.power_state&#10;prefetch_on_access=false&#10;prefetch_on_pf_hit=false&#10;prefetcher=Null&#10;&#13;eplace_expansions=true&#10;&#13;eplacement_policy=system.cpu.icache.replacement_policy&#10;&#13;esponse_latency=2&#10;sequential_access=false&#10;size=16384&#10;system=system&#10;tag_latency=2&#10;tags=system.cpu.icache.tags&#10;tgts_per_mshr=16&#10;warmup_percentage=0&#10;write_allocator=Null&#10;write_buffers=8&#10;writeback_clean=false">
 <path fill="#bab6ae" stroke="#000000" d="M608,-32C608,-32 770,-32 770,-32 776,-32 782,-38 782,-44 782,-44 782,-111 782,-111 782,-117 776,-123 770,-123 770,-123 608,-123 608,-123 602,-123 596,-117 596,-111 596,-111 596,-44 596,-44 596,-38 602,-32 608,-32"/>
 <text text-anchor="middle" x="689" y="-107.8" font-family="Arial" font-size="14.00" fill="#000000">icache </text>
-<text text-anchor="middle" x="689" y="-92.8" font-family="Arial" font-size="14.00" fill="#000000">: L1_ICache</text>
+<text text-anchor="middle" x="689" y="-92.8" font-family="Arial" font-size="14.00" fill="#000000">: VictimL1ICache</text>
 </a>
 </g>
 </g>
-<g id="clust23" class="cluster">
+<g id="clust25" class="cluster">
 <title>cluster_system_cpu_dcache</title>
-<g id="a_clust23"><a xlink:title="addr_ranges=0:18446744073709551615&#10;assoc=4&#10;clk_domain=system.cpu_clk_domain&#10;clusivity=mostly_incl&#10;compressor=Null&#10;data_latency=3&#10;demand_mshr_reserve=1&#10;eventq_index=0&#10;is_read_only=false&#10;max_miss_count=0&#10;move_contractions=true&#10;mshrs=4&#10;power_model=&#10;power_state=system.cpu.dcache.power_state&#10;prefetch_on_access=false&#10;prefetch_on_pf_hit=false&#10;prefetcher=Null&#10;&#13;eplace_expansions=true&#10;&#13;eplacement_policy=system.cpu.dcache.replacement_policy&#10;&#13;esponse_latency=3&#10;sequential_access=false&#10;size=16384&#10;system=system&#10;tag_latency=3&#10;tags=system.cpu.dcache.tags&#10;tgts_per_mshr=20&#10;warmup_percentage=0&#10;write_allocator=Null&#10;write_buffers=8&#10;writeback_clean=false">
+<g id="a_clust25"><a xlink:title="addr_ranges=0:18446744073709551615&#10;assoc=1&#10;clk_domain=system.cpu_clk_domain&#10;clusivity=mostly_incl&#10;compressor=Null&#10;data_latency=2&#10;demand_mshr_reserve=1&#10;eventq_index=0&#10;is_read_only=false&#10;max_miss_count=0&#10;move_contractions=true&#10;mshrs=4&#10;power_model=&#10;power_state=system.cpu.dcache.power_state&#10;prefetch_on_access=false&#10;prefetch_on_pf_hit=false&#10;prefetcher=Null&#10;&#13;eplace_expansions=true&#10;&#13;eplacement_policy=system.cpu.dcache.replacement_policy&#10;&#13;esponse_latency=2&#10;sequential_access=false&#10;size=16384&#10;system=system&#10;tag_latency=2&#10;tags=system.cpu.dcache.tags&#10;tgts_per_mshr=16&#10;warmup_percentage=0&#10;write_allocator=Null&#10;write_buffers=8&#10;writeback_clean=false">
 <path fill="#bab6ae" stroke="#000000" d="M414,-32C414,-32 576,-32 576,-32 582,-32 588,-38 588,-44 588,-44 588,-111 588,-111 588,-117 582,-123 576,-123 576,-123 414,-123 414,-123 408,-123 402,-117 402,-111 402,-111 402,-44 402,-44 402,-38 408,-32 414,-32"/>
 <text text-anchor="middle" x="495" y="-107.8" font-family="Arial" font-size="14.00" fill="#000000">dcache </text>
-<text text-anchor="middle" x="495" y="-92.8" font-family="Arial" font-size="14.00" fill="#000000">: L1_DCache</text>
+<text text-anchor="middle" x="495" y="-92.8" font-family="Arial" font-size="14.00" fill="#000000">: VictimL1DCache</text>
 </a>
 </g>
 </g>
-<g id="clust29" class="cluster">
+<g id="clust31" class="cluster">
 <title>cluster_system_cpu_itb_walker_cache</title>
-<g id="a_clust29"><a xlink:title="addr_ranges=0:18446744073709551615&#10;assoc=2&#10;clk_domain=system.cpu_clk_domain&#10;clusivity=mostly_incl&#10;compressor=Null&#10;data_latency=2&#10;demand_mshr_reserve=1&#10;eventq_index=0&#10;is_read_only=false&#10;max_miss_count=0&#10;move_contractions=true&#10;mshrs=10&#10;power_model=&#10;power_state=system.cpu.itb_walker_cache.power_state&#10;prefetch_on_access=false&#10;prefetch_on_pf_hit=false&#10;prefetcher=Null&#10;&#13;eplace_expansions=true&#10;&#13;eplacement_policy=system.cpu.itb_walker_cache.replacement_policy&#10;&#13;esponse_latency=2&#10;sequential_access=false&#10;size=1024&#10;system=system&#10;tag_latency=2&#10;tags=system.cpu.itb_walker_cache.tags&#10;tgts_per_mshr=12&#10;warmup_percentage=0&#10;write_allocator=Null&#10;write_buffers=8&#10;writeback_clean=false">
+<g id="a_clust31"><a xlink:title="addr_ranges=0:18446744073709551615&#10;assoc=2&#10;clk_domain=system.cpu_clk_domain&#10;clusivity=mostly_incl&#10;compressor=Null&#10;data_latency=2&#10;demand_mshr_reserve=1&#10;eventq_index=0&#10;is_read_only=false&#10;max_miss_count=0&#10;move_contractions=true&#10;mshrs=10&#10;power_model=&#10;power_state=system.cpu.itb_walker_cache.power_state&#10;prefetch_on_access=false&#10;prefetch_on_pf_hit=false&#10;prefetcher=Null&#10;&#13;eplace_expansions=true&#10;&#13;eplacement_policy=system.cpu.itb_walker_cache.replacement_policy&#10;&#13;esponse_latency=2&#10;sequential_access=false&#10;size=1024&#10;system=system&#10;tag_latency=2&#10;tags=system.cpu.itb_walker_cache.tags&#10;tgts_per_mshr=12&#10;warmup_percentage=0&#10;write_allocator=Null&#10;write_buffers=8&#10;writeback_clean=false">
 <path fill="#bab6ae" stroke="#000000" d="M810,-32C810,-32 972,-32 972,-32 978,-32 984,-38 984,-44 984,-44 984,-111 984,-111 984,-117 978,-123 972,-123 972,-123 810,-123 810,-123 804,-123 798,-117 798,-111 798,-111 798,-44 798,-44 798,-38 804,-32 810,-32"/>
 <text text-anchor="middle" x="891" y="-107.8" font-family="Arial" font-size="14.00" fill="#000000">itb_walker_cache </text>
 <text text-anchor="middle" x="891" y="-92.8" font-family="Arial" font-size="14.00" fill="#000000">: PageTableWalkerCache</text>
 </a>
 </g>
 </g>
-<g id="clust35" class="cluster">
+<g id="clust37" class="cluster">
 <title>cluster_system_cpu_dtb_walker_cache</title>
-<g id="a_clust35"><a xlink:title="addr_ranges=0:18446744073709551615&#10;assoc=2&#10;clk_domain=system.cpu_clk_domain&#10;clusivity=mostly_incl&#10;compressor=Null&#10;data_latency=2&#10;demand_mshr_reserve=1&#10;eventq_index=0&#10;is_read_only=false&#10;max_miss_count=0&#10;move_contractions=true&#10;mshrs=10&#10;power_model=&#10;power_state=system.cpu.dtb_walker_cache.power_state&#10;prefetch_on_access=false&#10;prefetch_on_pf_hit=false&#10;prefetcher=Null&#10;&#13;eplace_expansions=true&#10;&#13;eplacement_policy=system.cpu.dtb_walker_cache.replacement_policy&#10;&#13;esponse_latency=2&#10;sequential_access=false&#10;size=1024&#10;system=system&#10;tag_latency=2&#10;tags=system.cpu.dtb_walker_cache.tags&#10;tgts_per_mshr=12&#10;warmup_percentage=0&#10;write_allocator=Null&#10;write_buffers=8&#10;writeback_clean=false">
+<g id="a_clust37"><a xlink:title="addr_ranges=0:18446744073709551615&#10;assoc=2&#10;clk_domain=system.cpu_clk_domain&#10;clusivity=mostly_incl&#10;compressor=Null&#10;data_latency=2&#10;demand_mshr_reserve=1&#10;eventq_index=0&#10;is_read_only=false&#10;max_miss_count=0&#10;move_contractions=true&#10;mshrs=10&#10;power_model=&#10;power_state=system.cpu.dtb_walker_cache.power_state&#10;prefetch_on_access=false&#10;prefetch_on_pf_hit=false&#10;prefetcher=Null&#10;&#13;eplace_expansions=true&#10;&#13;eplacement_policy=system.cpu.dtb_walker_cache.replacement_policy&#10;&#13;esponse_latency=2&#10;sequential_access=false&#10;size=1024&#10;system=system&#10;tag_latency=2&#10;tags=system.cpu.dtb_walker_cache.tags&#10;tgts_per_mshr=12&#10;warmup_percentage=0&#10;write_allocator=Null&#10;write_buffers=8&#10;writeback_clean=false">
 <path fill="#bab6ae" stroke="#000000" d="M1008,-32C1008,-32 1170,-32 1170,-32 1176,-32 1182,-38 1182,-44 1182,-44 1182,-111 1182,-111 1182,-117 1176,-123 1170,-123 1170,-123 1008,-123 1008,-123 1002,-123 996,-117 996,-111 996,-111 996,-44 996,-44 996,-38 1002,-32 1008,-32"/>
 <text text-anchor="middle" x="1089" y="-107.8" font-family="Arial" font-size="14.00" fill="#000000">dtb_walker_cache </text>
 <text text-anchor="middle" x="1089" y="-92.8" font-family="Arial" font-size="14.00" fill="#000000">: PageTableWalkerCache</text>
-</a>
-</g>
-</g>
-<g id="clust41" class="cluster">
-<title>cluster_system_cpu_interrupts</title>
-<g id="a_clust41"><a xlink:title="clk_domain=system.cpu.interrupts.clk_domain&#10;eventq_index=0&#10;int_latency=1000&#10;pio_latency=100000&#10;system=system">
-<path fill="#bab6ae" stroke="#000000" d="M620,-163C620,-163 897,-163 897,-163 903,-163 909,-169 909,-175 909,-175 909,-242 909,-242 909,-248 903,-254 897,-254 897,-254 620,-254 620,-254 614,-254 608,-248 608,-242 608,-242 608,-175 608,-175 608,-169 614,-163 620,-163"/>
-<text text-anchor="middle" x="758.5" y="-238.8" font-family="Arial" font-size="14.00" fill="#000000">interrupts </text>
-<text text-anchor="middle" x="758.5" y="-223.8" font-family="Arial" font-size="14.00" fill="#000000">: X86LocalApic</text>
 </a>
 </g>
 </g>
@@ -137,10 +137,10 @@
 </g>
 <g id="clust50" class="cluster">
 <title>cluster_system_l2</title>
-<g id="a_clust50"><a xlink:title="addr_ranges=0:18446744073709551615&#10;assoc=4&#10;clk_domain=system.cpu_clk_domain&#10;clusivity=mostly_incl&#10;compressor=Null&#10;data_latency=9&#10;demand_mshr_reserve=1&#10;eventq_index=0&#10;is_read_only=false&#10;max_miss_count=0&#10;move_contractions=true&#10;mshrs=20&#10;power_model=&#10;power_state=system.l2.power_state&#10;prefetch_on_access=false&#10;prefetch_on_pf_hit=false&#10;prefetcher=Null&#10;&#13;eplace_expansions=true&#10;&#13;eplacement_policy=system.l2.replacement_policy&#10;&#13;esponse_latency=9&#10;sequential_access=false&#10;size=131072&#10;system=system&#10;tag_latency=9&#10;tags=system.l2.tags&#10;tgts_per_mshr=12&#10;warmup_percentage=0&#10;write_allocator=Null&#10;write_buffers=8&#10;writeback_clean=false">
+<g id="a_clust50"><a xlink:title="addr_ranges=0:18446744073709551615&#10;assoc=4&#10;clk_domain=system.cpu_clk_domain&#10;clusivity=mostly_incl&#10;compressor=Null&#10;data_latency=20&#10;demand_mshr_reserve=1&#10;eventq_index=0&#10;is_read_only=false&#10;max_miss_count=0&#10;move_contractions=true&#10;mshrs=20&#10;power_model=&#10;power_state=system.l2.power_state&#10;prefetch_on_access=false&#10;prefetch_on_pf_hit=false&#10;prefetcher=Null&#10;&#13;eplace_expansions=true&#10;&#13;eplacement_policy=system.l2.replacement_policy&#10;&#13;esponse_latency=20&#10;sequential_access=false&#10;size=131072&#10;system=system&#10;tag_latency=20&#10;tags=system.l2.tags&#10;tgts_per_mshr=12&#10;warmup_percentage=0&#10;write_allocator=Null&#10;write_buffers=8&#10;writeback_clean=false">
 <path fill="#bab6ae" stroke="#000000" d="M49,-32C49,-32 211,-32 211,-32 217,-32 223,-38 223,-44 223,-44 223,-111 223,-111 223,-117 217,-123 211,-123 211,-123 49,-123 49,-123 43,-123 37,-117 37,-111 37,-111 37,-44 37,-44 37,-38 43,-32 49,-32"/>
 <text text-anchor="middle" x="130" y="-107.8" font-family="Arial" font-size="14.00" fill="#000000">l2 </text>
-<text text-anchor="middle" x="130" y="-92.8" font-family="Arial" font-size="14.00" fill="#000000">: L2Cache</text>
+<text text-anchor="middle" x="130" y="-92.8" font-family="Arial" font-size="14.00" fill="#000000">: RealL2CacheL3</text>
 </a>
 </g>
 </g>
@@ -155,7 +155,7 @@
 </g>
 <g id="clust59" class="cluster">
 <title>cluster_system_mem_ctrls</title>
-<g id="a_clust59"><a xlink:title="clk_domain=system.clk_domain&#10;command_window=10000&#10;dram=system.mem_ctrls.dram&#10;eventq_index=0&#10;mem_sched_policy=frfcfs&#10;min_reads_per_switch=16&#10;min_writes_per_switch=16&#10;power_model=&#10;power_state=system.mem_ctrls.power_state&#10;qos_policy=Null&#10;qos_priorities=1&#10;qos_priority_escalation=false&#10;qos_q_policy=fifo&#10;qos_requestors= &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#10;qos_syncro_scheduler=false&#10;qos_turnaround_policy=Null&#10;static_backend_latency=100000&#10;static_frontend_latency=100000&#10;system=system&#10;write_high_thresh_perc=85&#10;write_low_thresh_perc=50">
+<g id="a_clust59"><a xlink:title="clk_domain=system.clk_domain&#10;command_window=10000&#10;dram=system.mem_ctrls.dram&#10;eventq_index=0&#10;mem_sched_policy=frfcfs&#10;min_reads_per_switch=16&#10;min_writes_per_switch=16&#10;power_model=&#10;power_state=system.mem_ctrls.power_state&#10;qos_policy=Null&#10;qos_priorities=1&#10;qos_priority_escalation=false&#10;qos_q_policy=fifo&#10;qos_requestors= &#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#160;&#10;qos_syncro_scheduler=false&#10;qos_turnaround_policy=Null&#10;static_backend_latency=75000&#10;static_frontend_latency=75000&#10;system=system&#10;write_high_thresh_perc=85&#10;write_low_thresh_perc=50">
 <path fill="#bab6ae" stroke="#000000" d="M46,-163C46,-163 106,-163 106,-163 112,-163 118,-169 118,-175 118,-175 118,-242 118,-242 118,-248 112,-254 106,-254 106,-254 46,-254 46,-254 40,-254 34,-248 34,-242 34,-242 34,-175 34,-175 34,-169 40,-163 46,-163"/>
 <text text-anchor="middle" x="76" y="-238.8" font-family="Arial" font-size="14.00" fill="#000000">mem_ctrls </text>
 <text text-anchor="middle" x="76" y="-223.8" font-family="Arial" font-size="14.00" fill="#000000">: MemCtrl</text>
@@ -187,7 +187,7 @@
 <text text-anchor="middle" x="555" y="-185.8" font-family="Arial" font-size="14.00" fill="#000000">icache_port</text>
 </g>
 <!-- system_cpu_icache_cpu_side -->
-<g id="node6" class="node">
+<g id="node9" class="node">
 <title>system_cpu_icache_cpu_side</title>
 <path fill="#94918b" stroke="#000000" d="M714.5,-40.5C714.5,-40.5 761.5,-40.5 761.5,-40.5 767.5,-40.5 773.5,-46.5 773.5,-52.5 773.5,-52.5 773.5,-64.5 773.5,-64.5 773.5,-70.5 767.5,-76.5 761.5,-76.5 761.5,-76.5 714.5,-76.5 714.5,-76.5 708.5,-76.5 702.5,-70.5 702.5,-64.5 702.5,-64.5 702.5,-52.5 702.5,-52.5 702.5,-46.5 708.5,-40.5 714.5,-40.5"/>
 <text text-anchor="middle" x="738" y="-54.8" font-family="Arial" font-size="14.00" fill="#000000">cpu_side</text>
@@ -205,7 +205,7 @@
 <text text-anchor="middle" x="448" y="-185.8" font-family="Arial" font-size="14.00" fill="#000000">dcache_port</text>
 </g>
 <!-- system_cpu_dcache_cpu_side -->
-<g id="node8" class="node">
+<g id="node11" class="node">
 <title>system_cpu_dcache_cpu_side</title>
 <path fill="#94918b" stroke="#000000" d="M520.5,-40.5C520.5,-40.5 567.5,-40.5 567.5,-40.5 573.5,-40.5 579.5,-46.5 579.5,-52.5 579.5,-52.5 579.5,-64.5 579.5,-64.5 579.5,-70.5 573.5,-76.5 567.5,-76.5 567.5,-76.5 520.5,-76.5 520.5,-76.5 514.5,-76.5 508.5,-70.5 508.5,-64.5 508.5,-64.5 508.5,-52.5 508.5,-52.5 508.5,-46.5 514.5,-40.5 520.5,-40.5"/>
 <text text-anchor="middle" x="544" y="-54.8" font-family="Arial" font-size="14.00" fill="#000000">cpu_side</text>
@@ -223,7 +223,7 @@
 <text text-anchor="middle" x="968" y="-185.8" font-family="Arial" font-size="14.00" fill="#000000">port</text>
 </g>
 <!-- system_cpu_itb_walker_cache_cpu_side -->
-<g id="node10" class="node">
+<g id="node13" class="node">
 <title>system_cpu_itb_walker_cache_cpu_side</title>
 <path fill="#94918b" stroke="#000000" d="M916.5,-40.5C916.5,-40.5 963.5,-40.5 963.5,-40.5 969.5,-40.5 975.5,-46.5 975.5,-52.5 975.5,-52.5 975.5,-64.5 975.5,-64.5 975.5,-70.5 969.5,-76.5 963.5,-76.5 963.5,-76.5 916.5,-76.5 916.5,-76.5 910.5,-76.5 904.5,-70.5 904.5,-64.5 904.5,-64.5 904.5,-52.5 904.5,-52.5 904.5,-46.5 910.5,-40.5 916.5,-40.5"/>
 <text text-anchor="middle" x="940" y="-54.8" font-family="Arial" font-size="14.00" fill="#000000">cpu_side</text>
@@ -241,7 +241,7 @@
 <text text-anchor="middle" x="1143" y="-185.8" font-family="Arial" font-size="14.00" fill="#000000">port</text>
 </g>
 <!-- system_cpu_dtb_walker_cache_cpu_side -->
-<g id="node12" class="node">
+<g id="node15" class="node">
 <title>system_cpu_dtb_walker_cache_cpu_side</title>
 <path fill="#94918b" stroke="#000000" d="M1114.5,-40.5C1114.5,-40.5 1161.5,-40.5 1161.5,-40.5 1167.5,-40.5 1173.5,-46.5 1173.5,-52.5 1173.5,-52.5 1173.5,-64.5 1173.5,-64.5 1173.5,-70.5 1167.5,-76.5 1161.5,-76.5 1161.5,-76.5 1114.5,-76.5 1114.5,-76.5 1108.5,-76.5 1102.5,-70.5 1102.5,-64.5 1102.5,-64.5 1102.5,-52.5 1102.5,-52.5 1102.5,-46.5 1108.5,-40.5 1114.5,-40.5"/>
 <text text-anchor="middle" x="1138" y="-54.8" font-family="Arial" font-size="14.00" fill="#000000">cpu_side</text>
@@ -252,47 +252,47 @@
 <path fill="none" stroke="black" d="M1142.34,-171.37C1141.5,-149.78 1140.05,-112.41 1139.06,-86.85"/>
 <polygon fill="black" stroke="black" points="1142.55,-86.56 1138.67,-76.7 1135.56,-86.83 1142.55,-86.56"/>
 </g>
-<!-- system_cpu_icache_mem_side -->
-<g id="node7" class="node">
-<title>system_cpu_icache_mem_side</title>
-<path fill="#94918b" stroke="#000000" d="M616,-40.5C616,-40.5 672,-40.5 672,-40.5 678,-40.5 684,-46.5 684,-52.5 684,-52.5 684,-64.5 684,-64.5 684,-70.5 678,-76.5 672,-76.5 672,-76.5 616,-76.5 616,-76.5 610,-76.5 604,-70.5 604,-64.5 604,-64.5 604,-52.5 604,-52.5 604,-46.5 610,-40.5 616,-40.5"/>
-<text text-anchor="middle" x="644" y="-54.8" font-family="Arial" font-size="14.00" fill="#000000">mem_side</text>
-</g>
-<!-- system_cpu_dcache_mem_side -->
-<g id="node9" class="node">
-<title>system_cpu_dcache_mem_side</title>
-<path fill="#94918b" stroke="#000000" d="M422,-40.5C422,-40.5 478,-40.5 478,-40.5 484,-40.5 490,-46.5 490,-52.5 490,-52.5 490,-64.5 490,-64.5 490,-70.5 484,-76.5 478,-76.5 478,-76.5 422,-76.5 422,-76.5 416,-76.5 410,-70.5 410,-64.5 410,-64.5 410,-52.5 410,-52.5 410,-46.5 416,-40.5 422,-40.5"/>
-<text text-anchor="middle" x="450" y="-54.8" font-family="Arial" font-size="14.00" fill="#000000">mem_side</text>
-</g>
-<!-- system_cpu_itb_walker_cache_mem_side -->
-<g id="node11" class="node">
-<title>system_cpu_itb_walker_cache_mem_side</title>
-<path fill="#94918b" stroke="#000000" d="M818,-40.5C818,-40.5 874,-40.5 874,-40.5 880,-40.5 886,-46.5 886,-52.5 886,-52.5 886,-64.5 886,-64.5 886,-70.5 880,-76.5 874,-76.5 874,-76.5 818,-76.5 818,-76.5 812,-76.5 806,-70.5 806,-64.5 806,-64.5 806,-52.5 806,-52.5 806,-46.5 812,-40.5 818,-40.5"/>
-<text text-anchor="middle" x="846" y="-54.8" font-family="Arial" font-size="14.00" fill="#000000">mem_side</text>
-</g>
-<!-- system_cpu_dtb_walker_cache_mem_side -->
-<g id="node13" class="node">
-<title>system_cpu_dtb_walker_cache_mem_side</title>
-<path fill="#94918b" stroke="#000000" d="M1016,-40.5C1016,-40.5 1072,-40.5 1072,-40.5 1078,-40.5 1084,-46.5 1084,-52.5 1084,-52.5 1084,-64.5 1084,-64.5 1084,-70.5 1078,-76.5 1072,-76.5 1072,-76.5 1016,-76.5 1016,-76.5 1010,-76.5 1004,-70.5 1004,-64.5 1004,-64.5 1004,-52.5 1004,-52.5 1004,-46.5 1010,-40.5 1016,-40.5"/>
-<text text-anchor="middle" x="1044" y="-54.8" font-family="Arial" font-size="14.00" fill="#000000">mem_side</text>
-</g>
 <!-- system_cpu_interrupts_int_requestor -->
-<g id="node14" class="node">
+<g id="node6" class="node">
 <title>system_cpu_interrupts_int_requestor</title>
 <path fill="#94918b" stroke="#000000" d="M628.5,-171.5C628.5,-171.5 699.5,-171.5 699.5,-171.5 705.5,-171.5 711.5,-177.5 711.5,-183.5 711.5,-183.5 711.5,-195.5 711.5,-195.5 711.5,-201.5 705.5,-207.5 699.5,-207.5 699.5,-207.5 628.5,-207.5 628.5,-207.5 622.5,-207.5 616.5,-201.5 616.5,-195.5 616.5,-195.5 616.5,-183.5 616.5,-183.5 616.5,-177.5 622.5,-171.5 628.5,-171.5"/>
 <text text-anchor="middle" x="664" y="-185.8" font-family="Arial" font-size="14.00" fill="#000000">int_requestor</text>
 </g>
 <!-- system_cpu_interrupts_int_responder -->
-<g id="node15" class="node">
+<g id="node7" class="node">
 <title>system_cpu_interrupts_int_responder</title>
 <path fill="#94918b" stroke="#000000" d="M741.5,-171.5C741.5,-171.5 816.5,-171.5 816.5,-171.5 822.5,-171.5 828.5,-177.5 828.5,-183.5 828.5,-183.5 828.5,-195.5 828.5,-195.5 828.5,-201.5 822.5,-207.5 816.5,-207.5 816.5,-207.5 741.5,-207.5 741.5,-207.5 735.5,-207.5 729.5,-201.5 729.5,-195.5 729.5,-195.5 729.5,-183.5 729.5,-183.5 729.5,-177.5 735.5,-171.5 741.5,-171.5"/>
 <text text-anchor="middle" x="779" y="-185.8" font-family="Arial" font-size="14.00" fill="#000000">int_responder</text>
 </g>
 <!-- system_cpu_interrupts_pio -->
-<g id="node16" class="node">
+<g id="node8" class="node">
 <title>system_cpu_interrupts_pio</title>
 <path fill="#94918b" stroke="#000000" d="M859,-171.5C859,-171.5 889,-171.5 889,-171.5 895,-171.5 901,-177.5 901,-183.5 901,-183.5 901,-195.5 901,-195.5 901,-201.5 895,-207.5 889,-207.5 889,-207.5 859,-207.5 859,-207.5 853,-207.5 847,-201.5 847,-195.5 847,-195.5 847,-183.5 847,-183.5 847,-177.5 853,-171.5 859,-171.5"/>
 <text text-anchor="middle" x="874" y="-185.8" font-family="Arial" font-size="14.00" fill="#000000">pio</text>
+</g>
+<!-- system_cpu_icache_mem_side -->
+<g id="node10" class="node">
+<title>system_cpu_icache_mem_side</title>
+<path fill="#94918b" stroke="#000000" d="M616,-40.5C616,-40.5 672,-40.5 672,-40.5 678,-40.5 684,-46.5 684,-52.5 684,-52.5 684,-64.5 684,-64.5 684,-70.5 678,-76.5 672,-76.5 672,-76.5 616,-76.5 616,-76.5 610,-76.5 604,-70.5 604,-64.5 604,-64.5 604,-52.5 604,-52.5 604,-46.5 610,-40.5 616,-40.5"/>
+<text text-anchor="middle" x="644" y="-54.8" font-family="Arial" font-size="14.00" fill="#000000">mem_side</text>
+</g>
+<!-- system_cpu_dcache_mem_side -->
+<g id="node12" class="node">
+<title>system_cpu_dcache_mem_side</title>
+<path fill="#94918b" stroke="#000000" d="M422,-40.5C422,-40.5 478,-40.5 478,-40.5 484,-40.5 490,-46.5 490,-52.5 490,-52.5 490,-64.5 490,-64.5 490,-70.5 484,-76.5 478,-76.5 478,-76.5 422,-76.5 422,-76.5 416,-76.5 410,-70.5 410,-64.5 410,-64.5 410,-52.5 410,-52.5 410,-46.5 416,-40.5 422,-40.5"/>
+<text text-anchor="middle" x="450" y="-54.8" font-family="Arial" font-size="14.00" fill="#000000">mem_side</text>
+</g>
+<!-- system_cpu_itb_walker_cache_mem_side -->
+<g id="node14" class="node">
+<title>system_cpu_itb_walker_cache_mem_side</title>
+<path fill="#94918b" stroke="#000000" d="M818,-40.5C818,-40.5 874,-40.5 874,-40.5 880,-40.5 886,-46.5 886,-52.5 886,-52.5 886,-64.5 886,-64.5 886,-70.5 880,-76.5 874,-76.5 874,-76.5 818,-76.5 818,-76.5 812,-76.5 806,-70.5 806,-64.5 806,-64.5 806,-52.5 806,-52.5 806,-46.5 812,-40.5 818,-40.5"/>
+<text text-anchor="middle" x="846" y="-54.8" font-family="Arial" font-size="14.00" fill="#000000">mem_side</text>
+</g>
+<!-- system_cpu_dtb_walker_cache_mem_side -->
+<g id="node16" class="node">
+<title>system_cpu_dtb_walker_cache_mem_side</title>
+<path fill="#94918b" stroke="#000000" d="M1016,-40.5C1016,-40.5 1072,-40.5 1072,-40.5 1078,-40.5 1084,-46.5 1084,-52.5 1084,-52.5 1084,-64.5 1084,-64.5 1084,-70.5 1078,-76.5 1072,-76.5 1072,-76.5 1016,-76.5 1016,-76.5 1010,-76.5 1004,-70.5 1004,-64.5 1004,-64.5 1004,-52.5 1004,-52.5 1004,-46.5 1010,-40.5 1016,-40.5"/>
+<text text-anchor="middle" x="1044" y="-54.8" font-family="Arial" font-size="14.00" fill="#000000">mem_side</text>
 </g>
 <!-- system_membus_cpu_side_ports&#45;&gt;system_cpu_interrupts_int_requestor -->
 <g id="edge7" class="edge">

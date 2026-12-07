@@ -191,16 +191,43 @@ style="rounded, filled";
 tooltip="eventq_index&#61;0&#10;\isa&#61;system.cpu.isa";
 }
 
+subgraph cluster_system_cpu_interrupts {
+color="#000000";
+fillcolor="#bab6ae";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="interrupts \n: X86LocalApic";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="clk_domain&#61;system.cpu.interrupts.clk_domain&#10;\eventq_index&#61;0&#10;\int_latency&#61;1000&#10;\pio_latency&#61;100000&#10;\system&#61;system";
+system_cpu_interrupts_int_requestor [color="#000000", fillcolor="#94918b", fontcolor="#000000", fontname=Arial, fontsize=14, label=int_requestor, shape=Mrecord, style="rounded, filled"];
+system_cpu_interrupts_int_responder [color="#000000", fillcolor="#94918b", fontcolor="#000000", fontname=Arial, fontsize=14, label=int_responder, shape=Mrecord, style="rounded, filled"];
+system_cpu_interrupts_pio [color="#000000", fillcolor="#94918b", fontcolor="#000000", fontname=Arial, fontsize=14, label=pio, shape=Mrecord, style="rounded, filled"];
+subgraph cluster_system_cpu_interrupts_clk_domain {
+color="#000000";
+fillcolor="#9f9c95";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="clk_domain \n: DerivedClockDomain";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="clk_divider&#61;16&#10;\clk_domain&#61;system.cpu_clk_domain&#10;\eventq_index&#61;0";
+}
+
+}
+
 subgraph cluster_system_cpu_icache {
 color="#000000";
 fillcolor="#bab6ae";
 fontcolor="#000000";
 fontname=Arial;
 fontsize=14;
-label="icache \n: L1_ICache";
+label="icache \n: VictimL1ICache";
 shape=Mrecord;
 style="rounded, filled";
-tooltip="addr_ranges&#61;0:18446744073709551615&#10;\assoc&#61;4&#10;\clk_domain&#61;system.cpu_clk_domain&#10;\clusivity&#61;mostly_incl&#10;\compressor&#61;Null&#10;\data_latency&#61;3&#10;\demand_mshr_reserve&#61;1&#10;\eventq_index&#61;0&#10;\is_read_only&#61;true&#10;\max_miss_count&#61;0&#10;\move_contractions&#61;true&#10;\mshrs&#61;4&#10;\power_model&#61;&#10;\power_state&#61;system.cpu.icache.power_state&#10;\prefetch_on_access&#61;false&#10;\prefetch_on_pf_hit&#61;false&#10;\prefetcher&#61;Null&#10;\replace_expansions&#61;true&#10;\replacement_policy&#61;system.cpu.icache.replacement_policy&#10;\response_latency&#61;3&#10;\sequential_access&#61;false&#10;\size&#61;16384&#10;\system&#61;system&#10;\tag_latency&#61;3&#10;\tags&#61;system.cpu.icache.tags&#10;\tgts_per_mshr&#61;20&#10;\warmup_percentage&#61;0&#10;\write_allocator&#61;Null&#10;\write_buffers&#61;8&#10;\writeback_clean&#61;true";
+tooltip="addr_ranges&#61;0:18446744073709551615&#10;\assoc&#61;1&#10;\clk_domain&#61;system.cpu_clk_domain&#10;\clusivity&#61;mostly_incl&#10;\compressor&#61;Null&#10;\data_latency&#61;2&#10;\demand_mshr_reserve&#61;1&#10;\eventq_index&#61;0&#10;\is_read_only&#61;true&#10;\max_miss_count&#61;0&#10;\move_contractions&#61;true&#10;\mshrs&#61;4&#10;\power_model&#61;&#10;\power_state&#61;system.cpu.icache.power_state&#10;\prefetch_on_access&#61;false&#10;\prefetch_on_pf_hit&#61;false&#10;\prefetcher&#61;Null&#10;\replace_expansions&#61;true&#10;\replacement_policy&#61;system.cpu.icache.replacement_policy&#10;\response_latency&#61;2&#10;\sequential_access&#61;false&#10;\size&#61;16384&#10;\system&#61;system&#10;\tag_latency&#61;2&#10;\tags&#61;system.cpu.icache.tags&#10;\tgts_per_mshr&#61;16&#10;\warmup_percentage&#61;0&#10;\write_allocator&#61;Null&#10;\write_buffers&#61;8&#10;\writeback_clean&#61;false";
 system_cpu_icache_cpu_side [color="#000000", fillcolor="#94918b", fontcolor="#000000", fontname=Arial, fontsize=14, label=cpu_side, shape=Mrecord, style="rounded, filled"];
 system_cpu_icache_mem_side [color="#000000", fillcolor="#94918b", fontcolor="#000000", fontname=Arial, fontsize=14, label=mem_side, shape=Mrecord, style="rounded, filled"];
 subgraph cluster_system_cpu_icache_tags {
@@ -212,7 +239,7 @@ fontsize=14;
 label="tags \n: BaseSetAssoc";
 shape=Mrecord;
 style="rounded, filled";
-tooltip="assoc&#61;4&#10;\block_size&#61;64&#10;\clk_domain&#61;system.cpu_clk_domain&#10;\entry_size&#61;64&#10;\eventq_index&#61;0&#10;\indexing_policy&#61;system.cpu.icache.tags.indexing_policy&#10;\power_model&#61;&#10;\power_state&#61;system.cpu.icache.tags.power_state&#10;\replacement_policy&#61;system.cpu.icache.replacement_policy&#10;\sequential_access&#61;false&#10;\size&#61;16384&#10;\system&#61;system&#10;\tag_latency&#61;3&#10;\warmup_percentage&#61;0";
+tooltip="assoc&#61;1&#10;\block_size&#61;64&#10;\clk_domain&#61;system.cpu_clk_domain&#10;\entry_size&#61;64&#10;\eventq_index&#61;0&#10;\indexing_policy&#61;system.cpu.icache.tags.indexing_policy&#10;\power_model&#61;&#10;\power_state&#61;system.cpu.icache.tags.power_state&#10;\replacement_policy&#61;system.cpu.icache.replacement_policy&#10;\sequential_access&#61;false&#10;\size&#61;16384&#10;\system&#61;system&#10;\tag_latency&#61;2&#10;\warmup_percentage&#61;0";
 subgraph cluster_system_cpu_icache_tags_indexing_policy {
 color="#000000";
 fillcolor="#84827c";
@@ -222,7 +249,7 @@ fontsize=14;
 label="indexing_policy \n: SetAssociative";
 shape=Mrecord;
 style="rounded, filled";
-tooltip="assoc&#61;4&#10;\entry_size&#61;64&#10;\eventq_index&#61;0&#10;\size&#61;16384";
+tooltip="assoc&#61;1&#10;\entry_size&#61;64&#10;\eventq_index&#61;0&#10;\size&#61;16384";
 }
 
 subgraph cluster_system_cpu_icache_tags_power_state {
@@ -271,10 +298,10 @@ fillcolor="#bab6ae";
 fontcolor="#000000";
 fontname=Arial;
 fontsize=14;
-label="dcache \n: L1_DCache";
+label="dcache \n: VictimL1DCache";
 shape=Mrecord;
 style="rounded, filled";
-tooltip="addr_ranges&#61;0:18446744073709551615&#10;\assoc&#61;4&#10;\clk_domain&#61;system.cpu_clk_domain&#10;\clusivity&#61;mostly_incl&#10;\compressor&#61;Null&#10;\data_latency&#61;3&#10;\demand_mshr_reserve&#61;1&#10;\eventq_index&#61;0&#10;\is_read_only&#61;false&#10;\max_miss_count&#61;0&#10;\move_contractions&#61;true&#10;\mshrs&#61;4&#10;\power_model&#61;&#10;\power_state&#61;system.cpu.dcache.power_state&#10;\prefetch_on_access&#61;false&#10;\prefetch_on_pf_hit&#61;false&#10;\prefetcher&#61;Null&#10;\replace_expansions&#61;true&#10;\replacement_policy&#61;system.cpu.dcache.replacement_policy&#10;\response_latency&#61;3&#10;\sequential_access&#61;false&#10;\size&#61;16384&#10;\system&#61;system&#10;\tag_latency&#61;3&#10;\tags&#61;system.cpu.dcache.tags&#10;\tgts_per_mshr&#61;20&#10;\warmup_percentage&#61;0&#10;\write_allocator&#61;Null&#10;\write_buffers&#61;8&#10;\writeback_clean&#61;false";
+tooltip="addr_ranges&#61;0:18446744073709551615&#10;\assoc&#61;1&#10;\clk_domain&#61;system.cpu_clk_domain&#10;\clusivity&#61;mostly_incl&#10;\compressor&#61;Null&#10;\data_latency&#61;2&#10;\demand_mshr_reserve&#61;1&#10;\eventq_index&#61;0&#10;\is_read_only&#61;false&#10;\max_miss_count&#61;0&#10;\move_contractions&#61;true&#10;\mshrs&#61;4&#10;\power_model&#61;&#10;\power_state&#61;system.cpu.dcache.power_state&#10;\prefetch_on_access&#61;false&#10;\prefetch_on_pf_hit&#61;false&#10;\prefetcher&#61;Null&#10;\replace_expansions&#61;true&#10;\replacement_policy&#61;system.cpu.dcache.replacement_policy&#10;\response_latency&#61;2&#10;\sequential_access&#61;false&#10;\size&#61;16384&#10;\system&#61;system&#10;\tag_latency&#61;2&#10;\tags&#61;system.cpu.dcache.tags&#10;\tgts_per_mshr&#61;16&#10;\warmup_percentage&#61;0&#10;\write_allocator&#61;Null&#10;\write_buffers&#61;8&#10;\writeback_clean&#61;false";
 system_cpu_dcache_cpu_side [color="#000000", fillcolor="#94918b", fontcolor="#000000", fontname=Arial, fontsize=14, label=cpu_side, shape=Mrecord, style="rounded, filled"];
 system_cpu_dcache_mem_side [color="#000000", fillcolor="#94918b", fontcolor="#000000", fontname=Arial, fontsize=14, label=mem_side, shape=Mrecord, style="rounded, filled"];
 subgraph cluster_system_cpu_dcache_tags {
@@ -286,7 +313,7 @@ fontsize=14;
 label="tags \n: BaseSetAssoc";
 shape=Mrecord;
 style="rounded, filled";
-tooltip="assoc&#61;4&#10;\block_size&#61;64&#10;\clk_domain&#61;system.cpu_clk_domain&#10;\entry_size&#61;64&#10;\eventq_index&#61;0&#10;\indexing_policy&#61;system.cpu.dcache.tags.indexing_policy&#10;\power_model&#61;&#10;\power_state&#61;system.cpu.dcache.tags.power_state&#10;\replacement_policy&#61;system.cpu.dcache.replacement_policy&#10;\sequential_access&#61;false&#10;\size&#61;16384&#10;\system&#61;system&#10;\tag_latency&#61;3&#10;\warmup_percentage&#61;0";
+tooltip="assoc&#61;1&#10;\block_size&#61;64&#10;\clk_domain&#61;system.cpu_clk_domain&#10;\entry_size&#61;64&#10;\eventq_index&#61;0&#10;\indexing_policy&#61;system.cpu.dcache.tags.indexing_policy&#10;\power_model&#61;&#10;\power_state&#61;system.cpu.dcache.tags.power_state&#10;\replacement_policy&#61;system.cpu.dcache.replacement_policy&#10;\sequential_access&#61;false&#10;\size&#61;16384&#10;\system&#61;system&#10;\tag_latency&#61;2&#10;\warmup_percentage&#61;0";
 subgraph cluster_system_cpu_dcache_tags_indexing_policy {
 color="#000000";
 fillcolor="#84827c";
@@ -296,7 +323,7 @@ fontsize=14;
 label="indexing_policy \n: SetAssociative";
 shape=Mrecord;
 style="rounded, filled";
-tooltip="assoc&#61;4&#10;\entry_size&#61;64&#10;\eventq_index&#61;0&#10;\size&#61;16384";
+tooltip="assoc&#61;1&#10;\entry_size&#61;64&#10;\eventq_index&#61;0&#10;\size&#61;16384";
 }
 
 subgraph cluster_system_cpu_dcache_tags_power_state {
@@ -487,33 +514,6 @@ tooltip="clk_gate_bins&#61;20&#10;\clk_gate_max&#61;1000000000000&#10;\clk_gate_
 
 }
 
-subgraph cluster_system_cpu_interrupts {
-color="#000000";
-fillcolor="#bab6ae";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="interrupts \n: X86LocalApic";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="clk_domain&#61;system.cpu.interrupts.clk_domain&#10;\eventq_index&#61;0&#10;\int_latency&#61;1000&#10;\pio_latency&#61;100000&#10;\system&#61;system";
-system_cpu_interrupts_int_requestor [color="#000000", fillcolor="#94918b", fontcolor="#000000", fontname=Arial, fontsize=14, label=int_requestor, shape=Mrecord, style="rounded, filled"];
-system_cpu_interrupts_int_responder [color="#000000", fillcolor="#94918b", fontcolor="#000000", fontname=Arial, fontsize=14, label=int_responder, shape=Mrecord, style="rounded, filled"];
-system_cpu_interrupts_pio [color="#000000", fillcolor="#94918b", fontcolor="#000000", fontname=Arial, fontsize=14, label=pio, shape=Mrecord, style="rounded, filled"];
-subgraph cluster_system_cpu_interrupts_clk_domain {
-color="#000000";
-fillcolor="#9f9c95";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="clk_domain \n: DerivedClockDomain";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="clk_divider&#61;16&#10;\clk_domain&#61;system.cpu_clk_domain&#10;\eventq_index&#61;0";
-}
-
-}
-
 }
 
 subgraph cluster_system_voltage_domain {
@@ -608,10 +608,10 @@ fillcolor="#bab6ae";
 fontcolor="#000000";
 fontname=Arial;
 fontsize=14;
-label="l2 \n: L2Cache";
+label="l2 \n: RealL2CacheL3";
 shape=Mrecord;
 style="rounded, filled";
-tooltip="addr_ranges&#61;0:18446744073709551615&#10;\assoc&#61;4&#10;\clk_domain&#61;system.cpu_clk_domain&#10;\clusivity&#61;mostly_incl&#10;\compressor&#61;Null&#10;\data_latency&#61;9&#10;\demand_mshr_reserve&#61;1&#10;\eventq_index&#61;0&#10;\is_read_only&#61;false&#10;\max_miss_count&#61;0&#10;\move_contractions&#61;true&#10;\mshrs&#61;20&#10;\power_model&#61;&#10;\power_state&#61;system.l2.power_state&#10;\prefetch_on_access&#61;false&#10;\prefetch_on_pf_hit&#61;false&#10;\prefetcher&#61;Null&#10;\replace_expansions&#61;true&#10;\replacement_policy&#61;system.l2.replacement_policy&#10;\response_latency&#61;9&#10;\sequential_access&#61;false&#10;\size&#61;131072&#10;\system&#61;system&#10;\tag_latency&#61;9&#10;\tags&#61;system.l2.tags&#10;\tgts_per_mshr&#61;12&#10;\warmup_percentage&#61;0&#10;\write_allocator&#61;Null&#10;\write_buffers&#61;8&#10;\writeback_clean&#61;false";
+tooltip="addr_ranges&#61;0:18446744073709551615&#10;\assoc&#61;4&#10;\clk_domain&#61;system.cpu_clk_domain&#10;\clusivity&#61;mostly_incl&#10;\compressor&#61;Null&#10;\data_latency&#61;20&#10;\demand_mshr_reserve&#61;1&#10;\eventq_index&#61;0&#10;\is_read_only&#61;false&#10;\max_miss_count&#61;0&#10;\move_contractions&#61;true&#10;\mshrs&#61;20&#10;\power_model&#61;&#10;\power_state&#61;system.l2.power_state&#10;\prefetch_on_access&#61;false&#10;\prefetch_on_pf_hit&#61;false&#10;\prefetcher&#61;Null&#10;\replace_expansions&#61;true&#10;\replacement_policy&#61;system.l2.replacement_policy&#10;\response_latency&#61;20&#10;\sequential_access&#61;false&#10;\size&#61;131072&#10;\system&#61;system&#10;\tag_latency&#61;20&#10;\tags&#61;system.l2.tags&#10;\tgts_per_mshr&#61;12&#10;\warmup_percentage&#61;0&#10;\write_allocator&#61;Null&#10;\write_buffers&#61;8&#10;\writeback_clean&#61;false";
 system_l2_cpu_side [color="#000000", fillcolor="#94918b", fontcolor="#000000", fontname=Arial, fontsize=14, label=cpu_side, shape=Mrecord, style="rounded, filled"];
 system_l2_mem_side [color="#000000", fillcolor="#94918b", fontcolor="#000000", fontname=Arial, fontsize=14, label=mem_side, shape=Mrecord, style="rounded, filled"];
 subgraph cluster_system_l2_tags {
@@ -623,7 +623,7 @@ fontsize=14;
 label="tags \n: BaseSetAssoc";
 shape=Mrecord;
 style="rounded, filled";
-tooltip="assoc&#61;4&#10;\block_size&#61;64&#10;\clk_domain&#61;system.cpu_clk_domain&#10;\entry_size&#61;64&#10;\eventq_index&#61;0&#10;\indexing_policy&#61;system.l2.tags.indexing_policy&#10;\power_model&#61;&#10;\power_state&#61;system.l2.tags.power_state&#10;\replacement_policy&#61;system.l2.replacement_policy&#10;\sequential_access&#61;false&#10;\size&#61;131072&#10;\system&#61;system&#10;\tag_latency&#61;9&#10;\warmup_percentage&#61;0";
+tooltip="assoc&#61;4&#10;\block_size&#61;64&#10;\clk_domain&#61;system.cpu_clk_domain&#10;\entry_size&#61;64&#10;\eventq_index&#61;0&#10;\indexing_policy&#61;system.l2.tags.indexing_policy&#10;\power_model&#61;&#10;\power_state&#61;system.l2.tags.power_state&#10;\replacement_policy&#61;system.l2.replacement_policy&#10;\sequential_access&#61;false&#10;\size&#61;131072&#10;\system&#61;system&#10;\tag_latency&#61;20&#10;\warmup_percentage&#61;0";
 subgraph cluster_system_l2_tags_indexing_policy {
 color="#000000";
 fillcolor="#84827c";
@@ -723,7 +723,7 @@ fontsize=14;
 label="mem_ctrls \n: MemCtrl";
 shape=Mrecord;
 style="rounded, filled";
-tooltip="clk_domain&#61;system.clk_domain&#10;\command_window&#61;10000&#10;\dram&#61;system.mem_ctrls.dram&#10;\eventq_index&#61;0&#10;\mem_sched_policy&#61;frfcfs&#10;\min_reads_per_switch&#61;16&#10;\min_writes_per_switch&#61;16&#10;\power_model&#61;&#10;\power_state&#61;system.mem_ctrls.power_state&#10;\qos_policy&#61;Null&#10;\qos_priorities&#61;1&#10;\qos_priority_escalation&#61;false&#10;\qos_q_policy&#61;fifo&#10;\qos_requestors&#61;               &#10;\qos_syncro_scheduler&#61;false&#10;\qos_turnaround_policy&#61;Null&#10;\static_backend_latency&#61;100000&#10;\static_frontend_latency&#61;100000&#10;\system&#61;system&#10;\write_high_thresh_perc&#61;85&#10;\write_low_thresh_perc&#61;50";
+tooltip="clk_domain&#61;system.clk_domain&#10;\command_window&#61;10000&#10;\dram&#61;system.mem_ctrls.dram&#10;\eventq_index&#61;0&#10;\mem_sched_policy&#61;frfcfs&#10;\min_reads_per_switch&#61;16&#10;\min_writes_per_switch&#61;16&#10;\power_model&#61;&#10;\power_state&#61;system.mem_ctrls.power_state&#10;\qos_policy&#61;Null&#10;\qos_priorities&#61;1&#10;\qos_priority_escalation&#61;false&#10;\qos_q_policy&#61;fifo&#10;\qos_requestors&#61;               &#10;\qos_syncro_scheduler&#61;false&#10;\qos_turnaround_policy&#61;Null&#10;\static_backend_latency&#61;75000&#10;\static_frontend_latency&#61;75000&#10;\system&#61;system&#10;\write_high_thresh_perc&#61;85&#10;\write_low_thresh_perc&#61;50";
 system_mem_ctrls_port [color="#000000", fillcolor="#94918b", fontcolor="#000000", fontname=Arial, fontsize=14, label=port, shape=Mrecord, style="rounded, filled"];
 subgraph cluster_system_mem_ctrls_power_state {
 color="#000000";
@@ -829,10 +829,10 @@ fillcolor="#bbc6d9";
 fontcolor="#000000";
 fontname=Arial;
 fontsize=14;
-label="switch_cpus \n: X86O3CPU";
+label="switch_cpus \n: X86MinorCPU";
 shape=Mrecord;
 style="rounded, filled";
-tooltip="LFSTSize&#61;2048&#10;\LQEntries&#61;64&#10;\LSQCheckLoads&#61;true&#10;\LSQDepCheckShift&#61;4&#10;\SQEntries&#61;64&#10;\SSITSize&#61;2048&#10;\activity&#61;0&#10;\backComSize&#61;5&#10;\branchPred&#61;system.switch_cpus.branchPred&#10;\cacheLoadPorts&#61;200&#10;\cacheStorePorts&#61;200&#10;\checker&#61;Null&#10;\clk_domain&#61;system.cpu_clk_domain&#10;\commitToDecodeDelay&#61;1&#10;\commitToFetchDelay&#61;1&#10;\commitToIEWDelay&#61;1&#10;\commitToRenameDelay&#61;1&#10;\commitWidth&#61;8&#10;\cpu_id&#61;0&#10;\decodeToFetchDelay&#61;1&#10;\decodeToRenameDelay&#61;1&#10;\decodeWidth&#61;8&#10;\decoder&#61;system.switch_cpus.decoder&#10;\dispatchWidth&#61;8&#10;\do_checkpoint_insts&#61;true&#10;\do_statistics_insts&#61;true&#10;\eventq_index&#61;0&#10;\fetchBufferSize&#61;64&#10;\fetchQueueSize&#61;8&#10;\fetchToDecodeDelay&#61;1&#10;\fetchTrapLatency&#61;1&#10;\fetchWidth&#61;8&#10;\forwardComSize&#61;5&#10;\fuPool&#61;system.switch_cpus.fuPool&#10;\function_trace&#61;false&#10;\function_trace_start&#61;0&#10;\iewToCommitDelay&#61;1&#10;\iewToDecodeDelay&#61;1&#10;\iewToFetchDelay&#61;1&#10;\iewToRenameDelay&#61;1&#10;\interrupts&#61;&#10;\isa&#61;system.cpu.isa&#10;\issueToExecuteDelay&#61;1&#10;\issueWidth&#61;12&#10;\max_insts_all_threads&#61;0&#10;\max_insts_any_thread&#61;100000000&#10;\mmu&#61;system.switch_cpus.mmu&#10;\needsTSO&#61;true&#10;\numIQEntries&#61;32&#10;\numPhysCCRegs&#61;640&#10;\numPhysFloatRegs&#61;128&#10;\numPhysIntRegs&#61;128&#10;\numPhysVecPredRegs&#61;32&#10;\numPhysVecRegs&#61;256&#10;\numROBEntries&#61;128&#10;\numRobs&#61;1&#10;\numThreads&#61;1&#10;\power_gating_on_idle&#61;false&#10;\power_model&#61;&#10;\power_state&#61;system.switch_cpus.power_state&#10;\progress_interval&#61;0&#10;\pwr_gating_latency&#61;300&#10;\renameToDecodeDelay&#61;1&#10;\renameToFetchDelay&#61;1&#10;\renameToIEWDelay&#61;2&#10;\renameToROBDelay&#61;1&#10;\renameWidth&#61;8&#10;\simpoint_start_insts&#61;&#10;\smtCommitPolicy&#61;RoundRobin&#10;\smtFetchPolicy&#61;RoundRobin&#10;\smtIQPolicy&#61;Partitioned&#10;\smtIQThreshold&#61;100&#10;\smtLSQPolicy&#61;Partitioned&#10;\smtLSQThreshold&#61;100&#10;\smtNumFetchingThreads&#61;1&#10;\smtROBPolicy&#61;Partitioned&#10;\smtROBThreshold&#61;100&#10;\socket_id&#61;0&#10;\squashWidth&#61;8&#10;\store_set_clear_period&#61;250000&#10;\switched_out&#61;true&#10;\syscallRetryLatency&#61;10000&#10;\system&#61;system&#10;\tracer&#61;system.switch_cpus.tracer&#10;\trapLatency&#61;13&#10;\wbWidth&#61;8&#10;\workload&#61;system.cpu.workload";
+tooltip="branchPred&#61;system.switch_cpus.branchPred&#10;\checker&#61;Null&#10;\clk_domain&#61;system.cpu_clk_domain&#10;\cpu_id&#61;0&#10;\decodeCycleInput&#61;true&#10;\decodeInputBufferSize&#61;3&#10;\decodeInputWidth&#61;2&#10;\decodeToExecuteForwardDelay&#61;1&#10;\decoder&#61;system.switch_cpus.decoder&#10;\do_checkpoint_insts&#61;true&#10;\do_statistics_insts&#61;true&#10;\enableIdling&#61;true&#10;\eventq_index&#61;0&#10;\executeAllowEarlyMemoryIssue&#61;true&#10;\executeBranchDelay&#61;1&#10;\executeCommitLimit&#61;2&#10;\executeCycleInput&#61;true&#10;\executeFuncUnits&#61;system.switch_cpus.executeFuncUnits&#10;\executeInputBufferSize&#61;7&#10;\executeInputWidth&#61;2&#10;\executeIssueLimit&#61;2&#10;\executeLSQMaxStoreBufferStoresPerCycle&#61;2&#10;\executeLSQRequestsQueueSize&#61;1&#10;\executeLSQStoreBufferSize&#61;5&#10;\executeLSQTransfersQueueSize&#61;2&#10;\executeMaxAccessesInMemory&#61;2&#10;\executeMemoryCommitLimit&#61;1&#10;\executeMemoryIssueLimit&#61;1&#10;\executeMemoryWidth&#61;0&#10;\executeSetTraceTimeOnCommit&#61;true&#10;\executeSetTraceTimeOnIssue&#61;false&#10;\fetch1FetchLimit&#61;1&#10;\fetch1LineSnapWidth&#61;0&#10;\fetch1LineWidth&#61;0&#10;\fetch1ToFetch2BackwardDelay&#61;1&#10;\fetch1ToFetch2ForwardDelay&#61;1&#10;\fetch2CycleInput&#61;true&#10;\fetch2InputBufferSize&#61;2&#10;\fetch2ToDecodeForwardDelay&#61;1&#10;\function_trace&#61;false&#10;\function_trace_start&#61;0&#10;\interrupts&#61;&#10;\isa&#61;system.cpu.isa&#10;\max_insts_all_threads&#61;0&#10;\max_insts_any_thread&#61;100000000&#10;\mmu&#61;system.switch_cpus.mmu&#10;\numThreads&#61;1&#10;\power_gating_on_idle&#61;false&#10;\power_model&#61;&#10;\power_state&#61;system.switch_cpus.power_state&#10;\progress_interval&#61;0&#10;\pwr_gating_latency&#61;300&#10;\simpoint_start_insts&#61;&#10;\socket_id&#61;0&#10;\switched_out&#61;true&#10;\syscallRetryLatency&#61;10000&#10;\system&#61;system&#10;\threadPolicy&#61;RoundRobin&#10;\tracer&#61;system.switch_cpus.tracer&#10;\workload&#61;system.cpu.workload";
 subgraph cluster_system_switch_cpus_mmu {
 color="#000000";
 fillcolor="#bab6ae";
@@ -917,6 +917,990 @@ tooltip="clk_gate_bins&#61;20&#10;\clk_gate_max&#61;1000000000000&#10;\clk_gate_
 
 }
 
+subgraph cluster_system_switch_cpus_executeFuncUnits {
+color="#000000";
+fillcolor="#bab6ae";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="executeFuncUnits \n: MinorDefaultFUPool";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\funcUnits&#61;system.switch_cpus.executeFuncUnits.funcUnits0 system.switch_cpus.executeFuncUnits.funcUnits1 system.switch_cpus.executeFuncUnits.funcUnits2 system.switch_cpus.executeFuncUnits.funcUnits3 system.switch_cpus.executeFuncUnits.funcUnits4 system.switch_cpus.executeFuncUnits.funcUnits5 system.switch_cpus.executeFuncUnits.funcUnits6 system.switch_cpus.executeFuncUnits.funcUnits7";
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits0 {
+color="#000000";
+fillcolor="#9f9c95";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="funcUnits0 \n: MinorDefaultIntFU";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="cantForwardFromFUIndices&#61;&#10;\eventq_index&#61;0&#10;\issueLat&#61;1&#10;\opClasses&#61;system.switch_cpus.executeFuncUnits.funcUnits0.opClasses&#10;\opLat&#61;3&#10;\timings&#61;system.switch_cpus.executeFuncUnits.funcUnits0.timings";
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits0_opClasses {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses \n: MinorOpClassSet";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClasses&#61;system.switch_cpus.executeFuncUnits.funcUnits0.opClasses.opClasses";
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits0_opClasses_opClasses {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;IntAlu";
+}
+
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits0_timings {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="timings \n: MinorFUTiming";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="description&#61;Int&#10;\eventq_index&#61;0&#10;\extraAssumedLat&#61;0&#10;\extraCommitLat&#61;0&#10;\extraCommitLatExpr&#61;Null&#10;\mask&#61;0&#10;\match&#61;0&#10;\opClasses&#61;system.switch_cpus.executeFuncUnits.funcUnits0.timings.opClasses&#10;\srcRegsRelativeLats&#61;2&#10;\suppress&#61;false";
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits0_timings_opClasses {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses \n: MinorOpClassSet";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClasses&#61;";
+}
+
+}
+
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits1 {
+color="#000000";
+fillcolor="#9f9c95";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="funcUnits1 \n: MinorDefaultIntFU";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="cantForwardFromFUIndices&#61;&#10;\eventq_index&#61;0&#10;\issueLat&#61;1&#10;\opClasses&#61;system.switch_cpus.executeFuncUnits.funcUnits1.opClasses&#10;\opLat&#61;3&#10;\timings&#61;system.switch_cpus.executeFuncUnits.funcUnits1.timings";
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits1_opClasses {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses \n: MinorOpClassSet";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClasses&#61;system.switch_cpus.executeFuncUnits.funcUnits1.opClasses.opClasses";
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits1_opClasses_opClasses {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;IntAlu";
+}
+
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits1_timings {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="timings \n: MinorFUTiming";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="description&#61;Int&#10;\eventq_index&#61;0&#10;\extraAssumedLat&#61;0&#10;\extraCommitLat&#61;0&#10;\extraCommitLatExpr&#61;Null&#10;\mask&#61;0&#10;\match&#61;0&#10;\opClasses&#61;system.switch_cpus.executeFuncUnits.funcUnits1.timings.opClasses&#10;\srcRegsRelativeLats&#61;2&#10;\suppress&#61;false";
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits1_timings_opClasses {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses \n: MinorOpClassSet";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClasses&#61;";
+}
+
+}
+
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits2 {
+color="#000000";
+fillcolor="#9f9c95";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="funcUnits2 \n: MinorDefaultIntMulFU";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="cantForwardFromFUIndices&#61;&#10;\eventq_index&#61;0&#10;\issueLat&#61;1&#10;\opClasses&#61;system.switch_cpus.executeFuncUnits.funcUnits2.opClasses&#10;\opLat&#61;3&#10;\timings&#61;system.switch_cpus.executeFuncUnits.funcUnits2.timings";
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits2_opClasses {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses \n: MinorOpClassSet";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClasses&#61;system.switch_cpus.executeFuncUnits.funcUnits2.opClasses.opClasses";
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits2_opClasses_opClasses {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;IntMult";
+}
+
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits2_timings {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="timings \n: MinorFUTiming";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="description&#61;Mul&#10;\eventq_index&#61;0&#10;\extraAssumedLat&#61;0&#10;\extraCommitLat&#61;0&#10;\extraCommitLatExpr&#61;Null&#10;\mask&#61;0&#10;\match&#61;0&#10;\opClasses&#61;system.switch_cpus.executeFuncUnits.funcUnits2.timings.opClasses&#10;\srcRegsRelativeLats&#61;0&#10;\suppress&#61;false";
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits2_timings_opClasses {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses \n: MinorOpClassSet";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClasses&#61;";
+}
+
+}
+
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits3 {
+color="#000000";
+fillcolor="#9f9c95";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="funcUnits3 \n: MinorDefaultIntDivFU";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="cantForwardFromFUIndices&#61;&#10;\eventq_index&#61;0&#10;\issueLat&#61;9&#10;\opClasses&#61;system.switch_cpus.executeFuncUnits.funcUnits3.opClasses&#10;\opLat&#61;9&#10;\timings&#61;";
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits3_opClasses {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses \n: MinorOpClassSet";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClasses&#61;system.switch_cpus.executeFuncUnits.funcUnits3.opClasses.opClasses";
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits3_opClasses_opClasses {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;IntDiv";
+}
+
+}
+
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4 {
+color="#000000";
+fillcolor="#9f9c95";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="funcUnits4 \n: MinorDefaultFloatSimdFU";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="cantForwardFromFUIndices&#61;&#10;\eventq_index&#61;0&#10;\issueLat&#61;1&#10;\opClasses&#61;system.switch_cpus.executeFuncUnits.funcUnits4.opClasses&#10;\opLat&#61;6&#10;\timings&#61;system.switch_cpus.executeFuncUnits.funcUnits4.timings";
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses \n: MinorOpClassSet";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClasses&#61;system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses00 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses01 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses02 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses03 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses04 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses05 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses06 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses07 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses08 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses09 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses10 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses11 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses12 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses13 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses14 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses15 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses16 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses17 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses18 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses19 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses20 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses21 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses22 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses23 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses24 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses25 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses26 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses27 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses28 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses29 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses30 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses31 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses32 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses33 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses34 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses35 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses36 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses37 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses38 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses39 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses40 system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses41";
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses00 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses00 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;FloatAdd";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses01 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses01 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;FloatCmp";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses02 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses02 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;FloatCvt";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses03 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses03 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;FloatMisc";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses04 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses04 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;FloatMult";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses05 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses05 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;FloatMultAcc";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses06 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses06 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;FloatDiv";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses07 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses07 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;FloatSqrt";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses08 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses08 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdAdd";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses09 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses09 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdAddAcc";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses10 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses10 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdAlu";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses11 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses11 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdCmp";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses12 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses12 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdCvt";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses13 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses13 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdMisc";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses14 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses14 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdMult";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses15 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses15 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdMultAcc";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses16 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses16 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdShift";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses17 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses17 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdShiftAcc";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses18 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses18 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdDiv";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses19 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses19 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdSqrt";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses20 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses20 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdFloatAdd";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses21 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses21 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdFloatAlu";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses22 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses22 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdFloatCmp";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses23 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses23 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdFloatCvt";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses24 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses24 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdFloatDiv";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses25 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses25 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdFloatMisc";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses26 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses26 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdFloatMult";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses27 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses27 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdFloatMultAcc";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses28 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses28 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdFloatSqrt";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses29 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses29 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdReduceAdd";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses30 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses30 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdReduceAlu";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses31 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses31 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdReduceCmp";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses32 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses32 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdFloatReduceAdd";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses33 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses33 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdFloatReduceCmp";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses34 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses34 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdAes";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses35 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses35 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdAesMix";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses36 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses36 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdSha1Hash";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses37 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses37 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdSha1Hash2";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses38 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses38 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdSha256Hash";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses39 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses39 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdSha256Hash2";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses40 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses40 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdShaSigma2";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_opClasses_opClasses41 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses41 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdShaSigma3";
+}
+
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_timings {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="timings \n: MinorFUTiming";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="description&#61;FloatSimd&#10;\eventq_index&#61;0&#10;\extraAssumedLat&#61;0&#10;\extraCommitLat&#61;0&#10;\extraCommitLatExpr&#61;Null&#10;\mask&#61;0&#10;\match&#61;0&#10;\opClasses&#61;system.switch_cpus.executeFuncUnits.funcUnits4.timings.opClasses&#10;\srcRegsRelativeLats&#61;2&#10;\suppress&#61;false";
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits4_timings_opClasses {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses \n: MinorOpClassSet";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClasses&#61;";
+}
+
+}
+
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits5 {
+color="#000000";
+fillcolor="#9f9c95";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="funcUnits5 \n: MinorDefaultPredFU";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="cantForwardFromFUIndices&#61;&#10;\eventq_index&#61;0&#10;\issueLat&#61;1&#10;\opClasses&#61;system.switch_cpus.executeFuncUnits.funcUnits5.opClasses&#10;\opLat&#61;3&#10;\timings&#61;system.switch_cpus.executeFuncUnits.funcUnits5.timings";
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits5_opClasses {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses \n: MinorOpClassSet";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClasses&#61;system.switch_cpus.executeFuncUnits.funcUnits5.opClasses.opClasses";
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits5_opClasses_opClasses {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;SimdPredAlu";
+}
+
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits5_timings {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="timings \n: MinorFUTiming";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="description&#61;Pred&#10;\eventq_index&#61;0&#10;\extraAssumedLat&#61;0&#10;\extraCommitLat&#61;0&#10;\extraCommitLatExpr&#61;Null&#10;\mask&#61;0&#10;\match&#61;0&#10;\opClasses&#61;system.switch_cpus.executeFuncUnits.funcUnits5.timings.opClasses&#10;\srcRegsRelativeLats&#61;2&#10;\suppress&#61;false";
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits5_timings_opClasses {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses \n: MinorOpClassSet";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClasses&#61;";
+}
+
+}
+
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits6 {
+color="#000000";
+fillcolor="#9f9c95";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="funcUnits6 \n: MinorDefaultMemFU";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="cantForwardFromFUIndices&#61;&#10;\eventq_index&#61;0&#10;\issueLat&#61;1&#10;\opClasses&#61;system.switch_cpus.executeFuncUnits.funcUnits6.opClasses&#10;\opLat&#61;1&#10;\timings&#61;system.switch_cpus.executeFuncUnits.funcUnits6.timings";
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits6_opClasses {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses \n: MinorOpClassSet";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClasses&#61;system.switch_cpus.executeFuncUnits.funcUnits6.opClasses.opClasses0 system.switch_cpus.executeFuncUnits.funcUnits6.opClasses.opClasses1 system.switch_cpus.executeFuncUnits.funcUnits6.opClasses.opClasses2 system.switch_cpus.executeFuncUnits.funcUnits6.opClasses.opClasses3";
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits6_opClasses_opClasses0 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses0 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;MemRead";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits6_opClasses_opClasses1 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses1 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;MemWrite";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits6_opClasses_opClasses2 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses2 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;FloatMemRead";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits6_opClasses_opClasses3 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses3 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;FloatMemWrite";
+}
+
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits6_timings {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="timings \n: MinorFUTiming";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="description&#61;Mem&#10;\eventq_index&#61;0&#10;\extraAssumedLat&#61;2&#10;\extraCommitLat&#61;0&#10;\extraCommitLatExpr&#61;Null&#10;\mask&#61;0&#10;\match&#61;0&#10;\opClasses&#61;system.switch_cpus.executeFuncUnits.funcUnits6.timings.opClasses&#10;\srcRegsRelativeLats&#61;1&#10;\suppress&#61;false";
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits6_timings_opClasses {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses \n: MinorOpClassSet";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClasses&#61;";
+}
+
+}
+
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits7 {
+color="#000000";
+fillcolor="#9f9c95";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="funcUnits7 \n: MinorDefaultMiscFU";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="cantForwardFromFUIndices&#61;&#10;\eventq_index&#61;0&#10;\issueLat&#61;1&#10;\opClasses&#61;system.switch_cpus.executeFuncUnits.funcUnits7.opClasses&#10;\opLat&#61;1&#10;\timings&#61;";
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits7_opClasses {
+color="#000000";
+fillcolor="#84827c";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses \n: MinorOpClassSet";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClasses&#61;system.switch_cpus.executeFuncUnits.funcUnits7.opClasses.opClasses0 system.switch_cpus.executeFuncUnits.funcUnits7.opClasses.opClasses1";
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits7_opClasses_opClasses0 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses0 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;IprAccess";
+}
+
+subgraph cluster_system_switch_cpus_executeFuncUnits_funcUnits7_opClasses_opClasses1 {
+color="#000000";
+fillcolor="#6a6863";
+fontcolor="#000000";
+fontname=Arial;
+fontsize=14;
+label="opClasses1 \n: MinorOpClass";
+shape=Mrecord;
+style="rounded, filled";
+tooltip="eventq_index&#61;0&#10;\opClass&#61;InstPrefetch";
+}
+
+}
+
+}
+
+}
+
 subgraph cluster_system_switch_cpus_branchPred {
 color="#000000";
 fillcolor="#bab6ae";
@@ -963,354 +1947,6 @@ label="power_state \n: PowerState";
 shape=Mrecord;
 style="rounded, filled";
 tooltip="clk_gate_bins&#61;20&#10;\clk_gate_max&#61;1000000000000&#10;\clk_gate_min&#61;1000&#10;\default_state&#61;UNDEFINED&#10;\eventq_index&#61;0&#10;\leaders&#61;&#10;\possible_states&#61;ON CLK_GATED OFF";
-}
-
-subgraph cluster_system_switch_cpus_fuPool {
-color="#000000";
-fillcolor="#bab6ae";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="fuPool \n: Table1FUPool";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="FUList&#61;system.switch_cpus.fuPool.FUList0 system.switch_cpus.fuPool.FUList1 system.switch_cpus.fuPool.FUList2 system.switch_cpus.fuPool.FUList3 system.switch_cpus.fuPool.FUList4 system.switch_cpus.fuPool.FUList5 system.switch_cpus.fuPool.FUList6 system.switch_cpus.fuPool.FUList7&#10;\eventq_index&#61;0";
-subgraph cluster_system_switch_cpus_fuPool_FUList0 {
-color="#000000";
-fillcolor="#9f9c95";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="FUList0 \n: Table1IntALU";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="count&#61;8&#10;\eventq_index&#61;0&#10;\opList&#61;system.switch_cpus.fuPool.FUList0.opList";
-subgraph cluster_system_switch_cpus_fuPool_FUList0_opList {
-color="#000000";
-fillcolor="#84827c";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="opList \n: OpDesc";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="eventq_index&#61;0&#10;\opClass&#61;IntAlu&#10;\opLat&#61;1&#10;\pipelined&#61;true";
-}
-
-}
-
-subgraph cluster_system_switch_cpus_fuPool_FUList1 {
-color="#000000";
-fillcolor="#9f9c95";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="FUList1 \n: Table1IntMultDiv";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="count&#61;2&#10;\eventq_index&#61;0&#10;\opList&#61;system.switch_cpus.fuPool.FUList1.opList0 system.switch_cpus.fuPool.FUList1.opList1";
-subgraph cluster_system_switch_cpus_fuPool_FUList1_opList0 {
-color="#000000";
-fillcolor="#84827c";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="opList0 \n: OpDesc";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="eventq_index&#61;0&#10;\opClass&#61;IntMult&#10;\opLat&#61;7&#10;\pipelined&#61;true";
-}
-
-subgraph cluster_system_switch_cpus_fuPool_FUList1_opList1 {
-color="#000000";
-fillcolor="#84827c";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="opList1 \n: OpDesc";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="eventq_index&#61;0&#10;\opClass&#61;IntDiv&#10;\opLat&#61;7&#10;\pipelined&#61;false";
-}
-
-}
-
-subgraph cluster_system_switch_cpus_fuPool_FUList2 {
-color="#000000";
-fillcolor="#9f9c95";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="FUList2 \n: Table1FP_ALU";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="count&#61;4&#10;\eventq_index&#61;0&#10;\opList&#61;system.switch_cpus.fuPool.FUList2.opList0 system.switch_cpus.fuPool.FUList2.opList1 system.switch_cpus.fuPool.FUList2.opList2";
-subgraph cluster_system_switch_cpus_fuPool_FUList2_opList0 {
-color="#000000";
-fillcolor="#84827c";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="opList0 \n: OpDesc";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="eventq_index&#61;0&#10;\opClass&#61;FloatAdd&#10;\opLat&#61;4&#10;\pipelined&#61;true";
-}
-
-subgraph cluster_system_switch_cpus_fuPool_FUList2_opList1 {
-color="#000000";
-fillcolor="#84827c";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="opList1 \n: OpDesc";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="eventq_index&#61;0&#10;\opClass&#61;FloatCmp&#10;\opLat&#61;4&#10;\pipelined&#61;true";
-}
-
-subgraph cluster_system_switch_cpus_fuPool_FUList2_opList2 {
-color="#000000";
-fillcolor="#84827c";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="opList2 \n: OpDesc";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="eventq_index&#61;0&#10;\opClass&#61;FloatCvt&#10;\opLat&#61;4&#10;\pipelined&#61;true";
-}
-
-}
-
-subgraph cluster_system_switch_cpus_fuPool_FUList3 {
-color="#000000";
-fillcolor="#9f9c95";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="FUList3 \n: Table1FP_MultDiv";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="count&#61;2&#10;\eventq_index&#61;0&#10;\opList&#61;system.switch_cpus.fuPool.FUList3.opList0 system.switch_cpus.fuPool.FUList3.opList1 system.switch_cpus.fuPool.FUList3.opList2 system.switch_cpus.fuPool.FUList3.opList3 system.switch_cpus.fuPool.FUList3.opList4";
-subgraph cluster_system_switch_cpus_fuPool_FUList3_opList0 {
-color="#000000";
-fillcolor="#84827c";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="opList0 \n: OpDesc";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="eventq_index&#61;0&#10;\opClass&#61;FloatMult&#10;\opLat&#61;4&#10;\pipelined&#61;true";
-}
-
-subgraph cluster_system_switch_cpus_fuPool_FUList3_opList1 {
-color="#000000";
-fillcolor="#84827c";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="opList1 \n: OpDesc";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="eventq_index&#61;0&#10;\opClass&#61;FloatMultAcc&#10;\opLat&#61;4&#10;\pipelined&#61;true";
-}
-
-subgraph cluster_system_switch_cpus_fuPool_FUList3_opList2 {
-color="#000000";
-fillcolor="#84827c";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="opList2 \n: OpDesc";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="eventq_index&#61;0&#10;\opClass&#61;FloatMisc&#10;\opLat&#61;4&#10;\pipelined&#61;true";
-}
-
-subgraph cluster_system_switch_cpus_fuPool_FUList3_opList3 {
-color="#000000";
-fillcolor="#84827c";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="opList3 \n: OpDesc";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="eventq_index&#61;0&#10;\opClass&#61;FloatDiv&#10;\opLat&#61;12&#10;\pipelined&#61;false";
-}
-
-subgraph cluster_system_switch_cpus_fuPool_FUList3_opList4 {
-color="#000000";
-fillcolor="#84827c";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="opList4 \n: OpDesc";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="eventq_index&#61;0&#10;\opClass&#61;FloatSqrt&#10;\opLat&#61;24&#10;\pipelined&#61;false";
-}
-
-}
-
-subgraph cluster_system_switch_cpus_fuPool_FUList4 {
-color="#000000";
-fillcolor="#9f9c95";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="FUList4 \n: ReadPort";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="count&#61;0&#10;\eventq_index&#61;0&#10;\opList&#61;system.switch_cpus.fuPool.FUList4.opList0 system.switch_cpus.fuPool.FUList4.opList1";
-subgraph cluster_system_switch_cpus_fuPool_FUList4_opList0 {
-color="#000000";
-fillcolor="#84827c";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="opList0 \n: OpDesc";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="eventq_index&#61;0&#10;\opClass&#61;MemRead&#10;\opLat&#61;1&#10;\pipelined&#61;true";
-}
-
-subgraph cluster_system_switch_cpus_fuPool_FUList4_opList1 {
-color="#000000";
-fillcolor="#84827c";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="opList1 \n: OpDesc";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="eventq_index&#61;0&#10;\opClass&#61;FloatMemRead&#10;\opLat&#61;1&#10;\pipelined&#61;true";
-}
-
-}
-
-subgraph cluster_system_switch_cpus_fuPool_FUList5 {
-color="#000000";
-fillcolor="#9f9c95";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="FUList5 \n: WritePort";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="count&#61;0&#10;\eventq_index&#61;0&#10;\opList&#61;system.switch_cpus.fuPool.FUList5.opList0 system.switch_cpus.fuPool.FUList5.opList1";
-subgraph cluster_system_switch_cpus_fuPool_FUList5_opList0 {
-color="#000000";
-fillcolor="#84827c";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="opList0 \n: OpDesc";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="eventq_index&#61;0&#10;\opClass&#61;MemWrite&#10;\opLat&#61;1&#10;\pipelined&#61;true";
-}
-
-subgraph cluster_system_switch_cpus_fuPool_FUList5_opList1 {
-color="#000000";
-fillcolor="#84827c";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="opList1 \n: OpDesc";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="eventq_index&#61;0&#10;\opClass&#61;FloatMemWrite&#10;\opLat&#61;1&#10;\pipelined&#61;true";
-}
-
-}
-
-subgraph cluster_system_switch_cpus_fuPool_FUList6 {
-color="#000000";
-fillcolor="#9f9c95";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="FUList6 \n: RdWrPort";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="count&#61;4&#10;\eventq_index&#61;0&#10;\opList&#61;system.switch_cpus.fuPool.FUList6.opList0 system.switch_cpus.fuPool.FUList6.opList1 system.switch_cpus.fuPool.FUList6.opList2 system.switch_cpus.fuPool.FUList6.opList3";
-subgraph cluster_system_switch_cpus_fuPool_FUList6_opList0 {
-color="#000000";
-fillcolor="#84827c";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="opList0 \n: OpDesc";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="eventq_index&#61;0&#10;\opClass&#61;MemRead&#10;\opLat&#61;1&#10;\pipelined&#61;true";
-}
-
-subgraph cluster_system_switch_cpus_fuPool_FUList6_opList1 {
-color="#000000";
-fillcolor="#84827c";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="opList1 \n: OpDesc";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="eventq_index&#61;0&#10;\opClass&#61;MemWrite&#10;\opLat&#61;1&#10;\pipelined&#61;true";
-}
-
-subgraph cluster_system_switch_cpus_fuPool_FUList6_opList2 {
-color="#000000";
-fillcolor="#84827c";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="opList2 \n: OpDesc";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="eventq_index&#61;0&#10;\opClass&#61;FloatMemRead&#10;\opLat&#61;1&#10;\pipelined&#61;true";
-}
-
-subgraph cluster_system_switch_cpus_fuPool_FUList6_opList3 {
-color="#000000";
-fillcolor="#84827c";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="opList3 \n: OpDesc";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="eventq_index&#61;0&#10;\opClass&#61;FloatMemWrite&#10;\opLat&#61;1&#10;\pipelined&#61;true";
-}
-
-}
-
-subgraph cluster_system_switch_cpus_fuPool_FUList7 {
-color="#000000";
-fillcolor="#9f9c95";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="FUList7 \n: IprPort";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="count&#61;1&#10;\eventq_index&#61;0&#10;\opList&#61;system.switch_cpus.fuPool.FUList7.opList";
-subgraph cluster_system_switch_cpus_fuPool_FUList7_opList {
-color="#000000";
-fillcolor="#84827c";
-fontcolor="#000000";
-fontname=Arial;
-fontsize=14;
-label="opList \n: OpDesc";
-shape=Mrecord;
-style="rounded, filled";
-tooltip="eventq_index&#61;0&#10;\opClass&#61;IprAccess&#10;\opLat&#61;3&#10;\pipelined&#61;false";
-}
-
-}
-
 }
 
 subgraph cluster_system_switch_cpus_decoder {

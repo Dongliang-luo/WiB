@@ -1,0 +1,29 @@
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 22.0.0.2
+gem5 compiled Dec  6 2026 21:52:09
+gem5 started Dec  6 2026 22:18:14
+gem5 executing on eceprog2.ecn.purdue.edu, pid 1585960
+command line: ./build/ECE565-X86/gem5.opt -re --outdir=results/victim16/exchange2_s configs/spec/spec_victim_cache_config.py --cpu-type=X86MinorCPU -b exchange2_s --caches --enable-fast-forward --vcache-policy victim --vcache-entries 16
+
+info: Standard input is not a terminal, disabling listeners.
+Fast-forward mode: 1,000,000,000 FF, 100,000,000 detailed
+Will fast-forward 1,000,000,000 then simulate 100,000,000 instructions
+L3 (Real L2): 128KB, 4-way, 20 cycles, mostly_incl
+L2 (Victim):  1024B (16 entries), fully-assoc, 1 cycle, policy=victim
+--------------------------------------------------------------------------------
+Memory Configuration:
+  Memory latency: 300 CPU cycles (150ns @ 2GHz)
+  Frontend: 75ns, Backend: 75ns
+================================================================================
+
+Executing with fast-forward: 1,000,000,000 instructions
+Detailed simulation: 100,000,000 instructions
+
+Global frequency set at 1000000000000 ticks per second
+Switch at instruction count:1000000000
+Switched CPUS @ tick 1112340534500
+switching cpus
+**** REAL SIMULATION ****
+Exiting @ tick 1235704164000 because a thread reached the max instruction count

@@ -354,11 +354,11 @@
                     "addr_ranges": [
                         "0:18446744073709551615"
                     ],
-                    "assoc": 4,
+                    "assoc": 1,
                     "clk_domain": "system.cpu_clk_domain",
                     "clusivity": "mostly_incl",
                     "compressor": null,
-                    "data_latency": 3,
+                    "data_latency": 2,
                     "demand_mshr_reserve": 1,
                     "eventq_index": 0,
                     "is_read_only": false,
@@ -390,17 +390,17 @@
                         "path": "system.cpu.dcache.replacement_policy",
                         "eventq_index": 0
                     },
-                    "response_latency": 3,
+                    "response_latency": 2,
                     "sequential_access": false,
                     "size": 16384,
                     "system": "system",
-                    "tag_latency": 3,
+                    "tag_latency": 2,
                     "tags": {
                         "type": "BaseSetAssoc",
                         "cxx_class": "gem5::BaseSetAssoc",
                         "name": "tags",
                         "path": "system.cpu.dcache.tags",
-                        "assoc": 4,
+                        "assoc": 1,
                         "block_size": 64,
                         "clk_domain": "system.cpu_clk_domain",
                         "entry_size": 64,
@@ -410,7 +410,7 @@
                             "cxx_class": "gem5::SetAssociative",
                             "name": "indexing_policy",
                             "path": "system.cpu.dcache.tags.indexing_policy",
-                            "assoc": 4,
+                            "assoc": 1,
                             "entry_size": 64,
                             "eventq_index": 0,
                             "size": 16384
@@ -433,10 +433,10 @@
                         "sequential_access": false,
                         "size": 16384,
                         "system": "system",
-                        "tag_latency": 3,
+                        "tag_latency": 2,
                         "warmup_percentage": 0
                     },
-                    "tgts_per_mshr": 20,
+                    "tgts_per_mshr": 16,
                     "warmup_percentage": 0,
                     "write_allocator": null,
                     "write_buffers": 8,
@@ -566,11 +566,11 @@
                     "addr_ranges": [
                         "0:18446744073709551615"
                     ],
-                    "assoc": 4,
+                    "assoc": 1,
                     "clk_domain": "system.cpu_clk_domain",
                     "clusivity": "mostly_incl",
                     "compressor": null,
-                    "data_latency": 3,
+                    "data_latency": 2,
                     "demand_mshr_reserve": 1,
                     "eventq_index": 0,
                     "is_read_only": true,
@@ -602,17 +602,17 @@
                         "path": "system.cpu.icache.replacement_policy",
                         "eventq_index": 0
                     },
-                    "response_latency": 3,
+                    "response_latency": 2,
                     "sequential_access": false,
                     "size": 16384,
                     "system": "system",
-                    "tag_latency": 3,
+                    "tag_latency": 2,
                     "tags": {
                         "type": "BaseSetAssoc",
                         "cxx_class": "gem5::BaseSetAssoc",
                         "name": "tags",
                         "path": "system.cpu.icache.tags",
-                        "assoc": 4,
+                        "assoc": 1,
                         "block_size": 64,
                         "clk_domain": "system.cpu_clk_domain",
                         "entry_size": 64,
@@ -622,7 +622,7 @@
                             "cxx_class": "gem5::SetAssociative",
                             "name": "indexing_policy",
                             "path": "system.cpu.icache.tags.indexing_policy",
-                            "assoc": 4,
+                            "assoc": 1,
                             "entry_size": 64,
                             "eventq_index": 0,
                             "size": 16384
@@ -645,14 +645,14 @@
                         "sequential_access": false,
                         "size": 16384,
                         "system": "system",
-                        "tag_latency": 3,
+                        "tag_latency": 2,
                         "warmup_percentage": 0
                     },
-                    "tgts_per_mshr": 20,
+                    "tgts_per_mshr": 16,
                     "warmup_percentage": 0,
                     "write_allocator": null,
                     "write_buffers": 8,
-                    "writeback_clean": true,
+                    "writeback_clean": false,
                     "cpu_side": {
                         "role": "GEM5 RESPONDER",
                         "peer": "system.cpu.icache_port",
@@ -828,7 +828,7 @@
             "clk_domain": "system.cpu_clk_domain",
             "clusivity": "mostly_incl",
             "compressor": null,
-            "data_latency": 9,
+            "data_latency": 20,
             "demand_mshr_reserve": 1,
             "eventq_index": 0,
             "is_read_only": false,
@@ -860,11 +860,11 @@
                 "path": "system.l2.replacement_policy",
                 "eventq_index": 0
             },
-            "response_latency": 9,
+            "response_latency": 20,
             "sequential_access": false,
             "size": 131072,
             "system": "system",
-            "tag_latency": 9,
+            "tag_latency": 20,
             "tags": {
                 "type": "BaseSetAssoc",
                 "cxx_class": "gem5::BaseSetAssoc",
@@ -903,7 +903,7 @@
                 "sequential_access": false,
                 "size": 131072,
                 "system": "system",
-                "tag_latency": 9,
+                "tag_latency": 20,
                 "warmup_percentage": 0
             },
             "tgts_per_mshr": 12,
@@ -1072,8 +1072,8 @@
                 ],
                 "qos_syncro_scheduler": false,
                 "qos_turnaround_policy": null,
-                "static_backend_latency": 100000,
-                "static_frontend_latency": 100000,
+                "static_backend_latency": 75000,
+                "static_frontend_latency": 75000,
                 "system": "system",
                 "write_high_thresh_perc": 85,
                 "write_low_thresh_perc": 50,
@@ -1148,18 +1148,10 @@
         },
         "switch_cpus": [
             {
-                "type": "BaseO3CPU",
-                "cxx_class": "gem5::o3::CPU",
+                "type": "BaseMinorCPU",
+                "cxx_class": "gem5::MinorCPU",
                 "name": "switch_cpus",
                 "path": "system.switch_cpus",
-                "LFSTSize": 2048,
-                "LQEntries": 64,
-                "LSQCheckLoads": true,
-                "LSQDepCheckShift": 4,
-                "SQEntries": 64,
-                "SSITSize": 2048,
-                "activity": 0,
-                "backComSize": 5,
                 "branchPred": {
                     "type": "TournamentBP",
                     "cxx_class": "gem5::branch_prediction::TournamentBP",
@@ -1195,19 +1187,13 @@
                     "localPredictorSize": 2048,
                     "numThreads": 1
                 },
-                "cacheLoadPorts": 200,
-                "cacheStorePorts": 200,
                 "checker": null,
                 "clk_domain": "system.cpu_clk_domain",
-                "commitToDecodeDelay": 1,
-                "commitToFetchDelay": 1,
-                "commitToIEWDelay": 1,
-                "commitToRenameDelay": 1,
-                "commitWidth": 8,
                 "cpu_id": 0,
-                "decodeToFetchDelay": 1,
-                "decodeToRenameDelay": 1,
-                "decodeWidth": 8,
+                "decodeCycleInput": true,
+                "decodeInputBufferSize": 3,
+                "decodeInputWidth": 2,
+                "decodeToExecuteForwardDelay": 1,
                 "decoder": [
                     {
                         "type": "X86Decoder",
@@ -1218,317 +1204,790 @@
                         "isa": "system.cpu.isa"
                     }
                 ],
-                "dispatchWidth": 8,
                 "do_checkpoint_insts": true,
                 "do_statistics_insts": true,
+                "enableIdling": true,
                 "eventq_index": 0,
-                "fetchBufferSize": 64,
-                "fetchQueueSize": 8,
-                "fetchToDecodeDelay": 1,
-                "fetchTrapLatency": 1,
-                "fetchWidth": 8,
-                "forwardComSize": 5,
-                "fuPool": {
-                    "type": "FUPool",
-                    "cxx_class": "gem5::o3::FUPool",
-                    "name": "fuPool",
-                    "path": "system.switch_cpus.fuPool",
-                    "FUList": [
+                "executeAllowEarlyMemoryIssue": true,
+                "executeBranchDelay": 1,
+                "executeCommitLimit": 2,
+                "executeCycleInput": true,
+                "executeFuncUnits": {
+                    "type": "MinorFUPool",
+                    "cxx_class": "gem5::MinorFUPool",
+                    "name": "executeFuncUnits",
+                    "path": "system.switch_cpus.executeFuncUnits",
+                    "eventq_index": 0,
+                    "funcUnits": [
                         {
-                            "type": "FUDesc",
-                            "cxx_class": "gem5::FUDesc",
-                            "name": "FUList0",
-                            "path": "system.switch_cpus.fuPool.FUList0",
-                            "count": 8,
+                            "type": "MinorFU",
+                            "cxx_class": "gem5::MinorFU",
+                            "name": "funcUnits0",
+                            "path": "system.switch_cpus.executeFuncUnits.funcUnits0",
+                            "cantForwardFromFUIndices": [],
                             "eventq_index": 0,
-                            "opList": [
+                            "issueLat": 1,
+                            "opClasses": {
+                                "type": "MinorOpClassSet",
+                                "cxx_class": "gem5::MinorOpClassSet",
+                                "name": "opClasses",
+                                "path": "system.switch_cpus.executeFuncUnits.funcUnits0.opClasses",
+                                "eventq_index": 0,
+                                "opClasses": [
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits0.opClasses.opClasses",
+                                        "eventq_index": 0,
+                                        "opClass": "IntAlu"
+                                    }
+                                ]
+                            },
+                            "opLat": 3,
+                            "timings": [
                                 {
-                                    "type": "OpDesc",
-                                    "cxx_class": "gem5::OpDesc",
-                                    "name": "opList",
-                                    "path": "system.switch_cpus.fuPool.FUList0.opList",
+                                    "type": "MinorFUTiming",
+                                    "cxx_class": "gem5::MinorFUTiming",
+                                    "name": "timings",
+                                    "path": "system.switch_cpus.executeFuncUnits.funcUnits0.timings",
+                                    "description": "Int",
                                     "eventq_index": 0,
-                                    "opClass": "IntAlu",
-                                    "opLat": 1,
-                                    "pipelined": true
+                                    "extraAssumedLat": 0,
+                                    "extraCommitLat": 0,
+                                    "extraCommitLatExpr": null,
+                                    "mask": 0,
+                                    "match": 0,
+                                    "opClasses": {
+                                        "type": "MinorOpClassSet",
+                                        "cxx_class": "gem5::MinorOpClassSet",
+                                        "name": "opClasses",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits0.timings.opClasses",
+                                        "eventq_index": 0,
+                                        "opClasses": []
+                                    },
+                                    "srcRegsRelativeLats": [
+                                        2
+                                    ],
+                                    "suppress": false
                                 }
                             ]
                         },
                         {
-                            "type": "FUDesc",
-                            "cxx_class": "gem5::FUDesc",
-                            "name": "FUList1",
-                            "path": "system.switch_cpus.fuPool.FUList1",
-                            "count": 2,
+                            "type": "MinorFU",
+                            "cxx_class": "gem5::MinorFU",
+                            "name": "funcUnits1",
+                            "path": "system.switch_cpus.executeFuncUnits.funcUnits1",
+                            "cantForwardFromFUIndices": [],
                             "eventq_index": 0,
-                            "opList": [
+                            "issueLat": 1,
+                            "opClasses": {
+                                "type": "MinorOpClassSet",
+                                "cxx_class": "gem5::MinorOpClassSet",
+                                "name": "opClasses",
+                                "path": "system.switch_cpus.executeFuncUnits.funcUnits1.opClasses",
+                                "eventq_index": 0,
+                                "opClasses": [
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits1.opClasses.opClasses",
+                                        "eventq_index": 0,
+                                        "opClass": "IntAlu"
+                                    }
+                                ]
+                            },
+                            "opLat": 3,
+                            "timings": [
                                 {
-                                    "type": "OpDesc",
-                                    "cxx_class": "gem5::OpDesc",
-                                    "name": "opList0",
-                                    "path": "system.switch_cpus.fuPool.FUList1.opList0",
+                                    "type": "MinorFUTiming",
+                                    "cxx_class": "gem5::MinorFUTiming",
+                                    "name": "timings",
+                                    "path": "system.switch_cpus.executeFuncUnits.funcUnits1.timings",
+                                    "description": "Int",
                                     "eventq_index": 0,
-                                    "opClass": "IntMult",
-                                    "opLat": 7,
-                                    "pipelined": true
-                                },
-                                {
-                                    "type": "OpDesc",
-                                    "cxx_class": "gem5::OpDesc",
-                                    "name": "opList1",
-                                    "path": "system.switch_cpus.fuPool.FUList1.opList1",
-                                    "eventq_index": 0,
-                                    "opClass": "IntDiv",
-                                    "opLat": 7,
-                                    "pipelined": false
+                                    "extraAssumedLat": 0,
+                                    "extraCommitLat": 0,
+                                    "extraCommitLatExpr": null,
+                                    "mask": 0,
+                                    "match": 0,
+                                    "opClasses": {
+                                        "type": "MinorOpClassSet",
+                                        "cxx_class": "gem5::MinorOpClassSet",
+                                        "name": "opClasses",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits1.timings.opClasses",
+                                        "eventq_index": 0,
+                                        "opClasses": []
+                                    },
+                                    "srcRegsRelativeLats": [
+                                        2
+                                    ],
+                                    "suppress": false
                                 }
                             ]
                         },
                         {
-                            "type": "FUDesc",
-                            "cxx_class": "gem5::FUDesc",
-                            "name": "FUList2",
-                            "path": "system.switch_cpus.fuPool.FUList2",
-                            "count": 4,
+                            "type": "MinorFU",
+                            "cxx_class": "gem5::MinorFU",
+                            "name": "funcUnits2",
+                            "path": "system.switch_cpus.executeFuncUnits.funcUnits2",
+                            "cantForwardFromFUIndices": [],
                             "eventq_index": 0,
-                            "opList": [
+                            "issueLat": 1,
+                            "opClasses": {
+                                "type": "MinorOpClassSet",
+                                "cxx_class": "gem5::MinorOpClassSet",
+                                "name": "opClasses",
+                                "path": "system.switch_cpus.executeFuncUnits.funcUnits2.opClasses",
+                                "eventq_index": 0,
+                                "opClasses": [
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits2.opClasses.opClasses",
+                                        "eventq_index": 0,
+                                        "opClass": "IntMult"
+                                    }
+                                ]
+                            },
+                            "opLat": 3,
+                            "timings": [
                                 {
-                                    "type": "OpDesc",
-                                    "cxx_class": "gem5::OpDesc",
-                                    "name": "opList0",
-                                    "path": "system.switch_cpus.fuPool.FUList2.opList0",
+                                    "type": "MinorFUTiming",
+                                    "cxx_class": "gem5::MinorFUTiming",
+                                    "name": "timings",
+                                    "path": "system.switch_cpus.executeFuncUnits.funcUnits2.timings",
+                                    "description": "Mul",
                                     "eventq_index": 0,
-                                    "opClass": "FloatAdd",
-                                    "opLat": 4,
-                                    "pipelined": true
-                                },
-                                {
-                                    "type": "OpDesc",
-                                    "cxx_class": "gem5::OpDesc",
-                                    "name": "opList1",
-                                    "path": "system.switch_cpus.fuPool.FUList2.opList1",
-                                    "eventq_index": 0,
-                                    "opClass": "FloatCmp",
-                                    "opLat": 4,
-                                    "pipelined": true
-                                },
-                                {
-                                    "type": "OpDesc",
-                                    "cxx_class": "gem5::OpDesc",
-                                    "name": "opList2",
-                                    "path": "system.switch_cpus.fuPool.FUList2.opList2",
-                                    "eventq_index": 0,
-                                    "opClass": "FloatCvt",
-                                    "opLat": 4,
-                                    "pipelined": true
+                                    "extraAssumedLat": 0,
+                                    "extraCommitLat": 0,
+                                    "extraCommitLatExpr": null,
+                                    "mask": 0,
+                                    "match": 0,
+                                    "opClasses": {
+                                        "type": "MinorOpClassSet",
+                                        "cxx_class": "gem5::MinorOpClassSet",
+                                        "name": "opClasses",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits2.timings.opClasses",
+                                        "eventq_index": 0,
+                                        "opClasses": []
+                                    },
+                                    "srcRegsRelativeLats": [
+                                        0
+                                    ],
+                                    "suppress": false
                                 }
                             ]
                         },
                         {
-                            "type": "FUDesc",
-                            "cxx_class": "gem5::FUDesc",
-                            "name": "FUList3",
-                            "path": "system.switch_cpus.fuPool.FUList3",
-                            "count": 2,
+                            "type": "MinorFU",
+                            "cxx_class": "gem5::MinorFU",
+                            "name": "funcUnits3",
+                            "path": "system.switch_cpus.executeFuncUnits.funcUnits3",
+                            "cantForwardFromFUIndices": [],
                             "eventq_index": 0,
-                            "opList": [
+                            "issueLat": 9,
+                            "opClasses": {
+                                "type": "MinorOpClassSet",
+                                "cxx_class": "gem5::MinorOpClassSet",
+                                "name": "opClasses",
+                                "path": "system.switch_cpus.executeFuncUnits.funcUnits3.opClasses",
+                                "eventq_index": 0,
+                                "opClasses": [
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits3.opClasses.opClasses",
+                                        "eventq_index": 0,
+                                        "opClass": "IntDiv"
+                                    }
+                                ]
+                            },
+                            "opLat": 9,
+                            "timings": []
+                        },
+                        {
+                            "type": "MinorFU",
+                            "cxx_class": "gem5::MinorFU",
+                            "name": "funcUnits4",
+                            "path": "system.switch_cpus.executeFuncUnits.funcUnits4",
+                            "cantForwardFromFUIndices": [],
+                            "eventq_index": 0,
+                            "issueLat": 1,
+                            "opClasses": {
+                                "type": "MinorOpClassSet",
+                                "cxx_class": "gem5::MinorOpClassSet",
+                                "name": "opClasses",
+                                "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses",
+                                "eventq_index": 0,
+                                "opClasses": [
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses00",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses00",
+                                        "eventq_index": 0,
+                                        "opClass": "FloatAdd"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses01",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses01",
+                                        "eventq_index": 0,
+                                        "opClass": "FloatCmp"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses02",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses02",
+                                        "eventq_index": 0,
+                                        "opClass": "FloatCvt"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses03",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses03",
+                                        "eventq_index": 0,
+                                        "opClass": "FloatMisc"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses04",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses04",
+                                        "eventq_index": 0,
+                                        "opClass": "FloatMult"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses05",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses05",
+                                        "eventq_index": 0,
+                                        "opClass": "FloatMultAcc"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses06",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses06",
+                                        "eventq_index": 0,
+                                        "opClass": "FloatDiv"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses07",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses07",
+                                        "eventq_index": 0,
+                                        "opClass": "FloatSqrt"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses08",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses08",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdAdd"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses09",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses09",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdAddAcc"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses10",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses10",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdAlu"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses11",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses11",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdCmp"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses12",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses12",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdCvt"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses13",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses13",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdMisc"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses14",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses14",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdMult"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses15",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses15",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdMultAcc"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses16",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses16",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdShift"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses17",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses17",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdShiftAcc"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses18",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses18",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdDiv"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses19",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses19",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdSqrt"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses20",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses20",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdFloatAdd"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses21",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses21",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdFloatAlu"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses22",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses22",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdFloatCmp"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses23",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses23",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdFloatCvt"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses24",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses24",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdFloatDiv"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses25",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses25",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdFloatMisc"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses26",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses26",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdFloatMult"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses27",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses27",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdFloatMultAcc"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses28",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses28",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdFloatSqrt"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses29",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses29",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdReduceAdd"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses30",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses30",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdReduceAlu"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses31",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses31",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdReduceCmp"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses32",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses32",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdFloatReduceAdd"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses33",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses33",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdFloatReduceCmp"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses34",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses34",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdAes"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses35",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses35",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdAesMix"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses36",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses36",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdSha1Hash"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses37",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses37",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdSha1Hash2"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses38",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses38",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdSha256Hash"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses39",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses39",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdSha256Hash2"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses40",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses40",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdShaSigma2"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses41",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.opClasses.opClasses41",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdShaSigma3"
+                                    }
+                                ]
+                            },
+                            "opLat": 6,
+                            "timings": [
                                 {
-                                    "type": "OpDesc",
-                                    "cxx_class": "gem5::OpDesc",
-                                    "name": "opList0",
-                                    "path": "system.switch_cpus.fuPool.FUList3.opList0",
+                                    "type": "MinorFUTiming",
+                                    "cxx_class": "gem5::MinorFUTiming",
+                                    "name": "timings",
+                                    "path": "system.switch_cpus.executeFuncUnits.funcUnits4.timings",
+                                    "description": "FloatSimd",
                                     "eventq_index": 0,
-                                    "opClass": "FloatMult",
-                                    "opLat": 4,
-                                    "pipelined": true
-                                },
-                                {
-                                    "type": "OpDesc",
-                                    "cxx_class": "gem5::OpDesc",
-                                    "name": "opList1",
-                                    "path": "system.switch_cpus.fuPool.FUList3.opList1",
-                                    "eventq_index": 0,
-                                    "opClass": "FloatMultAcc",
-                                    "opLat": 4,
-                                    "pipelined": true
-                                },
-                                {
-                                    "type": "OpDesc",
-                                    "cxx_class": "gem5::OpDesc",
-                                    "name": "opList2",
-                                    "path": "system.switch_cpus.fuPool.FUList3.opList2",
-                                    "eventq_index": 0,
-                                    "opClass": "FloatMisc",
-                                    "opLat": 4,
-                                    "pipelined": true
-                                },
-                                {
-                                    "type": "OpDesc",
-                                    "cxx_class": "gem5::OpDesc",
-                                    "name": "opList3",
-                                    "path": "system.switch_cpus.fuPool.FUList3.opList3",
-                                    "eventq_index": 0,
-                                    "opClass": "FloatDiv",
-                                    "opLat": 12,
-                                    "pipelined": false
-                                },
-                                {
-                                    "type": "OpDesc",
-                                    "cxx_class": "gem5::OpDesc",
-                                    "name": "opList4",
-                                    "path": "system.switch_cpus.fuPool.FUList3.opList4",
-                                    "eventq_index": 0,
-                                    "opClass": "FloatSqrt",
-                                    "opLat": 24,
-                                    "pipelined": false
+                                    "extraAssumedLat": 0,
+                                    "extraCommitLat": 0,
+                                    "extraCommitLatExpr": null,
+                                    "mask": 0,
+                                    "match": 0,
+                                    "opClasses": {
+                                        "type": "MinorOpClassSet",
+                                        "cxx_class": "gem5::MinorOpClassSet",
+                                        "name": "opClasses",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits4.timings.opClasses",
+                                        "eventq_index": 0,
+                                        "opClasses": []
+                                    },
+                                    "srcRegsRelativeLats": [
+                                        2
+                                    ],
+                                    "suppress": false
                                 }
                             ]
                         },
                         {
-                            "type": "FUDesc",
-                            "cxx_class": "gem5::FUDesc",
-                            "name": "FUList4",
-                            "path": "system.switch_cpus.fuPool.FUList4",
-                            "count": 0,
+                            "type": "MinorFU",
+                            "cxx_class": "gem5::MinorFU",
+                            "name": "funcUnits5",
+                            "path": "system.switch_cpus.executeFuncUnits.funcUnits5",
+                            "cantForwardFromFUIndices": [],
                             "eventq_index": 0,
-                            "opList": [
+                            "issueLat": 1,
+                            "opClasses": {
+                                "type": "MinorOpClassSet",
+                                "cxx_class": "gem5::MinorOpClassSet",
+                                "name": "opClasses",
+                                "path": "system.switch_cpus.executeFuncUnits.funcUnits5.opClasses",
+                                "eventq_index": 0,
+                                "opClasses": [
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits5.opClasses.opClasses",
+                                        "eventq_index": 0,
+                                        "opClass": "SimdPredAlu"
+                                    }
+                                ]
+                            },
+                            "opLat": 3,
+                            "timings": [
                                 {
-                                    "type": "OpDesc",
-                                    "cxx_class": "gem5::OpDesc",
-                                    "name": "opList0",
-                                    "path": "system.switch_cpus.fuPool.FUList4.opList0",
+                                    "type": "MinorFUTiming",
+                                    "cxx_class": "gem5::MinorFUTiming",
+                                    "name": "timings",
+                                    "path": "system.switch_cpus.executeFuncUnits.funcUnits5.timings",
+                                    "description": "Pred",
                                     "eventq_index": 0,
-                                    "opClass": "MemRead",
-                                    "opLat": 1,
-                                    "pipelined": true
-                                },
-                                {
-                                    "type": "OpDesc",
-                                    "cxx_class": "gem5::OpDesc",
-                                    "name": "opList1",
-                                    "path": "system.switch_cpus.fuPool.FUList4.opList1",
-                                    "eventq_index": 0,
-                                    "opClass": "FloatMemRead",
-                                    "opLat": 1,
-                                    "pipelined": true
+                                    "extraAssumedLat": 0,
+                                    "extraCommitLat": 0,
+                                    "extraCommitLatExpr": null,
+                                    "mask": 0,
+                                    "match": 0,
+                                    "opClasses": {
+                                        "type": "MinorOpClassSet",
+                                        "cxx_class": "gem5::MinorOpClassSet",
+                                        "name": "opClasses",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits5.timings.opClasses",
+                                        "eventq_index": 0,
+                                        "opClasses": []
+                                    },
+                                    "srcRegsRelativeLats": [
+                                        2
+                                    ],
+                                    "suppress": false
                                 }
                             ]
                         },
                         {
-                            "type": "FUDesc",
-                            "cxx_class": "gem5::FUDesc",
-                            "name": "FUList5",
-                            "path": "system.switch_cpus.fuPool.FUList5",
-                            "count": 0,
+                            "type": "MinorFU",
+                            "cxx_class": "gem5::MinorFU",
+                            "name": "funcUnits6",
+                            "path": "system.switch_cpus.executeFuncUnits.funcUnits6",
+                            "cantForwardFromFUIndices": [],
                             "eventq_index": 0,
-                            "opList": [
+                            "issueLat": 1,
+                            "opClasses": {
+                                "type": "MinorOpClassSet",
+                                "cxx_class": "gem5::MinorOpClassSet",
+                                "name": "opClasses",
+                                "path": "system.switch_cpus.executeFuncUnits.funcUnits6.opClasses",
+                                "eventq_index": 0,
+                                "opClasses": [
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses0",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits6.opClasses.opClasses0",
+                                        "eventq_index": 0,
+                                        "opClass": "MemRead"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses1",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits6.opClasses.opClasses1",
+                                        "eventq_index": 0,
+                                        "opClass": "MemWrite"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses2",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits6.opClasses.opClasses2",
+                                        "eventq_index": 0,
+                                        "opClass": "FloatMemRead"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses3",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits6.opClasses.opClasses3",
+                                        "eventq_index": 0,
+                                        "opClass": "FloatMemWrite"
+                                    }
+                                ]
+                            },
+                            "opLat": 1,
+                            "timings": [
                                 {
-                                    "type": "OpDesc",
-                                    "cxx_class": "gem5::OpDesc",
-                                    "name": "opList0",
-                                    "path": "system.switch_cpus.fuPool.FUList5.opList0",
+                                    "type": "MinorFUTiming",
+                                    "cxx_class": "gem5::MinorFUTiming",
+                                    "name": "timings",
+                                    "path": "system.switch_cpus.executeFuncUnits.funcUnits6.timings",
+                                    "description": "Mem",
                                     "eventq_index": 0,
-                                    "opClass": "MemWrite",
-                                    "opLat": 1,
-                                    "pipelined": true
-                                },
-                                {
-                                    "type": "OpDesc",
-                                    "cxx_class": "gem5::OpDesc",
-                                    "name": "opList1",
-                                    "path": "system.switch_cpus.fuPool.FUList5.opList1",
-                                    "eventq_index": 0,
-                                    "opClass": "FloatMemWrite",
-                                    "opLat": 1,
-                                    "pipelined": true
+                                    "extraAssumedLat": 2,
+                                    "extraCommitLat": 0,
+                                    "extraCommitLatExpr": null,
+                                    "mask": 0,
+                                    "match": 0,
+                                    "opClasses": {
+                                        "type": "MinorOpClassSet",
+                                        "cxx_class": "gem5::MinorOpClassSet",
+                                        "name": "opClasses",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits6.timings.opClasses",
+                                        "eventq_index": 0,
+                                        "opClasses": []
+                                    },
+                                    "srcRegsRelativeLats": [
+                                        1
+                                    ],
+                                    "suppress": false
                                 }
                             ]
                         },
                         {
-                            "type": "FUDesc",
-                            "cxx_class": "gem5::FUDesc",
-                            "name": "FUList6",
-                            "path": "system.switch_cpus.fuPool.FUList6",
-                            "count": 4,
+                            "type": "MinorFU",
+                            "cxx_class": "gem5::MinorFU",
+                            "name": "funcUnits7",
+                            "path": "system.switch_cpus.executeFuncUnits.funcUnits7",
+                            "cantForwardFromFUIndices": [],
                             "eventq_index": 0,
-                            "opList": [
-                                {
-                                    "type": "OpDesc",
-                                    "cxx_class": "gem5::OpDesc",
-                                    "name": "opList0",
-                                    "path": "system.switch_cpus.fuPool.FUList6.opList0",
-                                    "eventq_index": 0,
-                                    "opClass": "MemRead",
-                                    "opLat": 1,
-                                    "pipelined": true
-                                },
-                                {
-                                    "type": "OpDesc",
-                                    "cxx_class": "gem5::OpDesc",
-                                    "name": "opList1",
-                                    "path": "system.switch_cpus.fuPool.FUList6.opList1",
-                                    "eventq_index": 0,
-                                    "opClass": "MemWrite",
-                                    "opLat": 1,
-                                    "pipelined": true
-                                },
-                                {
-                                    "type": "OpDesc",
-                                    "cxx_class": "gem5::OpDesc",
-                                    "name": "opList2",
-                                    "path": "system.switch_cpus.fuPool.FUList6.opList2",
-                                    "eventq_index": 0,
-                                    "opClass": "FloatMemRead",
-                                    "opLat": 1,
-                                    "pipelined": true
-                                },
-                                {
-                                    "type": "OpDesc",
-                                    "cxx_class": "gem5::OpDesc",
-                                    "name": "opList3",
-                                    "path": "system.switch_cpus.fuPool.FUList6.opList3",
-                                    "eventq_index": 0,
-                                    "opClass": "FloatMemWrite",
-                                    "opLat": 1,
-                                    "pipelined": true
-                                }
-                            ]
-                        },
-                        {
-                            "type": "FUDesc",
-                            "cxx_class": "gem5::FUDesc",
-                            "name": "FUList7",
-                            "path": "system.switch_cpus.fuPool.FUList7",
-                            "count": 1,
-                            "eventq_index": 0,
-                            "opList": [
-                                {
-                                    "type": "OpDesc",
-                                    "cxx_class": "gem5::OpDesc",
-                                    "name": "opList",
-                                    "path": "system.switch_cpus.fuPool.FUList7.opList",
-                                    "eventq_index": 0,
-                                    "opClass": "IprAccess",
-                                    "opLat": 3,
-                                    "pipelined": false
-                                }
-                            ]
+                            "issueLat": 1,
+                            "opClasses": {
+                                "type": "MinorOpClassSet",
+                                "cxx_class": "gem5::MinorOpClassSet",
+                                "name": "opClasses",
+                                "path": "system.switch_cpus.executeFuncUnits.funcUnits7.opClasses",
+                                "eventq_index": 0,
+                                "opClasses": [
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses0",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits7.opClasses.opClasses0",
+                                        "eventq_index": 0,
+                                        "opClass": "IprAccess"
+                                    },
+                                    {
+                                        "type": "MinorOpClass",
+                                        "cxx_class": "gem5::MinorOpClass",
+                                        "name": "opClasses1",
+                                        "path": "system.switch_cpus.executeFuncUnits.funcUnits7.opClasses.opClasses1",
+                                        "eventq_index": 0,
+                                        "opClass": "InstPrefetch"
+                                    }
+                                ]
+                            },
+                            "opLat": 1,
+                            "timings": []
                         }
-                    ],
-                    "eventq_index": 0
+                    ]
                 },
+                "executeInputBufferSize": 7,
+                "executeInputWidth": 2,
+                "executeIssueLimit": 2,
+                "executeLSQMaxStoreBufferStoresPerCycle": 2,
+                "executeLSQRequestsQueueSize": 1,
+                "executeLSQStoreBufferSize": 5,
+                "executeLSQTransfersQueueSize": 2,
+                "executeMaxAccessesInMemory": 2,
+                "executeMemoryCommitLimit": 1,
+                "executeMemoryIssueLimit": 1,
+                "executeMemoryWidth": 0,
+                "executeSetTraceTimeOnCommit": true,
+                "executeSetTraceTimeOnIssue": false,
+                "fetch1FetchLimit": 1,
+                "fetch1LineSnapWidth": 0,
+                "fetch1LineWidth": 0,
+                "fetch1ToFetch2BackwardDelay": 1,
+                "fetch1ToFetch2ForwardDelay": 1,
+                "fetch2CycleInput": true,
+                "fetch2InputBufferSize": 2,
+                "fetch2ToDecodeForwardDelay": 1,
                 "function_trace": false,
                 "function_trace_start": 0,
-                "iewToCommitDelay": 1,
-                "iewToDecodeDelay": 1,
-                "iewToFetchDelay": 1,
-                "iewToRenameDelay": 1,
                 "interrupts": [],
                 "isa": [
                     "system.cpu.isa"
                 ],
-                "issueToExecuteDelay": 1,
-                "issueWidth": 12,
                 "max_insts_all_threads": 0,
                 "max_insts_any_thread": 100000000,
                 "mmu": {
@@ -1608,15 +2067,6 @@
                         }
                     }
                 },
-                "needsTSO": true,
-                "numIQEntries": 32,
-                "numPhysCCRegs": 640,
-                "numPhysFloatRegs": 128,
-                "numPhysIntRegs": 128,
-                "numPhysVecPredRegs": 32,
-                "numPhysVecRegs": 256,
-                "numROBEntries": 128,
-                "numRobs": 1,
                 "numThreads": 1,
                 "power_gating_on_idle": false,
                 "power_model": [],
@@ -1639,27 +2089,12 @@
                 },
                 "progress_interval": 0,
                 "pwr_gating_latency": 300,
-                "renameToDecodeDelay": 1,
-                "renameToFetchDelay": 1,
-                "renameToIEWDelay": 2,
-                "renameToROBDelay": 1,
-                "renameWidth": 8,
                 "simpoint_start_insts": [],
-                "smtCommitPolicy": "RoundRobin",
-                "smtFetchPolicy": "RoundRobin",
-                "smtIQPolicy": "Partitioned",
-                "smtIQThreshold": 100,
-                "smtLSQPolicy": "Partitioned",
-                "smtLSQThreshold": 100,
-                "smtNumFetchingThreads": 1,
-                "smtROBPolicy": "Partitioned",
-                "smtROBThreshold": 100,
                 "socket_id": 0,
-                "squashWidth": 8,
-                "store_set_clear_period": 250000,
                 "switched_out": true,
                 "syscallRetryLatency": 10000,
                 "system": "system",
+                "threadPolicy": "RoundRobin",
                 "tracer": {
                     "type": "ExeTracer",
                     "cxx_class": "gem5::Trace::ExeTracer",
@@ -1667,8 +2102,6 @@
                     "path": "system.switch_cpus.tracer",
                     "eventq_index": 0
                 },
-                "trapLatency": 13,
-                "wbWidth": 8,
                 "workload": [
                     "system.cpu.workload"
                 ]

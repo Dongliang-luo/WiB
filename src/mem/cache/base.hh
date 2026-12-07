@@ -440,6 +440,10 @@ class BaseCache : public ClockedObject
      */
     inline bool allocOnFill(MemCmd cmd) const
     {
+        // victim cache should only hold victims
+        if (victimCache) {
+            return false;
+        }
         return clusivity == enums::mostly_incl ||
             cmd == MemCmd::WriteLineReq ||
             cmd == MemCmd::ReadReq ||
@@ -934,6 +938,9 @@ class BaseCache : public ClockedObject
      */
     const enums::Clusivity clusivity;
 
+    /// victim cache bool
+    const bool victimCache;
+
     /**
      * Is this cache read only, for example the instruction cache, or
      * table-walker cache. A cache that is read only should never see
@@ -1141,6 +1148,9 @@ class BaseCache : public ClockedObject
          * factor improved).
          */
         statistics::Scalar dataContractions;
+
+        /// ifetch hits vcache causes eviction and writes to next level
+        statistics::Scalar dirtyHitEvictions;
 
         /** Per-command statistics */
         std::vector<std::unique_ptr<CacheCmdStats>> cmd;

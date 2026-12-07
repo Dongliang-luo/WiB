@@ -2,29 +2,27 @@ gem5 Simulator System.  https://www.gem5.org
 gem5 is copyrighted software; use the --copyright option for details.
 
 gem5 version 22.0.0.2
-gem5 compiled Nov  7 2026 14:10:45
-gem5 started Nov  7 2026 14:40:22
-gem5 executing on eceprog2.ecn.purdue.edu, pid 351537
-command line: ./build/ECE565-X86/gem5.opt -re --outdir=results/baseline/mcf_s configs/spec/spec_se_project_config.py --cpu-type=O3CPU -b mcf_s --caches --l2cache --enable-fast-forward
+gem5 compiled Dec  6 2026 20:01:15
+gem5 started Dec  6 2026 20:13:55
+gem5 executing on eceprog2.ecn.purdue.edu, pid 968202
+command line: ./build/ECE565-X86/gem5.opt -re --outdir=results/baseline/mcf_s configs/spec/spec_victim_cache_config.py --cpu-type=X86MinorCPU -b mcf_s --caches --enable-fast-forward --disable-victim-cache
 
 info: Standard input is not a terminal, disabling listeners.
-Fast-forward mode enabled: 1,000,000,000 instructions fast-forward, 100,000,000 instructions simulation
-Fast-forward: 1,000,000,000 instructions, then detailed simulation for 100,000,000 more instructions
-Detailed simulation instruction limit: 100,000,000
-Applied custom cache defaults: L1D=16kB/4-way, L1I=16kB/4-way, L2=128kB/4-way
-Overriding L1 cache latencies to 3 cycles for CPU 0...
-L1D cache latencies set: tag=3, data=3, response=3 cycles
-L1I cache latencies set: tag=3, data=3, response=3 cycles
-Overriding memory controller latencies to 400 CPU cycles (200ns @ 2GHz)...
-Memory controller latencies set: frontend=100ns, backend=100ns (total=200ns = 400 CPU cycles @ 2GHz)
+Fast-forward mode: 1,000,000,000 FF, 100,000,000 detailed
+Will fast-forward 1,000,000,000 then simulate 100,000,000 instructions
+L2: 128KB, 4-way, 20 cycles, mostly_incl
+--------------------------------------------------------------------------------
+Memory Configuration:
+  Memory latency: 300 CPU cycles (150ns @ 2GHz)
+  Frontend: 75ns, Backend: 75ns
+================================================================================
 
 Executing with fast-forward: 1,000,000,000 instructions
 Detailed simulation: 100,000,000 instructions
-Applying Table 1 specifications to switch CPU 0...
-  Configured switch CPU 0: issue=12, ROB=128, IQ=32
+
 Global frequency set at 1000000000000 ticks per second
 Switch at instruction count:1000000000
 Switched CPUS @ tick 1064957365500
 switching cpus
 **** REAL SIMULATION ****
-Exiting @ tick 1454886924500 because a thread reached the max instruction count
+Exiting @ tick 2307276543000 because a thread reached the max instruction count
