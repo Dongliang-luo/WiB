@@ -3,8 +3,8 @@ gem5 is copyrighted software; use the --copyright option for details.
 
 gem5 version 22.0.0.2
 gem5 compiled Dec 17 2026 16:41:59
-gem5 started Dec 17 2026 17:07:45
-gem5 executing on eceprog2.ecn.purdue.edu, pid 151860
+gem5 started Dec 17 2026 18:02:23
+gem5 executing on eceprog1.ecn.purdue.edu, pid 3981530
 command line: ./build/ECE565-X86/gem5.opt -re --outdir=results/victim64/bwaves_s configs/spec/spec_victim_cache_config.py --cpu-type=X86MinorCPU -b bwaves_s --caches --enable-fast-forward --vcache-policy victim --vcache-entries 64
 
 info: Standard input is not a terminal, disabling listeners.
@@ -22,3 +22,7 @@ Detailed simulation: 100,000,000 instructions
 
 Global frequency set at 1000000000000 ticks per second
 Switch at instruction count:1000000000
+Switched CPUS @ tick 1194092497500
+switching cpus
+**** REAL SIMULATION ****
+Exiting @ tick 1366303308500 because a thread reached the max instruction count
